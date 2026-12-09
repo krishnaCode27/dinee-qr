@@ -6,7 +6,6 @@ import LandingPage from "./components/landing/LandingPage";
 import AdminLayout from "./components/admin/AdminLayout";
 import CustomerMenuPage from "./components/menu/CustomerMenuPage";
 import JattRollMenuPage from "./components/jatt/JattRollMenuPage";
-import AuroraExclusivePage from "./components/aurora/AuroraExclusivePage";
 import BrandLogo from "./components/common/BrandLogo";
 import FloatingWhatsAppButton from "./components/common/FloatingWhatsAppButton";
 import { Home } from "lucide-react";
@@ -44,10 +43,7 @@ export default function App() {
         {/* DineEQR Platform Landing Page */}
         <Route path="/" element={<LandingPage />} />
         <Route path="/dineqr" element={<Navigate to="/" replace />} />
-
-        {/* Aurora Exclusive Route */}
-        <Route path="/aurora" element={<AuroraExclusivePage />} />
-        <Route path="/aurora-exclusive" element={<AuroraExclusivePage />} />
+        <Route path="/dineeqr" element={<Navigate to="/" replace />} />
 
         {/* Dedicated JATT ROLL MENU Demo */}
         <Route path="/jatt-roll-menu" element={<JattRollMenuPage />} />

@@ -14,9 +14,8 @@ export default function FloatingWhatsAppButton() {
   const [isHovered, setIsHovered] = useState(false);
   const location = useLocation();
 
-  // Hide floating WhatsApp button on Aurora Exclusive and customer digital menu pages
+  // Hide floating WhatsApp button on customer digital menu pages
   if (
-    location.pathname.startsWith("/aurora") ||
     location.pathname.startsWith("/jatt-roll-menu") ||
     location.pathname.startsWith("/menu/")
   ) {
