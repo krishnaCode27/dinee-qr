@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Instagram, MessageCircle, MapPin, ArrowUpRight, Star, ExternalLink, PhoneCall, Sparkles } from "lucide-react";
+import { Instagram, MessageCircle, MapPin, ArrowUpRight, Star, PhoneCall, Sparkles, UserPlus, Send } from "lucide-react";
 import { AURORA_BRAND } from "../../data/auroraData";
 
 export default function AuroraQuickLinks() {
@@ -8,38 +8,47 @@ export default function AuroraQuickLinks() {
     {
       id: "instagram",
       title: "Follow Us on Instagram",
-      subtitle: AURORA_BRAND.instagram.description,
+      subtitle: "Daily fashion drops, festival reels & latest arrivals",
       handle: AURORA_BRAND.instagram.display,
       url: AURORA_BRAND.instagram.url,
-      actionText: "View @arora_exclusive",
+      buttonText: "Follow @arora_exclusive",
+      buttonSub: "Latest festival & wedding collections",
       badge: "Official Profile",
       icon: Instagram,
+      buttonIcon: UserPlus,
+      btnClass: "cta-btn-instagram",
       gradient: "linear-gradient(135deg, #F58529 0%, #DD2A7B 50%, #8134AF 100%)",
-      glowColor: "rgba(221, 42, 123, 0.25)"
+      glowColor: "rgba(221, 42, 123, 0.3)"
     },
     {
       id: "whatsapp",
       title: "Chat With Us on WhatsApp",
-      subtitle: AURORA_BRAND.whatsapp.description,
+      subtitle: "Direct personal shopping, size inquiry & outfit booking",
       handle: AURORA_BRAND.whatsapp.display,
       url: `${AURORA_BRAND.whatsapp.url}?text=${encodeURIComponent(AURORA_BRAND.whatsapp.defaultText)}`,
-      actionText: "Start WhatsApp Chat",
-      badge: "Instant Assistance",
+      buttonText: "Message on WhatsApp",
+      buttonSub: "+91 7722866553 • Instant reply",
+      badge: "Instant Chat",
       icon: MessageCircle,
+      buttonIcon: Send,
+      btnClass: "cta-btn-whatsapp",
       gradient: "linear-gradient(135deg, #25D366 0%, #128C7E 100%)",
-      glowColor: "rgba(37, 211, 102, 0.25)"
+      glowColor: "rgba(37, 211, 102, 0.3)"
     },
     {
       id: "google",
-      title: "Find Us / View Reviews on Google",
-      subtitle: AURORA_BRAND.googleBusiness.description,
+      title: "Rate & Review on Google",
+      subtitle: "Share your shopping experience & get turn-by-turn directions",
       handle: "Google Business Verified",
       url: AURORA_BRAND.googleBusiness.url,
-      actionText: "Explore Google Profile",
-      badge: "Store & Reviews",
+      buttonText: "Give Review on Google",
+      buttonSub: "In front of SBI Bank, Ganiyari",
+      badge: "Store Reviews",
       icon: MapPin,
+      buttonIcon: Star,
+      btnClass: "cta-btn-google",
       gradient: "linear-gradient(135deg, #4285F4 0%, #34A853 50%, #FBBC05 100%)",
-      glowColor: "rgba(66, 133, 244, 0.25)"
+      glowColor: "rgba(251, 188, 5, 0.3)"
     }
   ];
 
@@ -54,7 +63,7 @@ export default function AuroraQuickLinks() {
           </div>
           <h2 className="aurora-section-title">Connect with Arora Exclusive</h2>
           <p className="aurora-section-description">
-            Follow our latest fashion drops on Instagram, chat directly on WhatsApp, or navigate to our store in front of SBI Bank, Ganiyari.
+            Follow our daily drops, send us a WhatsApp message, or leave us a review on Google.
           </p>
         </div>
 
@@ -62,17 +71,14 @@ export default function AuroraQuickLinks() {
         <div className="aurora-links-grid">
           {links.map((link, idx) => {
             const Icon = link.icon;
+            const BtnIcon = link.buttonIcon;
             return (
-              <motion.a
+              <motion.div
                 key={link.id}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.6, delay: idx * 0.12 }}
-                whileHover={{ y: -4, transition: { duration: 0.2 } }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.12 }}
                 className="aurora-link-card"
                 style={{ "--glow-color": link.glowColor }}
               >
@@ -80,40 +86,54 @@ export default function AuroraQuickLinks() {
                 <div className="aurora-card-accent-line" style={{ background: link.gradient }} />
 
                 <div className="aurora-card-inner">
-                  {/* Left Icon Badge */}
-                  <div className="aurora-card-icon-wrap" style={{ background: link.gradient }}>
-                    <Icon size={24} className="aurora-card-icon" />
+                  {/* Card Header Row */}
+                  <div className="aurora-card-header-row">
+                    <div className="aurora-card-icon-wrap" style={{ background: link.gradient }}>
+                      <Icon size={24} className="aurora-card-icon" />
+                    </div>
+
+                    <div className="aurora-card-title-group">
+                      <div className="aurora-card-top-meta">
+                        <span className="aurora-card-handle">{link.handle}</span>
+                        <span className="aurora-card-badge">{link.badge}</span>
+                      </div>
+                      <h3 className="aurora-card-title">{link.title}</h3>
+                    </div>
                   </div>
 
-                  {/* Center Content */}
-                  <div className="aurora-card-body">
-                    <div className="aurora-card-top-meta">
-                      <span className="aurora-card-handle">{link.handle}</span>
-                      <span className="aurora-card-badge">{link.badge}</span>
-                    </div>
+                  {/* Description */}
+                  <p className="aurora-card-description">{link.subtitle}</p>
 
-                    <h3 className="aurora-card-title">{link.title}</h3>
-                    <p className="aurora-card-description">{link.subtitle}</p>
-
-                    <div className="aurora-card-cta">
-                      <span className="aurora-cta-link-text">{link.actionText}</span>
-                      <div className="aurora-cta-icon-circle">
-                        <ArrowUpRight size={16} />
+                  {/* Direct Action CTA Button */}
+                  <div className="aurora-card-cta-box">
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`aurora-direct-cta-btn ${link.btnClass}`}
+                      aria-label={link.buttonText}
+                    >
+                      <div className="btn-icon-label-wrap">
+                        <BtnIcon size={18} className="cta-action-icon" />
+                        <span className="btn-main-label">{link.buttonText}</span>
                       </div>
-                    </div>
+                      <div className="btn-arrow-wrap">
+                        <ArrowUpRight size={17} />
+                      </div>
+                    </a>
                   </div>
                 </div>
-              </motion.a>
+              </motion.div>
             );
           })}
         </div>
 
-        {/* Quick Call Direct Banner */}
+        {/* Direct Voice Call Banner */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
+          transition={{ duration: 0.5, delay: 0.35 }}
           className="aurora-call-banner"
         >
           <div className="aurora-call-info">
@@ -122,13 +142,13 @@ export default function AuroraQuickLinks() {
             </div>
             <div>
               <h4 className="aurora-call-title">Prefer a direct voice conversation?</h4>
-              <p className="aurora-call-subtitle">Call our personal shopping line directly at {AURORA_BRAND.whatsapp.display}</p>
+              <p className="aurora-call-subtitle">Call our store line directly at {AURORA_BRAND.whatsapp.display}</p>
             </div>
           </div>
           <a
             href={`tel:${AURORA_BRAND.whatsapp.number}`}
             className="aurora-call-btn"
-            aria-label="Call Aurora Exclusive"
+            aria-label="Call Arora Exclusive"
           >
             <PhoneCall size={15} />
             <span>Call Now</span>

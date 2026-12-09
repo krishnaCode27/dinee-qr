@@ -548,7 +548,13 @@
 }
 
 .aurora-card-inner {
-  padding: 16px 18px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.aurora-card-header-row {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -566,7 +572,7 @@
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
 }
 
-.aurora-card-body {
+.aurora-card-title-group {
   flex: 1;
   min-width: 0;
 }
@@ -600,15 +606,108 @@
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--aurora-text-primary);
-  margin: 0 0 3px;
+  margin: 0;
   line-height: 1.25;
 }
 
 .aurora-card-description {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   color: var(--aurora-text-secondary);
-  line-height: 1.4;
-  margin: 0 0 10px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.aurora-card-cta-box {
+  margin-top: 4px;
+  width: 100%;
+}
+
+.aurora-direct-cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 13px 18px;
+  border-radius: var(--aurora-radius-full);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+}
+
+.btn-icon-label-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cta-action-icon {
+  flex-shrink: 0;
+}
+
+.btn-main-label {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.btn-arrow-wrap {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+/* Platform-specific CTA button themes */
+.cta-btn-instagram {
+  background: linear-gradient(135deg, #F58529 0%, #DD2A7B 50%, #8134AF 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 16px rgba(221, 42, 123, 0.35);
+}
+
+.cta-btn-instagram:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 8px 24px rgba(221, 42, 123, 0.55);
+}
+
+.cta-btn-whatsapp {
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.35);
+}
+
+.cta-btn-whatsapp:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.55);
+}
+
+.cta-btn-google {
+  background: linear-gradient(135deg, #FFF0D0 0%, #E5C365 50%, #D4AF37 100%);
+  color: #0E0E10;
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.35);
+}
+
+.cta-btn-google .btn-arrow-wrap {
+  background: rgba(0, 0, 0, 0.12);
+  color: #0E0E10;
+}
+
+.cta-btn-google:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.55);
+}
+
+.aurora-direct-cta-btn:hover .btn-arrow-wrap {
+  transform: translate(2px, -2px);
 }
 
 .aurora-card-cta {
