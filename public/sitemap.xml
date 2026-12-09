@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://dineeqr.netlify.app/</loc>
+    <loc>https://dineeqr.krishnaguptaedu-04.workers.dev/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://dineeqr.netlify.app/menu/the-spice-route</loc>
+    <loc>https://dineeqr.krishnaguptaedu-04.workers.dev/menu/the-spice-route</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://dineeqr.netlify.app/jatt-roll-menu</loc>
+    <loc>https://dineeqr.krishnaguptaedu-04.workers.dev/jatt-roll-menu</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
