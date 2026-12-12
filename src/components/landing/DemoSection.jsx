@@ -1,16 +1,15 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import DishImage from "../common/DishImage";
+import InstagramFollowButton from "../common/InstagramFollowButton";
 import {
   Search,
   Star,
-  Instagram,
   ArrowUpRight,
-  Sparkles,
   ExternalLink,
   MapPin,
   Clock,
-  Eye,
-  Check
+  Eye
 } from "lucide-react";
 
 export default function DemoSection() {
@@ -33,18 +32,18 @@ export default function DemoSection() {
       price: 199,
       dietary: "veg",
       description: "Our signature loaded large pizza packed with double cheese, paneer, sweet corn, special sauces and veggies.",
-      image: "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=400&auto=format&fit=crop&q=80",
+      image: "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=400&h=400&auto=format&fm=webp&fit=crop&q=75",
       featured: true
     },
     {
       id: "demo-2",
-      name: "Sp. Cheese Paneer Patties",
+      name: "Sp Paneer Patties",
       category: "Patties",
-      price: 70,
+      price: 30,
       dietary: "veg",
-      description: "Generous paneer cubes, melted cheese, veggies and special sauces inside crispy flaky puff patties.",
-      image: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=400&auto=format&fit=crop&q=80",
-      featured: true
+      description: "Flaky hot puff pastry stuffed with seasoned masala potato & soft paneer.",
+      image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=400&auto=format&fm=webp&fit=crop&q=75",
+      featured: false
     },
     {
       id: "demo-3",
@@ -53,7 +52,7 @@ export default function DemoSection() {
       price: 89,
       dietary: "veg",
       description: "Rich tandoori spiced paneer patty, melted cheese, smoky tandoori mayo and fresh crisp veggies.",
-      image: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400&auto=format&fit=crop&q=80",
+      image: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400&h=400&auto=format&fm=webp&fit=crop&q=75",
       featured: true
     },
     {
@@ -63,7 +62,7 @@ export default function DemoSection() {
       price: 60,
       dietary: "veg",
       description: "Cheesy bread chunks, pizza sauce, paneer, sweet corn & herbs baked to gooey perfection in a kulhad.",
-      image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&auto=format&fit=crop&q=80",
+      image: "",
       featured: true
     },
     {
@@ -73,7 +72,7 @@ export default function DemoSection() {
       price: 80,
       dietary: "veg",
       description: "Frothy iced cold coffee swirled with rich chocolate syrup and cocoa.",
-      image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400&auto=format&fit=crop&q=80",
+      image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400&h=400&auto=format&fm=webp&fit=crop&q=75",
       featured: true
     }
   ];
@@ -147,17 +146,12 @@ export default function DemoSection() {
                     <ExternalLink size={12} />
                   </a>
 
-                  <a
-                    href="https://www.instagram.com/banke_bihari_fastfood_adda?knvt=MWdrYmVxbnYwZ2cybg=="
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="demo-social-btn instagram-badge-btn"
-                    title="Customers tap this to follow your Instagram"
-                  >
-                    <Instagram size={15} />
-                    <span>Follow Us on Instagram</span>
-                    <ExternalLink size={12} />
-                  </a>
+                  <InstagramFollowButton
+                    url="https://www.instagram.com/banke_bihari_fastfood_adda?knvt=MWdrYmVxbnYwZ2cybg=="
+                    restaurantName="Banke Bihari Fast Food"
+                    variant="banner"
+                    label="Follow us on Instagram"
+                  />
                 </div>
               </div>
 
@@ -194,7 +188,7 @@ export default function DemoSection() {
                   filtered.map((dish) => (
                     <div key={dish.id} className="demo-dish-card">
                       <div className="demo-dish-image-wrap">
-                        <img src={dish.image} alt={dish.name} loading="lazy" />
+                        <DishImage src={dish.image} alt={dish.name} category={dish.category} />
                         <span className={`demo-diet-tag ${dish.dietary}`}>
                           {dish.dietary === "veg" ? "Pure Veg" : "Non-Veg"}
                         </span>

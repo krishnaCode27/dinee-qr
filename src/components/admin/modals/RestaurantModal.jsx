@@ -2,8 +2,10 @@ import React, { useState, useEffect } from "react";
 import Modal from "../../common/Modal";
 import { useApp } from "../../../context/AppContext";
 import { TEMPLATES } from "../../../data/seedData";
-import { sanitizeGoogleReviewUrl, sanitizeInstagramUrl, sanitizePhone, sanitizeUrl, sanitizeText } from "../../../utils/security";
-import { Store, User, Mail, Phone, MapPin, Clock, Palette, Sparkles, Image as ImageIcon, Star, Instagram, ExternalLink } from "lucide-react";
+import { sanitizeGoogleReviewUrl, sanitizeInstagramUrl, sanitizePhone, sanitizeImageUrl, sanitizeText } from "../../../utils/security";
+import { processDishImageUpload } from "../../../utils/imageUpload";
+import DishImage from "../../common/DishImage";
+import { Sparkles, Star, Instagram, ExternalLink, Upload, Trash2 } from "lucide-react";
 
 export default function RestaurantModal({ isOpen, onClose, restaurant = null }) {
   const { addRestaurant, updateRestaurant } = useApp();
@@ -30,8 +32,10 @@ export default function RestaurantModal({ isOpen, onClose, restaurant = null }) 
     instagramUrl: "",
     instagramEnabled: false
   });
+  const [formError, setFormError] = useState("");
 
   useEffect(() => {
+    setFormError("");
     if (restaurant) {
       setFormData({
         name: restaurant.name || "",
@@ -77,10 +81,32 @@ export default function RestaurantModal({ isOpen, onClose, restaurant = null }) 
     }
   }, [restaurant, isOpen]);
 
+  const handleCoverUpload = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setFormError("");
+    const result = await processDishImageUpload(file, { maxWidth: 1200, maxHeight: 700, quality: 0.82 });
+    if (!result.ok) {
+      setFormError(result.error || "Cover upload failed.");
+      return;
+    }
+    setFormData((prev) => ({ ...prev, coverImage: result.dataUrl }));
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
+    setFormError("");
     const cleanName = sanitizeText(formData.name, 120);
     if (!cleanName) return;
+
+    const cleanInsta = formData.instagramUrl.trim() ? sanitizeInstagramUrl(formData.instagramUrl) : "";
+    if (formData.instagramUrl.trim() && !cleanInsta) {
+      setFormError("Please enter a valid Instagram profile URL (instagram.com/username) or @handle.");
+      return;
+    }
+
+    const cleanCover = formData.coverImage.trim() ? sanitizeImageUrl(formData.coverImage) : "";
 
     // Sanitize and validate inputs
     const sanitizedData = {
@@ -93,9 +119,9 @@ export default function RestaurantModal({ isOpen, onClose, restaurant = null }) 
       address: sanitizeText(formData.address, 200),
       tagline: sanitizeText(formData.tagline, 150),
       description: sanitizeText(formData.description, 500),
-      coverImage: sanitizeUrl(formData.coverImage),
+      coverImage: cleanCover,
       googleReviewUrl: sanitizeGoogleReviewUrl(formData.googleReviewUrl),
-      instagramUrl: sanitizeInstagramUrl(formData.instagramUrl)
+      instagramUrl: cleanInsta
     };
 
     if (isEditing) {
@@ -252,15 +278,48 @@ export default function RestaurantModal({ isOpen, onClose, restaurant = null }) 
           />
         </label>
 
-        <label className="form-field-full">
-          <span className="field-label">Cover Image URL (Optional)</span>
-          <input
-            type="url"
-            placeholder="https://images.unsplash.com/photo-..."
-            value={formData.coverImage}
-            onChange={(e) => setFormData({ ...formData, coverImage: e.target.value })}
-          />
-        </label>
+        <div className="form-field-full">
+          <span className="field-label">Cover / Banner Image (Upload or URL)</span>
+          <div className="admin-photo-picker-row">
+            <div className="admin-photo-preview-box is-wide">
+              <DishImage
+                src={formData.coverImage}
+                alt={`${formData.name || "Restaurant"} cover preview`}
+                category={formData.category}
+              />
+            </div>
+            <div className="admin-photo-controls">
+              <div className="admin-photo-buttons">
+                <label className="btn btn-outline btn-xs" style={{ cursor: "pointer" }}>
+                  <Upload size={13} />
+                  <span>Upload Banner</span>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/avif"
+                    onChange={handleCoverUpload}
+                    style={{ display: "none" }}
+                  />
+                </label>
+                {formData.coverImage && (
+                  <button
+                    type="button"
+                    className="btn btn-outline btn-xs"
+                    onClick={() => setFormData({ ...formData, coverImage: "" })}
+                  >
+                    <Trash2 size={13} />
+                    <span>Clear</span>
+                  </button>
+                )}
+              </div>
+              <input
+                type="text"
+                placeholder="Or paste HTTPS cover image URL..."
+                value={formData.coverImage.startsWith("data:") ? "" : formData.coverImage}
+                onChange={(e) => setFormData({ ...formData, coverImage: e.target.value })}
+              />
+            </div>
+          </div>
+        </div>
 
         <label className="form-field-full">
           <span className="field-label">Short Description / Story</span>
@@ -352,9 +411,9 @@ export default function RestaurantModal({ isOpen, onClose, restaurant = null }) 
                 </span>
               </label>
 
-              {formData.instagramUrl && (
+              {sanitizeInstagramUrl(formData.instagramUrl) && (
                 <a
-                  href={formData.instagramUrl}
+                  href={sanitizeInstagramUrl(formData.instagramUrl)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-xs btn-outline preview-link-btn"
@@ -365,18 +424,27 @@ export default function RestaurantModal({ isOpen, onClose, restaurant = null }) 
             </div>
 
             <input
-              type="url"
-              placeholder="Instagram Profile URL (e.g. https://instagram.com/my_restaurant)"
+              type="text"
+              placeholder="Instagram Profile URL or @handle (e.g. https://www.instagram.com/my_restaurant)"
               value={formData.instagramUrl}
-              onChange={(e) => setFormData({
-                ...formData,
-                instagramUrl: e.target.value,
-                instagramEnabled: e.target.value ? formData.instagramEnabled : false
-              })}
+              onChange={(e) => {
+                setFormError("");
+                setFormData({
+                  ...formData,
+                  instagramUrl: e.target.value,
+                  instagramEnabled: e.target.value ? formData.instagramEnabled : false
+                });
+              }}
               className="social-url-input"
             />
           </div>
         </div>
+
+        {formError && (
+          <p className="field-error-text" role="alert" style={{ marginBottom: "12px" }}>
+            {formError}
+          </p>
+        )}
 
         <div className="modal-actions-bar">
           <button type="button" className="btn btn-outline" onClick={onClose}>

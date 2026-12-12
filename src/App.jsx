@@ -1,5 +1,6 @@
 import React from "react";
 import { Routes, Route, Link, Navigate } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
 import { AppProvider } from "./context/AppContext";
 import ToastContainer from "./components/common/ToastContainer";
 import LandingPage from "./components/landing/LandingPage";
@@ -35,7 +36,8 @@ function NotFoundPage() {
 
 export default function App() {
   return (
-    <AppProvider>
+    <MotionConfig reducedMotion="user">
+      <AppProvider>
       <Routes>
         {/* DineEQR Platform Landing Page */}
         <Route path="/" element={<LandingPage />} />
@@ -73,6 +75,7 @@ export default function App() {
 
       {/* Floating WhatsApp Button for DineEQR routes */}
       <FloatingWhatsAppButton />
-    </AppProvider>
+      </AppProvider>
+    </MotionConfig>
   );
 }

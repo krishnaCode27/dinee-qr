@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from "react";
 import Modal from "../../common/Modal";
 import { useApp } from "../../../context/AppContext";
-import { sanitizeText, sanitizePrice, sanitizeUrl } from "../../../utils/security";
-import { Sparkles, Utensils, Tag, IndianRupee } from "lucide-react";
+import { sanitizeText, sanitizePrice, sanitizeImageUrl } from "../../../utils/security";
+import { processDishImageUpload } from "../../../utils/imageUpload";
+import DishImage from "../../common/DishImage";
+import { Upload, Trash2 } from "lucide-react";
 
 export default function MenuItemModal({
   isOpen,
@@ -25,8 +27,11 @@ export default function MenuItemModal({
     available: true,
     featured: false
   });
+  const [uploadError, setUploadError] = useState("");
+  const [isUploading, setIsUploading] = useState(false);
 
   useEffect(() => {
+    setUploadError("");
     if (item) {
       setFormData({
         name: item.name || "",
@@ -52,18 +57,39 @@ export default function MenuItemModal({
     }
   }, [item, categories, isOpen]);
 
+  const handleImageUpload = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setUploadError("");
+    setIsUploading(true);
+    const result = await processDishImageUpload(file, { maxWidth: 500, maxHeight: 500, quality: 0.8 });
+    setIsUploading(false);
+    if (!result.ok) {
+      setUploadError(result.error || "Image upload failed.");
+      return;
+    }
+    setFormData((prev) => ({ ...prev, image: result.dataUrl }));
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     const cleanName = sanitizeText(formData.name, 120);
     const validPrice = sanitizePrice(formData.price);
     if (!cleanName || validPrice === null) return;
 
+    const cleanImage = formData.image.trim() ? sanitizeImageUrl(formData.image) : "";
+    if (formData.image.trim() && !cleanImage) {
+      setUploadError("Please enter a valid HTTP(S) image URL or upload a PNG/JPG/WebP image.");
+      return;
+    }
+
     const sanitizedData = {
       ...formData,
       name: cleanName,
       price: validPrice,
       description: sanitizeText(formData.description, 500),
-      image: sanitizeUrl(formData.image)
+      image: cleanImage
     };
 
     if (isEditing) {
@@ -148,15 +174,59 @@ export default function MenuItemModal({
           </label>
         </div>
 
-        <label className="form-field-full">
-          <span className="field-label">Photo URL (Optional)</span>
-          <input
-            type="url"
-            placeholder="https://images.unsplash.com/photo-..."
-            value={formData.image}
-            onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-          />
-        </label>
+        <div className="form-field-full">
+          <span className="field-label">Dish Photo (Upload or URL)</span>
+          <div className="admin-photo-picker-row">
+            <div className="admin-photo-preview-box">
+              <DishImage
+                src={formData.image}
+                alt={formData.name || "Dish preview"}
+                category={formData.category}
+              />
+            </div>
+            <div className="admin-photo-controls">
+              <div className="admin-photo-buttons">
+                <label className="btn btn-outline btn-xs" style={{ cursor: "pointer" }}>
+                  <Upload size={13} />
+                  <span>{isUploading ? "Optimizing..." : "Upload Photo"}</span>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/avif"
+                    onChange={handleImageUpload}
+                    style={{ display: "none" }}
+                  />
+                </label>
+                {formData.image && (
+                  <button
+                    type="button"
+                    className="btn btn-outline btn-xs"
+                    onClick={() => {
+                      setFormData({ ...formData, image: "" });
+                      setUploadError("");
+                    }}
+                  >
+                    <Trash2 size={13} />
+                    <span>Remove</span>
+                  </button>
+                )}
+              </div>
+              <input
+                type="text"
+                placeholder="Or paste HTTPS image URL..."
+                value={formData.image.startsWith("data:") ? "" : formData.image}
+                onChange={(e) => {
+                  setUploadError("");
+                  setFormData({ ...formData, image: e.target.value });
+                }}
+              />
+              {uploadError && (
+                <p className="field-error-text" role="alert">
+                  {uploadError}
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
 
         <label className="form-field-full">
           <span className="field-label">Description & Ingredients</span>

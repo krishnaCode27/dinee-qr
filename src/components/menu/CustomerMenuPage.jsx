@@ -1,10 +1,12 @@
-import React, { useEffect, useState, useMemo } from "react";
+import React, { useEffect, useState, useMemo, useRef } from "react";
 import { useParams, useSearchParams, Link } from "react-router-dom";
 import { useApp } from "../../context/AppContext";
 import { TEMPLATES } from "../../data/seedData";
 import BrandLogo, { CircularBrandLogo } from "../common/BrandLogo";
+import DishImage from "../common/DishImage";
+import InstagramFollowButton from "../common/InstagramFollowButton";
 import OrderCartDrawer from "./OrderCartDrawer";
-import { sanitizeGoogleReviewUrl, sanitizeInstagramUrl, sanitizePhone, sanitizeUrl } from "../../utils/security";
+import { sanitizeGoogleReviewUrl, sanitizeInstagramUrl, sanitizePhone, sanitizeImageUrl } from "../../utils/security";
 import {
   Search,
   Phone,
@@ -19,9 +21,8 @@ import {
   Utensils,
   Share2,
   ChevronRight,
-  Star,
-  Instagram,
-  ExternalLink
+  ExternalLink,
+  X
 } from "lucide-react";
 
 export default function CustomerMenuPage() {
@@ -36,18 +37,29 @@ export default function CustomerMenuPage() {
   const [cart, setCart] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [shareFeedback, setShareFeedback] = useState(false);
+  const trackedSlugRef = useRef(null);
 
   // Find restaurant
   const restaurant = useMemo(() => {
     return restaurants.find((r) => r.slug === slug || r.id === slug);
   }, [restaurants, slug]);
 
-  // Track page view once
+  // Track page view once per slug
   useEffect(() => {
-    if (restaurant) {
+    if (restaurant?.slug && trackedSlugRef.current !== restaurant.slug) {
+      trackedSlugRef.current = restaurant.slug;
       incrementViews(restaurant.slug);
     }
   }, [restaurant?.slug, incrementViews]);
+
+  useEffect(() => {
+    if (restaurant?.name) {
+      document.title = `${restaurant.name} — Digital Menu | DineEQR`;
+    }
+    return () => {
+      document.title = "DineEQR | Digital QR Menu Platform by Black Cardinal";
+    };
+  }, [restaurant?.name]);
 
   if (!restaurant) {
     return (
@@ -234,12 +246,12 @@ export default function CustomerMenuPage() {
         </div>
       )}
 
-      {/* Hero Cover Banner */}
+      {/* Compact Mobile-First Hero Cover Banner */}
       <section
         className="public-restaurant-hero"
         style={{
-          backgroundImage: sanitizeUrl(restaurant.coverImage)
-            ? `linear-gradient(to bottom, rgba(17,19,23,0.3) 0%, rgba(17,19,23,0.85) 100%), url("${sanitizeUrl(restaurant.coverImage)}")`
+          backgroundImage: sanitizeImageUrl(restaurant.coverImage)
+            ? `linear-gradient(to bottom, rgba(17,19,23,0.45) 0%, rgba(17,19,23,0.88) 100%), url("${sanitizeImageUrl(restaurant.coverImage)}")`
             : "linear-gradient(135deg, #111317 0%, #202633 100%)"
         }}
       >
@@ -251,25 +263,30 @@ export default function CustomerMenuPage() {
           <div className="public-rest-info">
             <div className="public-title-row">
               <h1 className="public-rest-title">{restaurant.name}</h1>
-              <span className="verified-pill">Verified Menu</span>
             </div>
 
-            <p className="public-tagline-text">
-              {restaurant.tagline || restaurant.description}
-            </p>
+            {(restaurant.tagline || restaurant.description) && (
+              <p className="public-tagline-text">
+                {restaurant.tagline || restaurant.description}
+              </p>
+            )}
 
             <div className="public-meta-chips">
-              <div className="meta-chip">
-                <MapPin size={13} />
-                <span>{restaurant.address ? `${restaurant.address}, ${restaurant.city}` : restaurant.city}</span>
-              </div>
-              <div className="meta-chip">
-                <Clock size={13} />
-                <span>{restaurant.openingHours || "11:00 AM – 11:00 PM"}</span>
-              </div>
-              {restaurant.phone && (
-                <a href={sanitizePhone(restaurant.phone) ? `tel:${sanitizePhone(restaurant.phone)}` : "#"} className="meta-chip phone-chip">
-                  <Phone size={13} />
+              {(restaurant.address || restaurant.city) && (
+                <div className="meta-chip">
+                  <MapPin size={13} aria-hidden="true" />
+                  <span>{restaurant.address ? `${restaurant.address}, ${restaurant.city}` : restaurant.city}</span>
+                </div>
+              )}
+              {restaurant.openingHours && (
+                <div className="meta-chip">
+                  <Clock size={13} aria-hidden="true" />
+                  <span>{restaurant.openingHours}</span>
+                </div>
+              )}
+              {sanitizePhone(restaurant.phone) && (
+                <a href={`tel:${sanitizePhone(restaurant.phone)}`} className="meta-chip phone-chip">
+                  <Phone size={13} aria-hidden="true" />
                   <span>Call: {restaurant.phone}</span>
                 </a>
               )}
@@ -277,7 +294,7 @@ export default function CustomerMenuPage() {
 
             {/* Social & Review Promotion Actions */}
             {((restaurant.googleReviewEnabled && sanitizeGoogleReviewUrl(restaurant.googleReviewUrl)) ||
-              (restaurant.instagramEnabled && sanitizeInstagramUrl(restaurant.instagramUrl))) && (
+              (restaurant.instagramEnabled !== false && sanitizeInstagramUrl(restaurant.instagramUrl))) && (
               <div className="public-social-badges-row">
                 {restaurant.googleReviewEnabled && sanitizeGoogleReviewUrl(restaurant.googleReviewUrl) && (
                   <a
@@ -287,23 +304,18 @@ export default function CustomerMenuPage() {
                     className="public-social-pill google-pill"
                     title={`Rate ${restaurant.name} on Google`}
                   >
-                    <span className="pill-star-icon">⭐</span>
+                    <span className="pill-star-icon" aria-hidden="true">⭐</span>
                     <span>Rate Us on Google</span>
-                    <ExternalLink size={12} />
+                    <ExternalLink size={12} aria-hidden="true" />
                   </a>
                 )}
-                {restaurant.instagramEnabled && sanitizeInstagramUrl(restaurant.instagramUrl) && (
-                  <a
-                    href={sanitizeInstagramUrl(restaurant.instagramUrl)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="public-social-pill insta-pill"
-                    title={`Follow ${restaurant.name} on Instagram`}
-                  >
-                    <span className="pill-insta-icon">📸</span>
-                    <span>Follow Us on Instagram</span>
-                    <ExternalLink size={12} />
-                  </a>
+                {restaurant.instagramEnabled !== false && (
+                  <InstagramFollowButton
+                    url={restaurant.instagramUrl}
+                    restaurantName={restaurant.name}
+                    variant="pill"
+                    label="Follow us on Instagram"
+                  />
                 )}
               </div>
             )}
@@ -313,64 +325,83 @@ export default function CustomerMenuPage() {
 
       {/* Main Menu Body */}
       <main className="public-menu-content">
-        {/* Sticky Search & Dietary Filter Bar */}
+        {/* Sticky Search, Dietary & Category Navigation Bar */}
         <div className="public-filter-sticky-bar">
           <div className="public-search-wrap">
-            <Search size={15} className="public-search-icon" />
+            <Search size={15} className="public-search-icon" aria-hidden="true" />
             <input
               type="text"
               placeholder={`Search in ${restaurant.name}...`}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label={`Search dishes in ${restaurant.name}`}
             />
+            {searchQuery && (
+              <button
+                type="button"
+                className="public-search-clear-btn"
+                onClick={() => setSearchQuery("")}
+                aria-label="Clear search"
+              >
+                <X size={13} />
+              </button>
+            )}
           </div>
 
           <div className="public-diet-filters">
             <button
+              type="button"
               className={`diet-tab-btn ${dietFilter === "all" ? "is-active" : ""}`}
               onClick={() => setDietFilter("all")}
+              aria-pressed={dietFilter === "all"}
             >
               All
             </button>
             <button
+              type="button"
               className={`diet-tab-btn ${dietFilter === "veg" ? "is-active" : ""}`}
               onClick={() => setDietFilter("veg")}
+              aria-pressed={dietFilter === "veg"}
             >
               <span className="diet-dot veg" /> Pure Veg
             </button>
             <button
+              type="button"
               className={`diet-tab-btn ${dietFilter === "non-veg" ? "is-active" : ""}`}
               onClick={() => setDietFilter("non-veg")}
+              aria-pressed={dietFilter === "non-veg"}
             >
               <span className="diet-dot non-veg" /> Non-Veg
             </button>
           </div>
-        </div>
 
-        {/* Categories Horizontal Scroll */}
-        <div className="public-categories-bar">
-          <button
-            className={`cat-tab-btn ${activeCategory === "All" ? "is-active" : ""}`}
-            onClick={() => setActiveCategory("All")}
-          >
-            All Items
-          </button>
-          {categories.map((c) => (
+          {/* Categories Horizontal Scroll (Sticky with search bar) */}
+          <div className="public-categories-bar" role="tablist" aria-label="Menu categories">
             <button
-              key={c}
-              className={`cat-tab-btn ${activeCategory === c ? "is-active" : ""}`}
-              onClick={() => setActiveCategory(c)}
+              type="button"
+              className={`cat-tab-btn ${activeCategory === "All" ? "is-active" : ""}`}
+              onClick={() => setActiveCategory("All")}
             >
-              {c}
+              All Items
             </button>
-          ))}
+            {categories.map((c) => (
+              <button
+                type="button"
+                key={c}
+                className={`cat-tab-btn ${activeCategory === c ? "is-active" : ""}`}
+                onClick={() => setActiveCategory(c)}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* Featured Specials Strip */}
+        {/* Featured Specials Strip (Shown only when real featured items exist) */}
         {activeCategory === "All" && !searchQuery && featuredItems.length > 0 && (
           <section className="public-featured-section">
             <div className="featured-section-title">
-              <Sparkles size={16} className="text-coral" />
+              <Sparkles size={16} className="text-coral" aria-hidden="true" />
               <span>Chef's Recommended Specials</span>
             </div>
 
@@ -380,34 +411,47 @@ export default function CustomerMenuPage() {
 
                 return (
                   <div key={`featured-${item.id}`} className="featured-dish-card">
-                    {sanitizeUrl(item.image) && (
-                      <div
-                        className="featured-dish-img"
-                        style={{ backgroundImage: `url("${sanitizeUrl(item.image)}")` }}
+                    <div className="featured-dish-img-wrap">
+                      <DishImage
+                        src={item.image}
+                        alt={item.name}
+                        category={item.category}
+                        className="featured-dish-img-el"
                       />
-                    )}
+                    </div>
                     <div className="featured-dish-body">
                       <div className="featured-dish-top">
-                        <span className={`diet-dot ${item.dietary || "veg"}`} />
-                        <span className="featured-badge-pill">Recommended</span>
+                        {item.dietary && <span className={`diet-dot ${item.dietary}`} />}
+                        <span className="featured-badge-pill">Popular</span>
                       </div>
                       <h4 className="featured-dish-name">{item.name}</h4>
-                      <p className="featured-dish-desc">{item.description}</p>
+                      {item.description && (
+                        <p className="featured-dish-desc">{item.description}</p>
+                      )}
 
                       <div className="featured-dish-footer">
                         <strong className="featured-price">₹{item.price}</strong>
                         {inCartItem ? (
                           <div className="mini-qty-box">
-                            <button onClick={() => handleUpdateQty(item.id, inCartItem.quantity - 1)}>
+                            <button
+                              type="button"
+                              onClick={() => handleUpdateQty(item.id, inCartItem.quantity - 1)}
+                              aria-label={`Decrease ${item.name} quantity`}
+                            >
                               <Minus size={12} />
                             </button>
                             <span>{inCartItem.quantity}</span>
-                            <button onClick={() => handleUpdateQty(item.id, inCartItem.quantity + 1)}>
+                            <button
+                              type="button"
+                              onClick={() => handleUpdateQty(item.id, inCartItem.quantity + 1)}
+                              aria-label={`Increase ${item.name} quantity`}
+                            >
                               <Plus size={12} />
                             </button>
                           </div>
                         ) : (
                           <button
+                            type="button"
                             className="btn btn-primary btn-xs add-tray-btn"
                             onClick={() => handleAddToCart(item)}
                           >
@@ -427,13 +471,25 @@ export default function CustomerMenuPage() {
         <section className="public-dishes-container">
           {filteredItems.length === 0 ? (
             <div className="public-empty-dishes">
-              <Utensils size={36} />
+              <Utensils size={36} aria-hidden="true" />
               <h4>No dishes found</h4>
-              <p>Try clearing your search query or switching dietary filters.</p>
+              <p>Try clearing your search query or switching category and dietary filters.</p>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                style={{ marginTop: "12px" }}
+                onClick={() => {
+                  setSearchQuery("");
+                  setActiveCategory("All");
+                  setDietFilter("all");
+                }}
+              >
+                Reset All Filters
+              </button>
             </div>
           ) : (
             <div className="dishes-list-grid">
-              {filteredItems.map((item) => {
+              {filteredItems.map((item, idx) => {
                 const isAvailable = item.available !== false;
                 const inCartItem = cart.find((i) => i.id === item.id);
 
@@ -443,30 +499,35 @@ export default function CustomerMenuPage() {
                     className={`public-dish-card ${!isAvailable ? "is-sold-out" : ""}`}
                   >
                     <div className="dish-card-main">
-                      <div className="dish-header-row">
-                        <span className={`diet-dot ${item.dietary || "veg"}`} />
-                        {item.featured && (
-                          <span className="dish-chef-badge">Chef's Special</span>
-                        )}
-                        {!isAvailable && (
-                          <span className="dish-soldout-badge">Sold Out</span>
-                        )}
-                      </div>
+                      {(item.dietary || item.featured || !isAvailable) && (
+                        <div className="dish-header-row">
+                          {item.dietary && <span className={`diet-dot ${item.dietary}`} />}
+                          {item.featured && (
+                            <span className="dish-chef-badge">Bestseller</span>
+                          )}
+                          {!isAvailable && (
+                            <span className="dish-soldout-badge">Sold Out</span>
+                          )}
+                        </div>
+                      )}
 
                       <h3 className="dish-name">{item.name}</h3>
-                      <p className="dish-description">{item.description}</p>
+                      {item.description && (
+                        <p className="dish-description">{item.description}</p>
+                      )}
                       <strong className="dish-price">₹{item.price}</strong>
                     </div>
 
                     <div className="dish-card-media">
-                      {sanitizeUrl(item.image) ? (
-                        <div
-                          className="dish-photo"
-                          style={{ backgroundImage: `url("${sanitizeUrl(item.image)}")` }}
+                      <div className="dish-photo-wrap">
+                        <DishImage
+                          src={item.image}
+                          alt={item.name}
+                          category={item.category}
+                          className="dish-photo-img"
+                          priority={idx < 4}
                         />
-                      ) : (
-                        <div className="dish-photo-emoji">🍽️</div>
-                      )}
+                      </div>
 
                       {/* Add button below image */}
                       {isAvailable && (
@@ -474,23 +535,27 @@ export default function CustomerMenuPage() {
                           {inCartItem ? (
                             <div className="item-qty-selector">
                               <button
+                                type="button"
                                 onClick={() => handleUpdateQty(item.id, inCartItem.quantity - 1)}
-                                aria-label="Decrease quantity"
+                                aria-label={`Decrease ${item.name} quantity`}
                               >
                                 <Minus size={13} />
                               </button>
                               <span>{inCartItem.quantity}</span>
                               <button
+                                type="button"
                                 onClick={() => handleUpdateQty(item.id, inCartItem.quantity + 1)}
-                                aria-label="Increase quantity"
+                                aria-label={`Increase ${item.name} quantity`}
                               >
                                 <Plus size={13} />
                               </button>
                             </div>
                           ) : (
                             <button
+                              type="button"
                               className="btn btn-outline btn-sm add-dish-btn"
                               onClick={() => handleAddToCart(item)}
+                              aria-label={`Add ${item.name} to order tray`}
                             >
                               Add +
                             </button>
@@ -506,35 +571,31 @@ export default function CustomerMenuPage() {
         </section>
 
         {/* Bottom Social Engagement Box */}
-        {((restaurant.googleReviewEnabled && restaurant.googleReviewUrl) ||
-          (restaurant.instagramEnabled && restaurant.instagramUrl)) && (
+        {((restaurant.googleReviewEnabled && sanitizeGoogleReviewUrl(restaurant.googleReviewUrl)) ||
+          (restaurant.instagramEnabled !== false && sanitizeInstagramUrl(restaurant.instagramUrl))) && (
           <div className="menu-bottom-engagement-box">
-            <h4>Loved your dining experience?</h4>
-            <p>Support {restaurant.name} by leaving a quick 5-star review or following us on Instagram for daily chef specials.</p>
+            <h4>Connect with {restaurant.name}</h4>
+            <p>Stay updated on specials or share your dining feedback directly with us.</p>
             <div className="engagement-buttons-row">
-              {restaurant.googleReviewEnabled && restaurant.googleReviewUrl && (
+              {restaurant.googleReviewEnabled && sanitizeGoogleReviewUrl(restaurant.googleReviewUrl) && (
                 <a
-                  href={restaurant.googleReviewUrl}
+                  href={sanitizeGoogleReviewUrl(restaurant.googleReviewUrl)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="social-action-btn google-review-btn"
                 >
-                  <span className="btn-star">⭐</span>
+                  <span className="btn-star" aria-hidden="true">⭐</span>
                   <span>Rate Us on Google</span>
-                  <ExternalLink size={14} />
+                  <ExternalLink size={14} aria-hidden="true" />
                 </a>
               )}
-              {restaurant.instagramEnabled && restaurant.instagramUrl && (
-                <a
-                  href={restaurant.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-action-btn instagram-btn"
-                >
-                  <Instagram size={15} />
-                  <span>Follow Us on Instagram</span>
-                  <ExternalLink size={14} />
-                </a>
+              {restaurant.instagramEnabled !== false && (
+                <InstagramFollowButton
+                  url={restaurant.instagramUrl}
+                  restaurantName={restaurant.name}
+                  variant="banner"
+                  label="Follow us on Instagram"
+                />
               )}
             </div>
           </div>

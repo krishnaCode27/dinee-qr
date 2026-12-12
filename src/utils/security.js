@@ -15,7 +15,7 @@ export function sanitizeUrl(url) {
   if (!trimmed) return "";
 
   // Prohibit backslashes, control chars, and null bytes (defends against CVE-2025-68470 open redirects)
-  if (/[\u0000\\%5c]/i.test(trimmed)) {
+  if (/[\u0000\\]|%5c/i.test(trimmed)) {
     return "";
   }
 
@@ -77,7 +77,30 @@ export function sanitizeGoogleReviewUrl(url) {
 }
 
 /**
- * Validates Instagram profile URLs
+ * Validates and sanitizes image URLs.
+ * Allows http:, https:, safe single-slash relative URLs, and safe raster data:image/*;base64 URIs
+ * (specifically excluding image/svg+xml which can embed scripts).
+ * @param {string} url
+ * @returns {string}
+ */
+export function sanitizeImageUrl(url) {
+  if (!url || typeof url !== "string") return "";
+  const trimmed = url.trim();
+  if (!trimmed) return "";
+
+  // Allow safe raster data URIs uploaded via Admin image picker (no SVG)
+  if (/^data:image\/(jpeg|jpg|png|webp|avif);base64,[A-Za-z0-9+/=]+$/i.test(trimmed)) {
+    if (trimmed.length <= 2 * 1024 * 1024) {
+      return trimmed;
+    }
+    return "";
+  }
+
+  return sanitizeUrl(trimmed);
+}
+
+/**
+ * Validates Instagram profile URLs strictly against Instagram hostnames
  * @param {string} url
  * @returns {string} Safe Instagram URL or empty string
  */
@@ -86,18 +109,24 @@ export function sanitizeInstagramUrl(url) {
   const trimmed = url.trim();
   if (!trimmed) return "";
 
-  // If user entered handle without URL (e.g., "@blackcardinal1" or "blackcardinal1")
+  // If user entered handle without URL (e.g., "@banke_bihari_fastfood_adda")
   if (/^@?[a-zA-Z0-9._]{1,30}$/.test(trimmed)) {
     const handle = trimmed.replace(/^@/, "");
-    return `https://instagram.com/${handle}`;
+    return `https://www.instagram.com/${handle}`;
   }
 
   const safe = sanitizeUrl(trimmed);
   if (!safe) return "";
   try {
     const parsed = new URL(safe);
-    if (parsed.hostname.toLowerCase().includes("instagram.com")) {
-      return safe;
+    const host = parsed.hostname.toLowerCase();
+    const isInstagramHost =
+      host === "instagram.com" ||
+      host === "www.instagram.com" ||
+      host === "m.instagram.com" ||
+      host === "instagr.am";
+    if (!isInstagramHost) {
+      return "";
     }
     return safe;
   } catch {

@@ -56,6 +56,25 @@ export const storage = {
                   updates.templateId = "poster";
                   updates.posterLightApplied = true;
                 }
+                if (!r.imageAuditApplied && Array.isArray(r.items)) {
+                  const seedMap = new Map((bbSeed.items || []).map((si) => [si.id, si]));
+                  updates.items = r.items.map((item) => {
+                    const seedItem = seedMap.get(item.id);
+                    if (!seedItem) return item;
+                    return {
+                      ...seedItem,
+                      ...item,
+                      image:
+                        item.image && !item.image.includes("images.unsplash.com/photo-")
+                          ? item.image
+                          : seedItem.image,
+                      hasSizes: seedItem.hasSizes ?? item.hasSizes,
+                      sizes: seedItem.sizes ?? item.sizes,
+                      subGroup: seedItem.subGroup ?? item.subGroup
+                    };
+                  });
+                  updates.imageAuditApplied = true;
+                }
                 if (Object.keys(updates).length > 0) {
                   changed = true;
                   return { ...r, ...updates };

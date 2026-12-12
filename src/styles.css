@@ -3842,10 +3842,11 @@ input:focus, select:focus, textarea:focus {
   flex-direction: column;
   background-color: var(--color-cream);
   color: var(--color-primary);
+  overflow-x: hidden;
 }
 
 .public-menu-header {
-  height: 56px;
+  height: 54px;
   background-color: rgba(250, 248, 245, 0.95);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(17, 19, 23, 0.08);
@@ -3858,9 +3859,9 @@ input:focus, select:focus, textarea:focus {
 
 .public-header-container {
   width: 100%;
-  max-width: 640px;
+  max-width: 920px;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3902,19 +3903,20 @@ input:focus, select:focus, textarea:focus {
   color: var(--color-coral);
 }
 
-/* Restaurant Hero */
+/* Restaurant Hero — Compact mobile-first */
 .public-restaurant-hero {
   background-size: cover;
   background-position: center;
-  padding: 40px 16px 28px;
+  padding: 20px 14px 18px;
   color: var(--color-white);
 }
 
 .public-hero-content {
-  max-width: 640px;
+  max-width: 920px;
   margin: 0 auto;
   display: flex;
-  gap: 16px;
+  gap: 14px;
+  align-items: flex-start;
 }
 
 .public-avatar-box {
@@ -3988,22 +3990,24 @@ input:focus, select:focus, textarea:focus {
 
 /* Menu Content Container */
 .public-menu-content {
-  max-width: 640px;
+  max-width: 920px;
   width: 100%;
   margin: 0 auto;
-  padding: 0 16px 80px;
+  padding: 0 14px 92px;
   flex: 1;
 }
 
 .public-filter-sticky-bar {
   position: sticky;
-  top: 56px;
+  top: 54px;
   z-index: 35;
   background-color: var(--color-cream);
-  padding: 12px 0 8px;
+  padding: 10px 0 6px;
+  margin-bottom: 10px;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  border-bottom: 1px solid rgba(17, 19, 23, 0.07);
 }
 
 .public-search-wrap {
@@ -4016,13 +4020,30 @@ input:focus, select:focus, textarea:focus {
   position: absolute;
   left: 12px;
   color: var(--color-text-muted);
+  pointer-events: none;
 }
 
 .public-search-wrap input {
   padding-left: 36px;
+  padding-right: 36px;
   border-radius: var(--radius-full);
   height: 40px;
   background-color: var(--color-white);
+  width: 100%;
+}
+
+.public-search-clear-btn {
+  position: absolute;
+  right: 10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(17, 19, 23, 0.08);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
 }
 
 .public-diet-filters {
@@ -4054,7 +4075,12 @@ input:focus, select:focus, textarea:focus {
   align-items: center;
   gap: 6px;
   overflow-x: auto;
-  padding: 8px 0 14px;
+  padding: 2px 0 4px;
+  scrollbar-width: none;
+}
+
+.public-categories-bar::-webkit-scrollbar {
+  display: none;
 }
 
 .cat-tab-btn {
@@ -4109,10 +4135,18 @@ input:focus, select:focus, textarea:focus {
   flex-direction: column;
 }
 
-.featured-dish-img {
-  height: 110px;
-  background-size: cover;
-  background-position: center;
+.featured-dish-img-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: var(--color-cream-soft);
+  overflow: hidden;
+}
+
+.featured-dish-img-el {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .featured-dish-body {
@@ -4190,9 +4224,16 @@ input:focus, select:focus, textarea:focus {
 
 /* Dishes List */
 .dishes-list-grid {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .dishes-list-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
 }
 
 .public-dish-card {
@@ -4270,12 +4311,30 @@ input:focus, select:focus, textarea:focus {
   flex-shrink: 0;
 }
 
-.dish-photo {
+.dish-photo-wrap {
   width: 96px;
-  height: 84px;
+  height: 96px;
+  aspect-ratio: 1 / 1;
   border-radius: var(--radius-md);
-  background-size: cover;
-  background-position: center;
+  overflow: hidden;
+  background-color: var(--color-cream-soft);
+  border: 1px solid rgba(17, 19, 23, 0.06);
+}
+
+.dish-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.25s ease;
+}
+
+.dish-photo-img.is-loading {
+  opacity: 0.4;
+}
+
+.dish-photo-img.is-loaded {
+  opacity: 1;
 }
 
 .dish-photo-emoji {
@@ -6480,5 +6539,169 @@ input:focus, select:focus, textarea:focus {
     border: 2px solid #000000 !important;
     box-shadow: none !important;
     padding: 36px 28px !important;
+  }
+}
+
+/* ==========================================================================
+   Neutral Dish Placeholder, Animated Instagram CTA & Admin Photo Picker
+   ========================================================================== */
+.dish-neutral-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(148, 163, 184, 0.14) 0%, rgba(148, 163, 184, 0.24) 100%);
+  color: rgba(100, 116, 139, 0.78);
+}
+
+.dineeqr-insta-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #F58529 0%, #DD2A7B 52%, #8134AF 100%);
+  color: #FFFFFF !important;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 4px 16px rgba(221, 42, 123, 0.34);
+  overflow: visible;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  white-space: nowrap;
+}
+
+.dineeqr-insta-cta.is-nav {
+  padding: 6px 12px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.dineeqr-insta-cta.is-banner {
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 13.5px;
+}
+
+.dineeqr-insta-cta:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 6px 22px rgba(221, 42, 123, 0.48);
+  filter: brightness(1.06);
+}
+
+.dineeqr-insta-cta:active {
+  transform: scale(0.96);
+}
+
+.dineeqr-insta-glow {
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 1.5px solid rgba(221, 42, 123, 0.45);
+  pointer-events: none;
+  animation: dineeqrInstaPulse 2.6s ease-out infinite;
+}
+
+.dineeqr-insta-sparkle {
+  animation: dineeqrSparkleFloat 2.2s ease-in-out infinite;
+  opacity: 0.92;
+}
+
+@keyframes dineeqrInstaPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.06, 1.18);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.06, 1.18);
+    opacity: 0;
+  }
+}
+
+@keyframes dineeqrSparkleFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(-2px) scale(1.15);
+    opacity: 1;
+  }
+}
+
+.admin-photo-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.admin-photo-preview-box {
+  width: 68px;
+  height: 68px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  flex-shrink: 0;
+  background-color: var(--color-bg-subtle);
+}
+
+.admin-photo-preview-box.is-wide {
+  width: 108px;
+  height: 68px;
+}
+
+.admin-photo-preview-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.admin-photo-controls {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-photo-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.field-error-text {
+  color: #DC2626;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin: 2px 0 0;
+}
+
+@media (max-width: 420px) {
+  .dineeqr-insta-cta.is-nav .dineeqr-insta-sparkle {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dineeqr-insta-glow,
+  .dineeqr-insta-sparkle {
+    animation: none !important;
+  }
+  .dineeqr-insta-cta,
+  .public-dish-card,
+  .dish-photo-img {
+    transition: none !important;
   }
 }
