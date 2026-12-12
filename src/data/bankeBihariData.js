@@ -67,7 +67,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
     price: 79,
     badge: "Mini Pizza",
     description: "Loaded mozzarella cheese baked on a crisp golden mini pizza base.",
-    image: "",
+    image: "/images/dishes/cheese-pizza-mini.jpg",
     spiceLevel: 1,
     featured: false,
     available: true
@@ -81,7 +81,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
     price: 99,
     badge: "Mini Pizza",
     description: "Special spiced paneer cubes with rich cheese and crunchy veggies on a mini crust.",
-    image: "",
+    image: "/images/dishes/sp-cheese-paneer-mini-pizza.jpg",
     spiceLevel: 2,
     featured: true,
     available: true
@@ -95,7 +95,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
     price: 119,
     badge: "Mini Pizza",
     description: "Extra double layer of creamy melted cheese on a crisp mini crust.",
-    image: "",
+    image: "/images/dishes/sp-double-cheese-mini-pizza.jpg",
     spiceLevel: 1,
     featured: true,
     available: true
@@ -111,7 +111,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
     price: 119,
     badge: "Big Pizza",
     description: "Large hand-stretched crust topped with rich creamy dressing, veggies and baked cheese.",
-    image: "",
+    image: "/images/dishes/cream-pizza.jpg",
     spiceLevel: 1,
     featured: false,
     available: true
@@ -153,7 +153,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
     price: 159,
     badge: "Big Pizza",
     description: "Juicy golden sweet corn kernels baked over creamy mozzarella and tangy tomato base.",
-    image: "",
+    image: "/images/dishes/cheese-sweet-corn-pizza.jpg",
     spiceLevel: 1,
     featured: false,
     available: true
@@ -196,7 +196,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
     price: 30,
     badge: "Classic",
     description: "Flaky hot puff pastry stuffed with seasoned masala potato & soft paneer.",
-    image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=400&auto=format&fm=webp&fit=crop&q=75",
+    image: "/images/dishes/sp-paneer-patties.jpg",
     spiceLevel: 1,
     featured: false,
     available: true
@@ -209,7 +209,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
     price: 40,
     badge: "Street Style",
     description: "Crispy crushed patties topped with tangy red & green chutneys, onion and gravy.",
-    image: "",
+    image: "/images/dishes/cut-gravy-patties.jpg",
     spiceLevel: 2,
     featured: false,
     available: true
@@ -222,7 +222,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
     price: 40,
     badge: "Creamy",
     description: "Cut puff patties dressed with rich fresh cream, paneer bits, sev and house spices.",
-    image: "",
+    image: "/images/dishes/cream-cut-paneer-patties.jpg",
     spiceLevel: 1,
     featured: false,
     available: true
@@ -248,7 +248,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
     price: 50,
     badge: "Crunchy",
     description: "Crushed crispy golden patties tossed chaat-style with chutneys, namkeen and tangy masala.",
-    image: "",
+    image: "/images/dishes/chur-chur-patties.jpg",
     spiceLevel: 2,
     featured: true,
     available: true
@@ -456,7 +456,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
     price: 70,
     badge: "Cheesy",
     description: "Creamy masala Maggi topped with generous melted cheese and butter.",
-    image: "",
+    image: "/images/dishes/cheese-maggi.jpg",
     spiceLevel: 1,
     featured: true,
     available: true
@@ -471,7 +471,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
     price: 60,
     badge: "Kulhad",
     description: "Spiced cheese & masala Maggi baked and served piping hot in a traditional earthen kulhad.",
-    image: "",
+    image: "/images/dishes/kulhad-maggi.jpg",
     spiceLevel: 2,
     featured: true,
     available: true
@@ -484,7 +484,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
     price: 60,
     badge: "Kulhad",
     description: "Cheesy bread chunks, pizza sauce, paneer, sweet corn & herbs baked to gooey perfection in a kulhad.",
-    image: "",
+    image: "/images/dishes/kulhad-pizza.jpg",
     spiceLevel: 1,
     featured: true,
     available: true
@@ -581,7 +581,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
     price: 70,
     badge: "Paneer Wrap",
     description: "Spiced golden paneer filling wrapped with creamy sauces, crisp veggies & masala.",
-    image: "",
+    image: "/images/dishes/paneer-wrap-roll.jpg",
     spiceLevel: 2,
     featured: true,
     available: true

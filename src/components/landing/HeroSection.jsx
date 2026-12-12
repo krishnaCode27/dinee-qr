@@ -2,7 +2,8 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { QRCodeSVG } from "qrcode.react";
-import { ArrowUpRight, Eye, Sparkles, CheckCircle2, QrCode, Shield, Utensils, Smartphone, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Eye, Sparkles, CheckCircle2, QrCode, MessageCircle } from "lucide-react";
+import InstagramFollowButton from "../common/InstagramFollowButton";
 import { getWhatsAppUrl } from "../common/FloatingWhatsAppButton";
 
 export default function HeroSection({ onOpenEnquiry }) {
@@ -68,12 +69,29 @@ export default function HeroSection({ onOpenEnquiry }) {
             </div>
             <div className="trust-item">
               <CheckCircle2 size={16} className="text-coral" />
-              <span>Instant price & item updates</span>
+              <span>Instant price &amp; item updates</span>
             </div>
           </div>
 
-          <div className="launch-offer-badge" onClick={onOpenEnquiry}>
-            <Sparkles size={16} className="text-coral" />
+          <div className="hero-metrics-strip" aria-label="Platform highlights">
+            <div className="hero-metric-cell">
+              <strong>8+</strong>
+              <span>Menu Templates</span>
+            </div>
+            <div className="hero-metric-divider" />
+            <div className="hero-metric-cell">
+              <strong>0%</strong>
+              <span>Order Commission</span>
+            </div>
+            <div className="hero-metric-divider" />
+            <div className="hero-metric-cell">
+              <strong>&lt; 2 min</strong>
+              <span>QR Setup</span>
+            </div>
+          </div>
+
+          <div className="launch-offer-badge" onClick={onOpenEnquiry} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") onOpenEnquiry(); }}>
+            <Sparkles size={16} className="launch-sparkle-gold" />
             <span><strong>Launch Special:</strong> First 8 small shops get free custom QR design assistance!</span>
             <span className="claim-link">Claim now →</span>
           </div>
@@ -141,6 +159,15 @@ export default function HeroSection({ onOpenEnquiry }) {
                   </div>
                   <span className="bestseller-chip">Bestseller</span>
                 </div>
+              </div>
+
+              <div className="mockup-social-preview">
+                <InstagramFollowButton
+                  url="https://www.instagram.com/banke_bihari_fastfood_adda?knvt=MWdrYmVxbnYwZ2cybg=="
+                  restaurantName="Banke Bihari Fast Food"
+                  variant="nav"
+                  label="Follow us on Instagram"
+                />
               </div>
 
               <div className="mockup-footer">

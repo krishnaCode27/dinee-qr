@@ -50,7 +50,8 @@ export default function DishImage({
         role="img"
         aria-label={alt ? `${alt} food placeholder` : "Dish placeholder"}
       >
-        <PlaceholderIcon size={24} strokeWidth={1.75} aria-hidden="true" />
+        <PlaceholderIcon size={20} strokeWidth={1.75} aria-hidden="true" />
+        {alt && <span className="dish-placeholder-name">{alt}</span>}
       </div>
     );
   }

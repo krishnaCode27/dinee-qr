@@ -17,6 +17,7 @@ import {
   TrendingUp,
   Award
 } from "lucide-react";
+import InstagramFollowButton from "../common/InstagramFollowButton";
 import { getWhatsAppUrl } from "../common/FloatingWhatsAppButton";
 
 export default function WhyChooseSection() {
@@ -124,16 +125,12 @@ export default function WhyChooseSection() {
 
               {/* Interactive Demo Action Button */}
               <div className="benefit-interactive-preview">
-                <a
-                  href="https://instagram.com/blackcardinal1"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="benefit-action-btn instagram-action-btn"
-                >
-                  <Instagram size={16} />
-                  <span>Follow Us on Instagram</span>
-                  <ExternalLink size={14} />
-                </a>
+                <InstagramFollowButton
+                  url="https://instagram.com/blackcardinal1"
+                  restaurantName="Black Cardinal"
+                  variant="banner"
+                  label="Follow Us on Instagram"
+                />
                 <small className="benefit-note">
                   ✓ Direct profile link displays on your mobile customer menu
                 </small>

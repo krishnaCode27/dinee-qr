@@ -42,7 +42,7 @@ export default function DemoSection() {
       price: 30,
       dietary: "veg",
       description: "Flaky hot puff pastry stuffed with seasoned masala potato & soft paneer.",
-      image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=400&auto=format&fm=webp&fit=crop&q=75",
+      image: "/images/dishes/sp-paneer-patties.jpg",
       featured: false
     },
     {
@@ -62,7 +62,7 @@ export default function DemoSection() {
       price: 60,
       dietary: "veg",
       description: "Cheesy bread chunks, pizza sauce, paneer, sweet corn & herbs baked to gooey perfection in a kulhad.",
-      image: "",
+      image: "/images/dishes/kulhad-pizza.jpg",
       featured: true
     },
     {

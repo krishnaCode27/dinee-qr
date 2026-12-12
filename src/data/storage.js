@@ -56,7 +56,7 @@ export const storage = {
                   updates.templateId = "poster";
                   updates.posterLightApplied = true;
                 }
-                if (!r.imageAuditApplied && Array.isArray(r.items)) {
+                if ((!r.imageAuditApplied || !r.localPhotosApplied) && Array.isArray(r.items)) {
                   const seedMap = new Map((bbSeed.items || []).map((si) => [si.id, si]));
                   updates.items = r.items.map((item) => {
                     const seedItem = seedMap.get(item.id);
@@ -65,7 +65,7 @@ export const storage = {
                       ...seedItem,
                       ...item,
                       image:
-                        item.image && !item.image.includes("images.unsplash.com/photo-")
+                        item.image && item.image.startsWith("data:")
                           ? item.image
                           : seedItem.image,
                       hasSizes: seedItem.hasSizes ?? item.hasSizes,
@@ -74,6 +74,7 @@ export const storage = {
                     };
                   });
                   updates.imageAuditApplied = true;
+                  updates.localPhotosApplied = true;
                 }
                 if (Object.keys(updates).length > 0) {
                   changed = true;
