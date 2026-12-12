@@ -22,7 +22,7 @@ export default function PricingSection({ onOpenEnquiry }) {
         </div>
 
         {/* Pricing Cards Grid */}
-        <div className="pricing-grid-3">
+        <div className="pricing-grid-4">
           {SUBSCRIPTION_PLANS.map((plan) => {
             const isFeatured = plan.highlight;
 

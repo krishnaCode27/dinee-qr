@@ -14,66 +14,66 @@ import {
 } from "lucide-react";
 
 export default function DemoSection() {
-  const [activeCategory, setActiveCategory] = useState("Starters & Kebabs");
+  const [activeCategory, setActiveCategory] = useState("Pizza");
   const [searchQuery, setSearchQuery] = useState("");
 
   const sampleCategories = [
-    "Starters & Kebabs",
-    "Main Course Curries",
-    "Biryani & Rice",
-    "Artisan Breads",
-    "Heritage Desserts"
+    "Pizza",
+    "Patties",
+    "Burger",
+    "Kulhad Special",
+    "Coffee Cold"
   ];
 
   const sampleDishes = [
     {
       id: "demo-1",
-      name: "Tandoori Malai Paneer Tikka",
-      category: "Starters & Kebabs",
-      price: 260,
+      name: "Special Banke Bihari (Big Pizza)",
+      category: "Pizza",
+      price: 199,
       dietary: "veg",
-      description: "Charcoal-roasted cottage cheese cubes marinated in rich hung curd, cashew paste and fresh mint glaze.",
-      image: "https://images.unsplash.com/photo-1567184109411-b28f27034344?w=400&auto=format&fit=crop&q=80",
+      description: "Our signature loaded large pizza packed with double cheese, paneer, sweet corn, special sauces and veggies.",
+      image: "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=400&auto=format&fit=crop&q=80",
       featured: true
     },
     {
       id: "demo-2",
-      name: "Old Delhi Butter Chicken",
-      category: "Main Course Curries",
-      price: 380,
-      dietary: "non-veg",
-      description: "Tender boneless chicken roasted in a tandoor then simmered in a velvet tomato, butter, and fenugreek gravy.",
-      image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=400&auto=format&fit=crop&q=80",
+      name: "Sp. Cheese Paneer Patties",
+      category: "Patties",
+      price: 70,
+      dietary: "veg",
+      description: "Generous paneer cubes, melted cheese, veggies and special sauces inside crispy flaky puff patties.",
+      image: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=400&auto=format&fit=crop&q=80",
       featured: true
     },
     {
       id: "demo-3",
-      name: "Lucknowi Dum Murgh Biryani",
-      category: "Biryani & Rice",
-      price: 360,
-      dietary: "non-veg",
-      description: "Aromatic long-grain aged basmati rice cooked on slow dum with saffron, browned onions and whole spices.",
-      image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&auto=format&fit=crop&q=80",
+      name: "Cheese Tandoori Paneer Burger",
+      category: "Burger",
+      price: 89,
+      dietary: "veg",
+      description: "Rich tandoori spiced paneer patty, melted cheese, smoky tandoori mayo and fresh crisp veggies.",
+      image: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400&auto=format&fit=crop&q=80",
       featured: true
     },
     {
       id: "demo-4",
-      name: "Garlic Butter Chur Chur Naan",
-      category: "Artisan Breads",
-      price: 85,
+      name: "Kulhad Pizza",
+      category: "Kulhad Special",
+      price: 60,
       dietary: "veg",
-      description: "Crisp layered tandoor-baked flatbread crushed with desi ghee, roasted garlic and fresh coriander.",
-      image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&auto=format&fit=crop&q=80",
-      featured: false
+      description: "Cheesy bread chunks, pizza sauce, paneer, sweet corn & herbs baked to gooey perfection in a kulhad.",
+      image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&auto=format&fit=crop&q=80",
+      featured: true
     },
     {
       id: "demo-5",
-      name: "Shahi Kesar Phirni",
-      category: "Heritage Desserts",
-      price: 140,
+      name: "Chocolate Cold Coffee",
+      category: "Coffee Cold",
+      price: 80,
       dietary: "veg",
-      description: "Slow-reduced ground rice pudding infused with Kashmiri saffron strands and slivered pistachios in an earthen pot.",
-      image: "https://images.unsplash.com/photo-1541832676-9b763b0239ab?w=400&auto=format&fit=crop&q=80",
+      description: "Frothy iced cold coffee swirled with rich chocolate syrup and cocoa.",
+      image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400&auto=format&fit=crop&q=80",
       featured: true
     }
   ];
@@ -113,8 +113,8 @@ export default function DemoSection() {
                 <span className="dot green" />
               </div>
               <div className="device-url-bar">
-                <span>dineeqr.blackcardinal.in/menu/the-spice-route</span>
-                <span className="demo-sample-pill">Interactive Sample</span>
+                <span>dineeqr.in/banke-bihari-fast-food</span>
+                <span className="demo-sample-pill">Live Digital Menu</span>
               </div>
             </div>
 
@@ -122,13 +122,13 @@ export default function DemoSection() {
             <div className="demo-menu-content">
               <div className="demo-hero-banner">
                 <div className="demo-rest-identity">
-                  <div className="demo-avatar">🍛</div>
+                  <div className="demo-avatar">🍕</div>
                   <div>
-                    <h3 className="demo-rest-name">The Spice Route</h3>
-                    <p className="demo-rest-sub">Royal North Indian & Tandoor • Open Now</p>
+                    <h3 className="demo-rest-name">Banke Bihari Fast Food</h3>
+                    <p className="demo-rest-sub">100% Pure Veg Fast Food • Morena</p>
                     <div className="demo-rest-meta">
-                      <span><MapPin size={12} /> Morena, MP</span>
-                      <span><Clock size={12} /> 11:30 AM – 11:00 PM</span>
+                      <span><MapPin size={12} /> Jivaji Ganj, Morena</span>
+                      <span><Clock size={12} /> 11:00 AM – 10:30 PM</span>
                     </div>
                   </div>
                 </div>
@@ -148,7 +148,7 @@ export default function DemoSection() {
                   </a>
 
                   <a
-                    href="https://instagram.com/blackcardinal1"
+                    href="https://www.instagram.com/banke_bihari_fastfood_adda?knvt=MWdrYmVxbnYwZ2cybg=="
                     target="_blank"
                     rel="noopener noreferrer"
                     className="demo-social-btn instagram-badge-btn"
@@ -166,7 +166,7 @@ export default function DemoSection() {
                 <Search size={16} />
                 <input
                   type="text"
-                  placeholder="Search dishes (e.g. Biryani, Paneer, Tikka)..."
+                  placeholder="Search dishes (e.g. Pizza, Patties, Burger, Kulhad)..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
@@ -222,17 +222,10 @@ export default function DemoSection() {
         <div className="demo-bottom-cta text-center">
           <div className="demo-cta-buttons-row" style={{ display: "flex", justifyContent: "center", gap: "14px", flexWrap: "wrap", marginBottom: "12px" }}>
             <Link
-              to="/jatt-roll-menu"
+              to="/banke-bihari-fast-food"
               className="btn btn-primary btn-xl"
-              style={{ background: "linear-gradient(135deg, #FF6B00 0%, #FF5500 100%)", boxShadow: "0 8px 25px rgba(255, 107, 0, 0.4)" }}
             >
-              🌯 Try JATT ROLL MENU Demo <ArrowUpRight size={18} />
-            </Link>
-            <Link
-              to="/menu/the-spice-route"
-              className="btn btn-outline btn-xl"
-            >
-              🍛 The Spice Route Demo <ArrowUpRight size={18} />
+              🍕 Open Banke Bihari Fast Food Menu <ArrowUpRight size={18} />
             </Link>
           </div>
           <p className="demo-sub-note">

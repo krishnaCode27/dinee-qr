@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useMemo } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, useSearchParams, Link } from "react-router-dom";
 import { useApp } from "../../context/AppContext";
+import { TEMPLATES } from "../../data/seedData";
 import BrandLogo, { CircularBrandLogo } from "../common/BrandLogo";
 import OrderCartDrawer from "./OrderCartDrawer";
 import { sanitizeGoogleReviewUrl, sanitizeInstagramUrl, sanitizePhone, sanitizeUrl } from "../../utils/security";
@@ -25,7 +26,9 @@ import {
 
 export default function CustomerMenuPage() {
   const { slug } = useParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { restaurants, incrementViews, notify } = useApp();
+  const previewTemplateId = searchParams.get("template");
 
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
@@ -56,8 +59,8 @@ export default function CustomerMenuPage() {
             The digital menu link you scanned may have been updated or moved. Please ask your server for assistance.
           </p>
           <div className="notfound-actions">
-            <Link to="/menu/the-spice-route" className="btn btn-primary">
-              View The Spice Route Demo
+            <Link to="/banke-bihari-fast-food" className="btn btn-primary">
+              View Banke Bihari Fast Food Menu
             </Link>
             <Link to="/" className="btn btn-outline">
               Return to DineEQR Home
@@ -99,7 +102,12 @@ export default function CustomerMenuPage() {
     "minimal-menu": "theme-minimal",
     "colorful-food-menu": "theme-colorful"
   };
-  const activeThemeClass = themeClassMap[restaurant.templateId] || "theme-premium";
+  const activeTemplateId =
+    previewTemplateId && themeClassMap[previewTemplateId]
+      ? previewTemplateId
+      : restaurant.templateId;
+  const activeThemeClass = themeClassMap[activeTemplateId] || "theme-premium";
+  const activeTemplateMeta = TEMPLATES.find((t) => t.id === activeTemplateId);
 
   // Filter items
   const items = restaurant.items || [];
@@ -164,7 +172,7 @@ export default function CustomerMenuPage() {
         <div className="public-header-container">
           <Link to="/" className="public-brand-link">
             <CircularBrandLogo size={24} />
-            <span className="public-brand-name">Dine<span className="text-coral">QR</span></span>
+            <span className="public-brand-name">Dine<span className="text-coral">EQR</span></span>
           </Link>
           <div className="public-header-right">
             <button className="share-btn-pill" onClick={handleShare}>
@@ -175,6 +183,56 @@ export default function CustomerMenuPage() {
           </div>
         </div>
       </header>
+
+      {/* Live Template Preview Strip (shown when ?template= is active) */}
+      {previewTemplateId && activeTemplateMeta && (
+        <div
+          style={{
+            background: "#111317",
+            color: "#FFF7EB",
+            padding: "8px 16px",
+            borderBottom: "1px solid rgba(255,255,255,0.12)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: "10px",
+            fontSize: "12.5px"
+          }}
+        >
+          <span>
+            🎨 Previewing Template: <strong style={{ color: "#FACC15" }}>{activeTemplateMeta.name}</strong>
+          </span>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+            <select
+              aria-label="Switch menu template preview"
+              value={activeTemplateId}
+              onChange={(e) => setSearchParams({ template: e.target.value })}
+              style={{
+                background: "#1F242D",
+                color: "#FFFFFF",
+                border: "1px solid rgba(255,255,255,0.2)",
+                borderRadius: "8px",
+                padding: "4px 10px",
+                fontSize: "12px"
+              }}
+            >
+              {TEMPLATES.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.name}
+                </option>
+              ))}
+            </select>
+            <Link
+              to={`/admin/templates?template=${activeTemplateId}`}
+              className="btn btn-primary btn-xs"
+              style={{ textDecoration: "none" }}
+            >
+              Use This Template
+            </Link>
+          </div>
+        </div>
+      )}
 
       {/* Hero Cover Banner */}
       <section

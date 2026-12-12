@@ -1,7 +1,6 @@
 import React, { useState, useRef, useMemo } from "react";
 import { useApp } from "../../../context/AppContext";
 import { QRCodeSVG } from "qrcode.react";
-import { JATT_ROLL_BRAND } from "../../../data/jattRollData";
 import {
   QrCode,
   Download,
@@ -22,23 +21,25 @@ import {
 export default function QRGeneratorView() {
   const { restaurants, notify } = useApp();
 
-  // Combine JATT ROLL MENU Demo + existing seeded restaurants
+  const origin = typeof window !== "undefined" ? window.location.origin : "https://dineeqr.krishnaguptaedu-04.workers.dev";
+
+  // Combine Banke Bihari Fast Food + existing restaurants
   const allRestaurants = useMemo(() => {
     const list = [
       {
-        id: "jatt-roll-demo",
-        name: "JATT ROLL MENU (Demo)",
-        slug: "jatt-roll-menu",
-        tagline: "Bold Flavours. Loaded Rolls. Full Satisfaction.",
-        subtitle: "Fresh Food | Bold Flavours",
-        logo: "🌯",
-        isJatt: true,
-        defaultUrl: "https://dineeqr.netlify.app/jatt-roll-menu"
+        id: "banke-bihari-fast-food",
+        name: "Banke Bihari Fast Food",
+        slug: "banke-bihari-fast-food",
+        tagline: "Tasty Food... Happy Mood...",
+        subtitle: "100% Pure Veg | Fast Food",
+        logo: "🍕",
+        isBankeBihari: true,
+        defaultUrl: `${origin}/banke-bihari-fast-food`
       }
     ];
 
     restaurants.forEach((r) => {
-      if (r.slug !== "jatt-roll-menu") {
+      if (r.slug !== "banke-bihari-fast-food") {
         list.push({
           id: r.id,
           name: r.name,
@@ -46,8 +47,7 @@ export default function QRGeneratorView() {
           tagline: r.tagline || "Scan our contactless digital menu",
           subtitle: "Scan to Explore Our Menu",
           logo: r.logo || "🍽️",
-          isJatt: false,
-          defaultUrl: `${typeof window !== "undefined" ? window.location.origin : "https://dineeqr.netlify.app"}/menu/${r.slug}`
+          defaultUrl: `${origin}/menu/${r.slug}`
         });
       }
     });
@@ -60,24 +60,23 @@ export default function QRGeneratorView() {
       tagline: "Scan to Explore Our Digital Menu",
       subtitle: "Fresh Food | Bold Flavours",
       logo: "🍽️",
-      isJatt: false,
-      defaultUrl: "https://dineeqr.netlify.app/jatt-roll-menu"
+      defaultUrl: `${origin}/banke-bihari-fast-food`
     });
 
     return list;
-  }, [restaurants]);
+  }, [restaurants, origin]);
 
   // Form state
-  const [selectedRestId, setSelectedRestId] = useState("jatt-roll-demo");
+  const [selectedRestId, setSelectedRestId] = useState("banke-bihari-fast-food");
   const selectedRest = allRestaurants.find((r) => r.id === selectedRestId) || allRestaurants[0];
 
-  const [restaurantName, setRestaurantName] = useState(selectedRest.name.replace(" (Demo)", ""));
+  const [restaurantName, setRestaurantName] = useState(selectedRest.name);
   const [menuUrl, setMenuUrl] = useState(selectedRest.defaultUrl);
   const [tagline, setTagline] = useState(selectedRest.tagline);
-  const [footerSubtitle, setFooterSubtitle] = useState("Fresh Food | Bold Flavours");
+  const [footerSubtitle, setFooterSubtitle] = useState("100% Pure Veg | Fast Food");
 
   // Customization state
-  const [fgColor, setFgColor] = useState("#FF6B00"); // Default to Jatt Roll Flame Orange
+  const [fgColor, setFgColor] = useState("#E31B23");
   const [bgColor, setBgColor] = useState("#FFFFFF");
   const [qrSize, setQrSize] = useState(240);
   const [includeMargin, setIncludeMargin] = useState(true);
@@ -92,15 +91,15 @@ export default function QRGeneratorView() {
     setSelectedRestId(id);
     const target = allRestaurants.find((r) => r.id === id);
     if (target) {
-      if (target.id === "jatt-roll-demo") {
-        setRestaurantName("JATT ROLL MENU");
-        setMenuUrl("https://dineeqr.netlify.app/jatt-roll-menu");
-        setTagline("Bold Flavours. Loaded Rolls. Full Satisfaction.");
-        setFooterSubtitle("Fresh Food | Bold Flavours");
-        setFgColor("#FF6B00");
+      if (target.id === "banke-bihari-fast-food") {
+        setRestaurantName("Banke Bihari Fast Food");
+        setMenuUrl(target.defaultUrl);
+        setTagline("Tasty Food... Happy Mood...");
+        setFooterSubtitle("100% Pure Veg | Fast Food");
+        setFgColor("#E31B23");
       } else if (target.id === "custom") {
         setRestaurantName("My Restaurant");
-        setMenuUrl("https://dineeqr.netlify.app/jatt-roll-menu");
+        setMenuUrl(`${origin}/banke-bihari-fast-food`);
         setTagline("Scan to Explore Our Digital Menu");
         setFooterSubtitle("Fresh Food | Bold Flavours");
         setFgColor("#111317");
@@ -116,29 +115,16 @@ export default function QRGeneratorView() {
 
   // Reset customization
   const handleReset = () => {
-    if (selectedRest.isJatt) {
-      setFgColor("#FF6B00");
-      setBgColor("#FFFFFF");
-      setQrSize(240);
-      setIncludeMargin(true);
-      setIncludeLogo(true);
-      setErrorCorrection("H");
-      setMenuUrl("https://dineeqr.netlify.app/jatt-roll-menu");
-      setRestaurantName("JATT ROLL MENU");
-      setTagline("Bold Flavours. Loaded Rolls. Full Satisfaction.");
-      setFooterSubtitle("Fresh Food | Bold Flavours");
-    } else {
-      setFgColor("#111317");
-      setBgColor("#FFFFFF");
-      setQrSize(240);
-      setIncludeMargin(true);
-      setIncludeLogo(true);
-      setErrorCorrection("H");
-      setMenuUrl(selectedRest.defaultUrl);
-      setRestaurantName(selectedRest.name);
-      setTagline(selectedRest.tagline);
-      setFooterSubtitle("Fresh Food | Bold Flavours");
-    }
+    setFgColor(selectedRest.isBankeBihari ? "#E31B23" : "#111317");
+    setBgColor("#FFFFFF");
+    setQrSize(240);
+    setIncludeMargin(true);
+    setIncludeLogo(true);
+    setErrorCorrection("H");
+    setMenuUrl(selectedRest.defaultUrl);
+    setRestaurantName(selectedRest.name);
+    setTagline(selectedRest.tagline);
+    setFooterSubtitle(selectedRest.subtitle || "Fresh Food | Bold Flavours");
     notify("Customization reset to default.");
   };
 
@@ -213,10 +199,10 @@ export default function QRGeneratorView() {
 
   // Pre-defined color palette presets
   const colorPresets = [
-    { label: "Jatt Flame Orange", value: "#FF6B00" },
-    { label: "Deep Black", value: "#111317" },
     { label: "Cardinal Red", value: "#E31B23" },
+    { label: "Deep Black", value: "#111317" },
     { label: "Royal Gold", value: "#D9A441" },
+    { label: "Flame Orange", value: "#FF6B00" },
     { label: "Emerald Green", value: "#10B981" },
     { label: "Ocean Blue", value: "#2563EB" },
     { label: "Dark Purple", value: "#7C3AED" }
@@ -301,7 +287,7 @@ export default function QRGeneratorView() {
                 type="text"
                 value={restaurantName}
                 onChange={(e) => setRestaurantName(e.target.value)}
-                placeholder="e.g. JATT ROLL MENU"
+                placeholder="e.g. Banke Bihari Fast Food"
                 className="form-input-control"
               />
             </div>
@@ -317,7 +303,7 @@ export default function QRGeneratorView() {
                   type="url"
                   value={menuUrl}
                   onChange={(e) => setMenuUrl(e.target.value)}
-                  placeholder="https://dineeqr.netlify.app/jatt-roll-menu"
+                  placeholder="https://dineeqr.krishnaguptaedu-04.workers.dev/banke-bihari-fast-food"
                   className="form-input-control"
                 />
                 <button
@@ -491,13 +477,13 @@ export default function QRGeneratorView() {
             <div
               className="table-stand-printable-box"
               ref={printStandRef}
-              id="printable-jatt-table-stand"
+              id="printable-qr-table-stand"
               style={{ backgroundColor: bgColor }}
             >
               {/* Stand Header */}
               <div className="stand-brand-header">
                 <div className="stand-logo-badge">
-                  {selectedRest.logo || "🌯"}
+                  {selectedRest.logo || "🍕"}
                 </div>
                 <h1 className="stand-restaurant-heading">
                   {restaurantName}

@@ -138,7 +138,7 @@ export default function EnquiryModal({ isOpen, onClose, initialSubject = "" }) {
                 <input
                   required
                   type="text"
-                  placeholder="e.g. The Spice Route"
+                  placeholder="e.g. Banke Bihari Fast Food"
                   value={formData.restaurantName}
                   onChange={(e) => setFormData({ ...formData, restaurantName: e.target.value })}
                 />

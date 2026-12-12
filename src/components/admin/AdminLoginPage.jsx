@@ -23,9 +23,13 @@ export default function AdminLoginPage({ onLogin }) {
     setIsSubmitting(true);
 
     try {
-      const success = await onLogin(cleanUsername, password);
-      if (!success) {
-        setError("Invalid credentials. Please verify your administrator username and password.");
+      const result = await onLogin(cleanUsername, password);
+      const isSuccess = typeof result === "object" ? Boolean(result?.ok) : Boolean(result);
+      if (!isSuccess) {
+        setError(
+          (typeof result === "object" && result?.error) ||
+          "Invalid credentials. Please verify your administrator username and password."
+        );
       }
     } catch (err) {
       setError("Authentication failed. Please check network connection and try again.");
@@ -111,10 +115,11 @@ export default function AdminLoginPage({ onLogin }) {
               <button
                 type="button"
                 className="password-toggle-btn"
-                onClick={() => setShowPassword(!showPassword)}
+                onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? "Hide password" : "Show password"}
+                title={showPassword ? "Hide password" : "Show password"}
               >
-                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
               </button>
             </div>
           </div>

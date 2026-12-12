@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { useApp } from "../../../context/AppContext";
 import { TEMPLATES } from "../../../data/seedData";
 import Modal from "../../common/Modal";
@@ -14,12 +14,29 @@ import {
 } from "lucide-react";
 
 export default function TemplatesView() {
-  const { restaurants, assignTemplate, notify } = useApp();
+  const { restaurants, assignTemplate } = useApp();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const [assignModalOpen, setAssignModalOpen] = useState(false);
   const [selectedTemplate, setSelectedTemplate] = useState(null);
   const [targetRestaurantId, setTargetRestaurantId] = useState(restaurants[0]?.id || "");
-  const [previewModalOpen, setPreviewModalOpen] = useState(false);
+
+  useEffect(() => {
+    const preselectId = searchParams.get("template");
+    if (preselectId) {
+      const match = TEMPLATES.find((t) => t.id === preselectId);
+      if (match) {
+        setSelectedTemplate(match);
+        setAssignModalOpen(true);
+        setSearchParams({}, { replace: true });
+      }
+    }
+  }, [searchParams, setSearchParams]);
+
+  const getRestaurantMenuUrl = (r) => {
+    if (r.slug === "banke-bihari-fast-food") return "/banke-bihari-fast-food";
+    return `/menu/${r.slug}`;
+  };
 
   const handleOpenAssign = (tpl) => {
     setSelectedTemplate(tpl);
@@ -43,7 +60,7 @@ export default function TemplatesView() {
           </p>
         </div>
 
-        <Link to="/menu/the-spice-route" target="_blank" className="btn btn-outline">
+        <Link to="/banke-bihari-fast-food" target="_blank" className="btn btn-outline">
           <Eye size={15} /> Live Menu Preview <ExternalLink size={13} />
         </Link>
       </div>
@@ -92,21 +109,37 @@ export default function TemplatesView() {
                   ) : (
                     <div className="assigned-chips-wrap">
                       {usingRestaurants.map((r) => (
-                        <span key={r.id} className="assigned-rest-chip">
+                        <Link
+                          key={r.id}
+                          to={getRestaurantMenuUrl(r)}
+                          target="_blank"
+                          className="assigned-rest-chip"
+                          style={{ textDecoration: "none" }}
+                          title={`Open ${r.name} menu`}
+                        >
                           <Store size={12} /> {r.name}
-                        </span>
+                        </Link>
                       ))}
                     </div>
                   )}
                 </div>
 
-                {/* Action button */}
-                <div className="tpl-admin-actions">
+                {/* Action buttons */}
+                <div className="tpl-admin-actions" style={{ display: "flex", gap: "8px" }}>
+                  <Link
+                    to={`/banke-bihari-fast-food?template=${tpl.id}`}
+                    target="_blank"
+                    className="btn btn-outline btn-sm"
+                    style={{ flex: 1, textAlign: "center" }}
+                  >
+                    <Eye size={14} /> Preview
+                  </Link>
                   <button
-                    className="btn btn-primary btn-block btn-sm"
+                    className="btn btn-primary btn-sm"
+                    style={{ flex: 1 }}
                     onClick={() => handleOpenAssign(tpl)}
                   >
-                    <Check size={14} /> Assign to Restaurant
+                    <Check size={14} /> Assign
                   </button>
                 </div>
               </div>

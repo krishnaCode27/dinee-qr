@@ -16,7 +16,7 @@ export default function FloatingWhatsAppButton() {
 
   // Hide floating WhatsApp button on customer digital menu pages
   if (
-    location.pathname.startsWith("/jatt-roll-menu") ||
+    location.pathname.startsWith("/banke-bihari") ||
     location.pathname.startsWith("/menu/")
   ) {
     return null;

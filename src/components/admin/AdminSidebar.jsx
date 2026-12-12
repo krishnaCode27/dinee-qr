@@ -146,17 +146,17 @@ export default function AdminSidebar({
 
         <div className="sidebar-demo-promo-section">
           <Link
-            to="/jatt-roll-menu"
+            to="/banke-bihari-fast-food"
             target="_blank"
             rel="noreferrer"
             className="sidebar-demo-banner"
-            title="Open JATT ROLL MENU Demo"
+            title="Open Banke Bihari Fast Food Digital Menu"
           >
-            <span className="demo-banner-icon">🌯</span>
+            <span className="demo-banner-icon">🍕</span>
             {!isCollapsed && (
               <div className="demo-banner-text">
-                <strong>JATT ROLL MENU</strong>
-                <small>Live QR Demo ↗</small>
+                <strong>Banke Bihari Fast Food</strong>
+                <small>Live QR Menu ↗</small>
               </div>
             )}
           </Link>

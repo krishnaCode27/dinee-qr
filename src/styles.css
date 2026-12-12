@@ -572,7 +572,7 @@ input:focus, select:focus, textarea:focus {
   align-items: center;
 }
 
-.input-with-icon svg {
+.input-with-icon > svg {
   position: absolute;
   left: 12px;
   color: var(--color-text-muted);
@@ -1471,6 +1471,13 @@ input:focus, select:focus, textarea:focus {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
+  margin-bottom: 45px;
+}
+
+.pricing-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
   margin-bottom: 45px;
 }
 
@@ -4677,6 +4684,8 @@ input:focus, select:focus, textarea:focus {
 /* Theme 1: Premium Restaurant */
 .theme-premium {
   --color-cream: #FAF8F5;
+  --color-coral: #FF4D38;
+  --color-coral-hover: #E03E2A;
 }
 
 /* Theme 2: Modern Cafe */
@@ -4684,54 +4693,93 @@ input:focus, select:focus, textarea:focus {
   --color-cream: #F5EFEB;
   --color-coral: #C87D4A;
   --color-coral-hover: #B26B39;
+  background-color: #F5EFEB;
 }
-.theme-cafe .public-menu-header { background-color: #EDE3DC; }
-.theme-cafe .cat-tab-btn.is-active { background-color: #5C3D28; border-color: #5C3D28; }
+.theme-cafe .public-menu-header { background-color: #EDE3DC; border-bottom-color: #DFCFC2; }
+.theme-cafe .cat-tab-btn.is-active { background-color: #5C3D28; border-color: #5C3D28; color: #FFF8F2; }
+.theme-cafe .public-dish-card { border-color: #E6D8CC; background-color: #FFFDF9; }
 
 /* Theme 3: Street Food */
 .theme-street {
-  --color-cream: #FFFBF5;
-  --color-coral: #FF3D24;
+  --color-cream: #FFFBF0;
+  --color-coral: #FF4D00;
+  --color-coral-hover: #E04300;
+  background-color: #FFFBF0;
 }
-.theme-street .public-rest-title { font-weight: 800; letter-spacing: -1px; }
-.theme-street .public-dish-card { border-width: 2px; }
+.theme-street .public-menu-header { background-color: #18120E; color: #FFF7EB; border-bottom: 2px solid #FF6B00; }
+.theme-street .public-brand-name { color: #FFF7EB; }
+.theme-street .public-rest-title { font-weight: 900; letter-spacing: -0.8px; }
+.theme-street .public-dish-card { border: 2px solid #FED7AA; }
+.theme-street .cat-tab-btn.is-active { background-color: #FF4D00; border-color: #FF4D00; }
 
 /* Theme 4: Fine Dining */
 .theme-finedining {
   --font-heading: 'Sora', serif;
-  --color-cream: #F8F9FA;
-  --color-coral: #C5A059;
+  --color-cream: #F8F7F4;
+  --color-coral: #B8860B;
+  --color-coral-hover: #9A6F04;
+  background-color: #F8F7F4;
 }
-.theme-finedining .public-menu-header { border-bottom: 1px solid #C5A059; }
+.theme-finedining .public-menu-header { background-color: #0F172A; color: #F8FAFC; border-bottom: 1px solid #D4AF37; }
+.theme-finedining .public-brand-name { color: #F8FAFC; }
+.theme-finedining .public-dish-card { border-color: #E2D5B5; border-radius: 10px; }
+.theme-finedining .cat-tab-btn.is-active { background-color: #1E293B; border-color: #D4AF37; color: #FDE68A; }
 
-/* Theme 5: Bakery */
+/* Theme 5: Bakery & Patisserie */
 .theme-bakery {
-  --color-cream: #FFF6F7;
-  --color-coral: #D9657B;
+  --color-cream: #FFF5F7;
+  --color-coral: #D9467A;
+  --color-coral-hover: #BE3264;
+  background-color: #FFF5F7;
 }
+.theme-bakery .public-menu-header { background-color: #FCE7F3; border-bottom-color: #FBCFE8; }
+.theme-bakery .public-dish-card { border-color: #FBCFE8; background-color: #FFFFFF; }
+.theme-bakery .cat-tab-btn.is-active { background-color: #9D174D; border-color: #9D174D; }
 
 /* Theme 6: Fast Food */
 .theme-fastfood {
-  --color-cream: #FFFDF0;
+  --color-cream: #FFFDF2;
   --color-coral: #DC2626;
+  --color-coral-hover: #B91C1C;
+  background-color: #FFFDF2;
 }
+.theme-fastfood .public-menu-header { background-color: #991B1B; color: #FEF08A; border-bottom: 2px solid #FACC15; }
+.theme-fastfood .public-brand-name { color: #FFFFFF; }
+.theme-fastfood .public-dish-card { border: 2px solid #FDE68A; }
+.theme-fastfood .cat-tab-btn.is-active { background-color: #DC2626; border-color: #DC2626; color: #FEF08A; }
 
-/* Theme 7: Minimal */
+/* Theme 7: Minimal Menu */
 .theme-minimal {
   --color-cream: #FFFFFF;
   --color-coral: #111317;
-  --color-coral-hover: #000;
+  --color-coral-hover: #000000;
+  background-color: #FFFFFF;
 }
+.theme-minimal .public-menu-header { background-color: #FFFFFF; border-bottom: 1px solid #E4E4E7; }
+.theme-minimal .public-dish-card { border: 1px solid #E4E4E7; box-shadow: none; border-radius: 8px; }
+.theme-minimal .cat-tab-btn.is-active { background-color: #18181B; border-color: #18181B; color: #FFFFFF; }
 
 /* Theme 8: Colorful Food Menu */
 .theme-colorful {
   --color-cream: #F0FDF4;
   --color-coral: #059669;
+  --color-coral-hover: #047857;
+  background-color: #F0FDF4;
 }
+.theme-colorful .public-menu-header { background-color: #064E3B; color: #ECFDF5; border-bottom: 2px solid #34D399; }
+.theme-colorful .public-brand-name { color: #FFFFFF; }
+.theme-colorful .public-dish-card { border-color: #A7F3D0; background-color: #FFFFFF; }
+.theme-colorful .cat-tab-btn.is-active { background-color: #059669; border-color: #059669; color: #FFFFFF; }
 
 /* ==========================================================================
    RESPONSIVENESS (Desktop, Laptop, Tablet, Mobile)
    ========================================================================== */
+@media (max-width: 1180px) {
+  .pricing-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 1024px) {
   .hero-grid {
     grid-template-columns: 1fr;
@@ -4746,7 +4794,7 @@ input:focus, select:focus, textarea:focus {
   .templates-grid, .features-grid, .steps-cards-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .pricing-grid-3 {
+  .pricing-grid-3, .pricing-grid-4 {
     grid-template-columns: 1fr;
   }
   .pricing-card-box.is-featured-plan {
@@ -5981,25 +6029,39 @@ input:focus, select:focus, textarea:focus {
 }
 
 .password-input-wrap input {
-  padding-right: 42px;
+  padding-right: 46px;
 }
 
 .password-toggle-btn {
   position: absolute;
-  right: 12px;
-  background: none;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.65);
   cursor: pointer;
-  padding: 4px;
-  display: flex;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  padding: 0;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.password-toggle-btn svg {
+  position: static;
+  left: auto;
+  pointer-events: none;
+  color: inherit;
 }
 
 .password-toggle-btn:hover {
   color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .login-submit-btn {
@@ -6404,12 +6466,12 @@ input:focus, select:focus, textarea:focus {
     visibility: hidden;
   }
 
-  #printable-jatt-table-stand,
-  #printable-jatt-table-stand * {
+  #printable-qr-table-stand,
+  #printable-qr-table-stand * {
     visibility: visible;
   }
 
-  #printable-jatt-table-stand {
+  #printable-qr-table-stand {
     position: absolute;
     left: 50%;
     top: 50%;

@@ -5,7 +5,7 @@ import ToastContainer from "./components/common/ToastContainer";
 import LandingPage from "./components/landing/LandingPage";
 import AdminLayout from "./components/admin/AdminLayout";
 import CustomerMenuPage from "./components/menu/CustomerMenuPage";
-import JattRollMenuPage from "./components/jatt/JattRollMenuPage";
+import BankeBihariMenuPage from "./components/bankeBihari/BankeBihariMenuPage";
 import BrandLogo from "./components/common/BrandLogo";
 import FloatingWhatsAppButton from "./components/common/FloatingWhatsAppButton";
 import { Home } from "lucide-react";
@@ -24,11 +24,8 @@ function NotFoundPage() {
           <Link to="/admin" className="btn btn-outline">
             Go to Admin Dashboard
           </Link>
-          <Link to="/menu/the-spice-route" className="btn btn-outline">
-            Explore Demo Menu
-          </Link>
-          <Link to="/jatt-roll-menu" className="btn btn-outline">
-            JATT ROLL MENU Demo
+          <Link to="/banke-bihari-fast-food" className="btn btn-outline">
+            Banke Bihari Fast Food Menu
           </Link>
         </div>
       </div>
@@ -45,8 +42,9 @@ export default function App() {
         <Route path="/dineqr" element={<Navigate to="/" replace />} />
         <Route path="/dineeqr" element={<Navigate to="/" replace />} />
 
-        {/* Dedicated JATT ROLL MENU Demo */}
-        <Route path="/jatt-roll-menu" element={<JattRollMenuPage />} />
+        {/* Dedicated Banke Bihari Fast Food Digital Menu */}
+        <Route path="/banke-bihari-fast-food" element={<BankeBihariMenuPage />} />
+        <Route path="/banke-bihari" element={<Navigate to="/banke-bihari-fast-food" replace />} />
 
         {/* Admin Dashboard & Management Views */}
         <Route path="/admin" element={<AdminLayout initialView="overview" />} />

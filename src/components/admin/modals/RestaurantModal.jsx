@@ -279,6 +279,7 @@ export default function RestaurantModal({ isOpen, onClose, restaurant = null }) 
               <option value="free-trial">Free Trial (8 Days - ₹0)</option>
               <option value="extended-trial">Extended Trial (15 Days - ₹100)</option>
               <option value="monthly-plan">Monthly Pro Plan (₹100/mo)</option>
+              <option value="annual-plan">Annual Pro Plan (1 Year - ₹1,000)</option>
             </select>
           </label>
         )}

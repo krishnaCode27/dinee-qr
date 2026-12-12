@@ -1,0 +1,1200 @@
+/* ==========================================================================
+   BANKE BIHARI FAST FOOD — Premium Multi-Template Digital QR Menu Styles
+   Supports all 8 DineEQR Official Templates + Poster Heritage Theme
+   ========================================================================== */
+
+.bb-menu-shell {
+  /* Default: Poster Heritage Theme Tokens */
+  --bb-bg: linear-gradient(180deg, #190533 0%, #2D0859 45%, #1A0536 100%);
+  --bb-topbar-bg: rgba(25, 5, 51, 0.94);
+  --bb-hero-bg: radial-gradient(circle at 50% 0%, rgba(217, 70, 239, 0.28) 0%, transparent 60%), linear-gradient(180deg, #24064B 0%, #3A0A6D 100%);
+  --bb-card-bg: rgba(16, 4, 34, 0.88);
+  --bb-input-bg: #120326;
+  --bb-footer-bg: #100321;
+  --bb-accent: #FACC15;
+  --bb-accent-2: #DC2626;
+  --bb-accent-text: #190533;
+  --bb-text: #FFFDF7;
+  --bb-muted: rgba(255, 253, 247, 0.72);
+  --bb-border: rgba(250, 204, 21, 0.32);
+  --bb-strip-bg: linear-gradient(90deg, #FACC15 0%, #FDE047 82%, #F59E0B 100%);
+  --bb-strip-text: #DC2626;
+  --bb-strip-border: #FFFFFF;
+  --bb-delivery-bg: linear-gradient(135deg, rgba(250, 204, 21, 0.98) 0%, rgba(234, 179, 8, 0.98) 100%);
+  --bb-delivery-title: #B91C1C;
+  --bb-delivery-text: #190533;
+
+  min-height: 100vh;
+  background: var(--bb-bg);
+  color: var(--bb-text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+  position: relative;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   1. PREMIUM RESTAURANT TEMPLATE (Black Cardinal Signature — Obsidian & Gold)
+   ========================================================================== */
+.bb-menu-shell.bb-theme-premium-restaurant {
+  --bb-bg: radial-gradient(circle at 18% 8%, rgba(217, 164, 65, 0.1) 0%, transparent 45%), radial-gradient(circle at 85% 20%, rgba(227, 27, 35, 0.08) 0%, transparent 40%), linear-gradient(180deg, #090909 0%, #121214 50%, #090909 100%);
+  --bb-topbar-bg: rgba(9, 9, 9, 0.94);
+  --bb-hero-bg: radial-gradient(circle at 50% 0%, rgba(217, 164, 65, 0.14) 0%, transparent 60%), linear-gradient(180deg, #0D0D0F 0%, #161619 100%);
+  --bb-card-bg: #151518;
+  --bb-input-bg: #121214;
+  --bb-footer-bg: #070708;
+  --bb-accent: #D9A441;
+  --bb-accent-2: #E31B23;
+  --bb-accent-text: #090909;
+  --bb-text: #FFF7EB;
+  --bb-muted: rgba(255, 247, 235, 0.68);
+  --bb-border: rgba(217, 164, 65, 0.24);
+  --bb-strip-bg: linear-gradient(90deg, rgba(217, 164, 65, 0.16) 0%, rgba(227, 27, 35, 0.08) 100%);
+  --bb-strip-text: #FDE68A;
+  --bb-strip-border: rgba(217, 164, 65, 0.32);
+  --bb-delivery-bg: linear-gradient(135deg, rgba(217, 164, 65, 0.14) 0%, rgba(227, 27, 35, 0.1) 100%);
+  --bb-delivery-title: #FCD34D;
+  --bb-delivery-text: #FFF7EB;
+}
+
+/* ==========================================================================
+   2. MODERN CAFE TEMPLATE
+   ========================================================================== */
+.bb-menu-shell.bb-theme-modern-cafe {
+  --bb-bg: linear-gradient(180deg, #1E1611 0%, #2B2019 50%, #1A130E 100%);
+  --bb-topbar-bg: rgba(30, 22, 17, 0.95);
+  --bb-hero-bg: radial-gradient(circle at 50% 0%, rgba(224, 159, 103, 0.18) 0%, transparent 60%), linear-gradient(180deg, #241A14 0%, #33261E 100%);
+  --bb-card-bg: #261C16;
+  --bb-input-bg: #1B130F;
+  --bb-footer-bg: #140E0B;
+  --bb-accent: #E09F67;
+  --bb-accent-2: #B45309;
+  --bb-accent-text: #1B130F;
+  --bb-text: #FAF3EB;
+  --bb-muted: rgba(250, 243, 235, 0.68);
+  --bb-border: rgba(224, 159, 103, 0.25);
+  --bb-strip-bg: linear-gradient(90deg, rgba(224, 159, 103, 0.18) 0%, rgba(180, 83, 9, 0.08) 100%);
+  --bb-strip-text: #FCD34D;
+  --bb-strip-border: rgba(224, 159, 103, 0.3);
+  --bb-delivery-bg: rgba(224, 159, 103, 0.14);
+  --bb-delivery-title: #F5C396;
+  --bb-delivery-text: #FAF3EB;
+}
+
+/* ==========================================================================
+   3. STREET FOOD TEMPLATE
+   ========================================================================== */
+.bb-menu-shell.bb-theme-street-food {
+  --bb-bg: linear-gradient(180deg, #120D0A 0%, #1E130D 50%, #120D0A 100%);
+  --bb-topbar-bg: rgba(18, 13, 10, 0.95);
+  --bb-hero-bg: radial-gradient(circle at 50% 0%, rgba(255, 107, 0, 0.2) 0%, transparent 60%), linear-gradient(180deg, #18100C 0%, #26170F 100%);
+  --bb-card-bg: #1D1510;
+  --bb-input-bg: #140E0A;
+  --bb-footer-bg: #0D0907;
+  --bb-accent: #FF6B00;
+  --bb-accent-2: #FFB703;
+  --bb-accent-text: #0F0A07;
+  --bb-text: #FFF7EB;
+  --bb-muted: rgba(255, 247, 235, 0.7);
+  --bb-border: rgba(255, 107, 0, 0.28);
+  --bb-strip-bg: linear-gradient(90deg, rgba(255, 107, 0, 0.18) 0%, rgba(255, 183, 3, 0.08) 100%);
+  --bb-strip-text: #FFB703;
+  --bb-strip-border: rgba(255, 107, 0, 0.35);
+  --bb-delivery-bg: rgba(255, 107, 0, 0.15);
+  --bb-delivery-title: #FFB703;
+  --bb-delivery-text: #FFF7EB;
+}
+
+/* ==========================================================================
+   4. FINE DINING TEMPLATE
+   ========================================================================== */
+.bb-menu-shell.bb-theme-fine-dining {
+  --bb-bg: linear-gradient(180deg, #0B1017 0%, #131B26 50%, #0B1017 100%);
+  --bb-topbar-bg: rgba(11, 16, 23, 0.95);
+  --bb-hero-bg: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 60%), linear-gradient(180deg, #0D131C 0%, #16202E 100%);
+  --bb-card-bg: #121A24;
+  --bb-input-bg: #0D141C;
+  --bb-footer-bg: #080C12;
+  --bb-accent: #D4AF37;
+  --bb-accent-2: #94A3B8;
+  --bb-accent-text: #0B1017;
+  --bb-text: #F8FAFC;
+  --bb-muted: rgba(248, 250, 252, 0.68);
+  --bb-border: rgba(212, 175, 55, 0.26);
+  --bb-strip-bg: linear-gradient(90deg, rgba(212, 175, 55, 0.16) 0%, rgba(15, 23, 42, 0.2) 100%);
+  --bb-strip-text: #FDE68A;
+  --bb-strip-border: rgba(212, 175, 55, 0.32);
+  --bb-delivery-bg: rgba(212, 175, 55, 0.13);
+  --bb-delivery-title: #FDE68A;
+  --bb-delivery-text: #F8FAFC;
+}
+
+/* ==========================================================================
+   5. BAKERY & PATISSERIE TEMPLATE
+   ========================================================================== */
+.bb-menu-shell.bb-theme-bakery {
+  --bb-bg: linear-gradient(180deg, #2D1620 0%, #42202E 50%, #28121B 100%);
+  --bb-topbar-bg: rgba(45, 22, 32, 0.95);
+  --bb-hero-bg: radial-gradient(circle at 50% 0%, rgba(244, 114, 182, 0.18) 0%, transparent 60%), linear-gradient(180deg, #351926 0%, #4E2637 100%);
+  --bb-card-bg: #361A27;
+  --bb-input-bg: #26111B;
+  --bb-footer-bg: #1E0D15;
+  --bb-accent: #F9A8D4;
+  --bb-accent-2: #EC4899;
+  --bb-accent-text: #2D1620;
+  --bb-text: #FFF5F8;
+  --bb-muted: rgba(255, 245, 248, 0.72);
+  --bb-border: rgba(249, 168, 212, 0.28);
+  --bb-strip-bg: linear-gradient(90deg, rgba(249, 168, 212, 0.18) 0%, rgba(236, 72, 153, 0.08) 100%);
+  --bb-strip-text: #FBCFE8;
+  --bb-strip-border: rgba(249, 168, 212, 0.32);
+  --bb-delivery-bg: rgba(249, 168, 212, 0.14);
+  --bb-delivery-title: #FBCFE8;
+  --bb-delivery-text: #FFF5F8;
+}
+
+/* ==========================================================================
+   6. FAST FOOD TEMPLATE
+   ========================================================================== */
+.bb-menu-shell.bb-theme-fast-food {
+  --bb-bg: linear-gradient(180deg, #2A0707 0%, #4A0D0D 50%, #260606 100%);
+  --bb-topbar-bg: rgba(42, 7, 7, 0.95);
+  --bb-hero-bg: radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.16) 0%, transparent 60%), linear-gradient(180deg, #3B0909 0%, #5F1111 100%);
+  --bb-card-bg: #330A0A;
+  --bb-input-bg: #220505;
+  --bb-footer-bg: #1A0404;
+  --bb-accent: #FBBF24;
+  --bb-accent-2: #EF4444;
+  --bb-accent-text: #2A0707;
+  --bb-text: #FFFDF5;
+  --bb-muted: rgba(255, 253, 245, 0.72);
+  --bb-border: rgba(251, 191, 36, 0.3);
+  --bb-strip-bg: linear-gradient(90deg, rgba(251, 191, 36, 0.18) 0%, rgba(239, 68, 68, 0.12) 100%);
+  --bb-strip-text: #FDE68A;
+  --bb-strip-border: rgba(251, 191, 36, 0.35);
+  --bb-delivery-bg: rgba(251, 191, 36, 0.15);
+  --bb-delivery-title: #FDE68A;
+  --bb-delivery-text: #FFFDF5;
+}
+
+/* ==========================================================================
+   7. MINIMAL MENU TEMPLATE
+   ========================================================================== */
+.bb-menu-shell.bb-theme-minimal-menu {
+  --bb-bg: #111113;
+  --bb-topbar-bg: rgba(17, 17, 19, 0.96);
+  --bb-hero-bg: linear-gradient(180deg, #141416 0%, #1A1A1E 100%);
+  --bb-card-bg: #18181B;
+  --bb-input-bg: #111113;
+  --bb-footer-bg: #0A0A0C;
+  --bb-accent: #FFFFFF;
+  --bb-accent-2: #52525B;
+  --bb-accent-text: #111113;
+  --bb-text: #FAFAFA;
+  --bb-muted: rgba(250, 250, 250, 0.65);
+  --bb-border: rgba(255, 255, 255, 0.14);
+  --bb-strip-bg: rgba(255, 255, 255, 0.06);
+  --bb-strip-text: #FFFFFF;
+  --bb-strip-border: rgba(255, 255, 255, 0.22);
+  --bb-delivery-bg: rgba(255, 255, 255, 0.06);
+  --bb-delivery-title: #FFFFFF;
+  --bb-delivery-text: #E4E4E7;
+}
+
+/* ==========================================================================
+   8. COLORFUL FOOD MENU TEMPLATE
+   ========================================================================== */
+.bb-menu-shell.bb-theme-colorful-food-menu {
+  --bb-bg: linear-gradient(180deg, #052E24 0%, #074234 50%, #05281F 100%);
+  --bb-topbar-bg: rgba(5, 46, 36, 0.95);
+  --bb-hero-bg: radial-gradient(circle at 50% 0%, rgba(52, 211, 153, 0.2) 0%, transparent 60%), linear-gradient(180deg, #06382C 0%, #095240 100%);
+  --bb-card-bg: #083B2E;
+  --bb-input-bg: #04241C;
+  --bb-footer-bg: #031B15;
+  --bb-accent: #34D399;
+  --bb-accent-2: #10B981;
+  --bb-accent-text: #052E24;
+  --bb-text: #ECFDF5;
+  --bb-muted: rgba(236, 253, 245, 0.72);
+  --bb-border: rgba(52, 211, 153, 0.28);
+  --bb-strip-bg: linear-gradient(90deg, rgba(52, 211, 153, 0.18) 0%, rgba(16, 185, 129, 0.08) 100%);
+  --bb-strip-text: #6EE7B7;
+  --bb-strip-border: rgba(52, 211, 153, 0.35);
+  --bb-delivery-bg: rgba(52, 211, 153, 0.14);
+  --bb-delivery-title: #6EE7B7;
+  --bb-delivery-text: #ECFDF5;
+}
+
+.bb-container {
+  width: 100%;
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 0 14px;
+}
+
+@media (min-width: 768px) {
+  .bb-container {
+    padding: 0 24px;
+  }
+}
+
+/* ==========================================================================
+   Top Sticky Brand Navigation
+   ========================================================================== */
+.bb-top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bb-topbar-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1.5px solid var(--bb-border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.bb-top-nav-inner {
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bb-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--bb-text);
+  min-width: 0;
+}
+
+.bb-nav-brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--bb-accent) 0%, var(--bb-accent-2) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--bb-border);
+  box-shadow: 0 0 14px rgba(0, 0, 0, 0.35);
+}
+
+.bb-nav-brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.bb-nav-title {
+  font-family: 'Plus Jakarta Sans', 'Sora', sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.2px;
+  line-height: 1.15;
+  color: var(--bb-accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bb-nav-tagline {
+  font-size: 11px;
+  color: var(--bb-muted);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bb-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.bb-nav-call-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 9999px;
+  background: var(--bb-accent);
+  color: var(--bb-accent-text);
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.bb-nav-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 2px 12px rgba(37, 211, 102, 0.32);
+  transition: transform 0.18s ease;
+}
+
+.bb-nav-wa-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Hero Header
+   ========================================================================== */
+.bb-compact-brand-header {
+  padding: 24px 0 22px;
+  background: var(--bb-hero-bg);
+  border-bottom: 1.5px solid var(--bb-border);
+}
+
+.bb-brand-header-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.bb-blessing-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bb-accent);
+  letter-spacing: 0.8px;
+  margin-bottom: 8px;
+}
+
+.bb-brand-title {
+  font-family: 'Sora', 'Plus Jakarta Sans', sans-serif;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.4px;
+  margin: 0 0 6px;
+}
+
+@media (min-width: 640px) {
+  .bb-brand-title {
+    font-size: 42px;
+  }
+}
+
+.bb-title-amber {
+  color: var(--bb-accent);
+}
+
+.bb-title-ivory {
+  color: var(--bb-text);
+}
+
+.bb-brand-tagline {
+  font-size: 14px;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--bb-muted);
+  margin: 0 0 12px;
+}
+
+.bb-owner-strip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--bb-border);
+  color: var(--bb-text);
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.bb-phone-pill-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.bb-phone-highlight-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 17px;
+  border-radius: 9999px;
+  background: var(--bb-accent);
+  color: var(--bb-accent-text);
+  font-size: 14.5px;
+  font-weight: 800;
+  text-decoration: none;
+  border: 1.5px solid var(--bb-border);
+}
+
+.bb-whatsapp-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
+}
+
+.bb-instagram-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #F58529 0%, #DD2A7B 50%, #8134AF 100%);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 16px rgba(221, 42, 123, 0.35);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.bb-instagram-hero-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(221, 42, 123, 0.5);
+}
+
+/* Online Delivery & Address Cards */
+.bb-delivery-banner {
+  width: 100%;
+  max-width: 700px;
+  background: var(--bb-delivery-bg);
+  color: var(--bb-delivery-text);
+  border-radius: 14px;
+  padding: 11px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid var(--bb-border);
+  margin-bottom: 12px;
+}
+
+.bb-delivery-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--bb-delivery-title);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.bb-delivery-sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bb-delivery-text);
+  opacity: 0.92;
+}
+
+.bb-brand-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.bb-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--bb-border);
+  font-size: 11.5px;
+  color: var(--bb-text);
+}
+
+.bb-meta-ico {
+  color: var(--bb-accent);
+}
+
+.bb-meta-pill.is-veg-pill {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.4);
+  color: #6EE7B7;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Sticky Search & Category Filter Tabs
+   ========================================================================== */
+.bb-sticky-filter-wrapper {
+  position: sticky;
+  top: 62px;
+  z-index: 90;
+  background: var(--bb-topbar-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 12px 0 10px;
+  border-bottom: 1px solid var(--bb-border);
+}
+
+.bb-filter-top-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 10px;
+}
+
+@media (min-width: 720px) {
+  .bb-filter-top-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.bb-search-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bb-input-bg);
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+
+.bb-search-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bb-search-box input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--bb-text);
+  font-size: 13.5px;
+}
+
+.bb-search-box input::placeholder {
+  color: var(--bb-muted);
+}
+
+.bb-search-clear-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: var(--bb-accent);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.bb-quick-toggle-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.bb-quick-toggle-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.bb-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid var(--bb-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--bb-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.bb-filter-pill.is-active {
+  background: var(--bb-accent);
+  border-color: var(--bb-accent);
+  color: var(--bb-accent-text);
+  font-weight: 800;
+}
+
+.bb-category-tabs-track {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.bb-category-tabs-track::-webkit-scrollbar {
+  display: none;
+}
+
+.bb-cat-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--bb-border);
+  color: var(--bb-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.bb-cat-tab:hover {
+  border-color: var(--bb-accent);
+}
+
+.bb-cat-tab.is-active {
+  background: var(--bb-accent);
+  border-color: var(--bb-accent);
+  color: var(--bb-accent-text);
+  font-weight: 800;
+}
+
+.bb-cat-count {
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 9999px;
+  font-weight: 800;
+}
+
+.bb-cat-tab.is-active .bb-cat-count {
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--bb-accent-text);
+}
+
+.bb-cat-tab:not(.is-active) .bb-cat-count {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--bb-accent);
+}
+
+/* ==========================================================================
+   Menu List Section & Category Header Ribbons
+   ========================================================================== */
+.bb-menu-list-section {
+  padding: 22px 0 58px;
+}
+
+.bb-sections-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.bb-category-strip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: var(--bb-strip-bg);
+  border: 1.5px solid var(--bb-strip-border);
+  border-left: 4px solid var(--bb-accent);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.bb-strip-title-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.bb-strip-icon {
+  font-size: 19px;
+}
+
+.bb-strip-title {
+  font-family: 'Sora', 'Plus Jakarta Sans', sans-serif;
+  font-size: 16.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--bb-strip-text);
+  margin: 0;
+}
+
+.bb-strip-count {
+  font-size: 11px;
+  font-weight: 800;
+  color: #FFFFFF;
+  background: var(--bb-accent-2);
+  padding: 2px 9px;
+  border-radius: 9999px;
+}
+
+.bb-category-items-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+/* ==========================================================================
+   Menu Item Card
+   ========================================================================== */
+.bb-menu-list-row {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 13px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--bb-card-bg);
+  border: 1px solid var(--bb-border);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.bb-menu-list-row:hover {
+  border-color: var(--bb-accent);
+}
+
+.bb-list-main-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.bb-list-badges-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.bb-veg-box {
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  border: 1.5px solid #22C55E;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(34, 197, 94, 0.08);
+}
+
+.bb-veg-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22C55E;
+}
+
+.bb-list-item-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--bb-border);
+  color: var(--bb-accent);
+}
+
+.bb-list-spice-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.bb-chili-icon {
+  color: var(--bb-accent);
+}
+
+.bb-list-item-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--bb-text);
+  margin: 0 0 4px;
+  line-height: 1.25;
+}
+
+.bb-list-item-desc {
+  font-size: 12.5px;
+  color: var(--bb-muted);
+  margin: 0 0 10px;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.bb-price-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bb-list-sizes-price {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bb-size-price-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--bb-border);
+  color: var(--bb-text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.bb-size-price-tag.is-active {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--bb-accent);
+}
+
+.bb-size-title {
+  font-weight: 600;
+  font-size: 11.5px;
+}
+
+.bb-size-amount {
+  font-weight: 800;
+  font-size: 13.5px;
+  color: var(--bb-accent);
+}
+
+.bb-list-single-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  color: var(--bb-accent);
+}
+
+.bb-price-symbol {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.bb-price-num {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.bb-add-tray-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 13px;
+  border-radius: 9px;
+  background: var(--bb-accent);
+  color: var(--bb-accent-text);
+  font-size: 12px;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.bb-add-tray-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.bb-qty-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid var(--bb-accent);
+  color: var(--bb-text);
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.bb-qty-control button {
+  background: var(--bb-accent);
+  color: var(--bb-accent-text);
+  border: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.bb-list-media-wrap {
+  width: 92px;
+  height: 92px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--bb-border);
+  align-self: center;
+}
+
+@media (min-width: 640px) {
+  .bb-list-media-wrap {
+    width: 108px;
+    height: 108px;
+  }
+}
+
+.bb-list-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bb-list-photo-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Empty State */
+.bb-empty-products {
+  text-align: center;
+  padding: 50px 20px;
+  background: var(--bb-card-bg);
+  border-radius: 16px;
+  border: 1px dashed var(--bb-border);
+}
+
+.bb-empty-products h3 {
+  margin: 0 0 6px;
+  color: var(--bb-accent);
+}
+
+.bb-empty-products p {
+  margin: 0 0 16px;
+  color: var(--bb-muted);
+  font-size: 13.5px;
+}
+
+.bb-reset-btn {
+  padding: 9px 18px;
+  border-radius: 10px;
+  border: none;
+  background: var(--bb-accent);
+  color: var(--bb-accent-text);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Floating WhatsApp Order Tray Bar
+   ========================================================================== */
+.bb-floating-tray-bar {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 28px);
+  max-width: 540px;
+  z-index: 120;
+  background: var(--bb-accent);
+  color: var(--bb-accent-text);
+  border-radius: 16px;
+  padding: 11px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 0 1.5px rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+}
+
+.bb-tray-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bb-tray-count-badge {
+  background: rgba(0, 0, 0, 0.8);
+  color: #FFFFFF;
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.bb-tray-total {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.bb-tray-total strong {
+  font-size: 15.5px;
+  font-weight: 900;
+}
+
+.bb-tray-total small {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.bb-tray-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 800;
+  background: #16A34A;
+  color: #FFFFFF;
+  padding: 8px 13px;
+  border-radius: 10px;
+}
+
+/* ==========================================================================
+   Public Footer
+   ========================================================================== */
+.bb-public-footer {
+  background: var(--bb-footer-bg);
+  border-top: 1.5px solid var(--bb-border);
+  padding: 34px 0 92px;
+  text-align: center;
+}
+
+.bb-footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.bb-footer-brand-title {
+  font-family: 'Sora', sans-serif;
+  font-size: 21px;
+  font-weight: 900;
+  color: var(--bb-text);
+}
+
+.bb-footer-brand-title span {
+  color: var(--bb-accent);
+}
+
+.bb-footer-sub {
+  font-size: 13px;
+  color: var(--bb-muted);
+  margin: 0;
+  max-width: 540px;
+}
+
+.bb-footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--bb-accent);
+  margin: 4px 0;
+}
+
+.bb-footer-wa-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.32);
+}
+
+.bb-footer-insta-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #F58529 0%, #DD2A7B 50%, #8134AF 100%);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(221, 42, 123, 0.35);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.bb-footer-insta-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(221, 42, 123, 0.5);
+}
+
+.bb-footer-powered {
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--bb-muted);
+}
+
+.bb-footer-powered a {
+  color: var(--bb-accent);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.bb-footer-powered a:hover {
+  text-decoration: underline;
+}

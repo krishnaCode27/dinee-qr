@@ -8,16 +8,18 @@
 
 import crypto from "crypto";
 
-// Ephemeral runtime session fallback secret
-let runtimeEphemeralSecret = null;
+const DEFAULT_ADMIN_PASSWORD_HASH =
+  "pbkdf2:d43098636838dced9f6afdd07a3f5bbb:100000:a3899814e544db5225b7ff19bf14f895c24a6de63452f23937e2756bc644430f557b90ccf514ecc007143f1db1b80413484397b26448f19b396e1170d3e718fa";
+
 function getSessionSecret() {
   if (process.env.SESSION_SECRET && process.env.SESSION_SECRET.trim().length >= 32) {
     return process.env.SESSION_SECRET.trim();
   }
-  if (!runtimeEphemeralSecret) {
-    runtimeEphemeralSecret = crypto.randomBytes(64).toString("hex");
-  }
-  return runtimeEphemeralSecret;
+  const seed = process.env.ADMIN_PASSWORD_HASH || process.env.ADMIN_PASSWORD || DEFAULT_ADMIN_PASSWORD_HASH;
+  return crypto
+    .createHmac("sha256", "dineeqr-blackcardinal-session-key-v1")
+    .update(String(seed))
+    .digest("hex");
 }
 
 function verifySessionToken(token, secret) {

@@ -1,8 +1,10 @@
 {
   "name": "dineeqr",
+  "main": "worker/index.js",
   "compatibility_date": "2025-11-14",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "single-page-application"
   }
 }

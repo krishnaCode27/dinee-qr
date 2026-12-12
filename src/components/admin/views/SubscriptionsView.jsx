@@ -76,7 +76,7 @@ export default function SubscriptionsView() {
       </div>
 
       {/* Plan Summary Boxes */}
-      <div className="metrics-grid-3">
+      <div className="metrics-grid-4">
         {SUBSCRIPTION_PLANS.map((plan) => (
           <div key={plan.id} className="dashboard-card plan-summary-card">
             <div className="plan-summary-top">
@@ -229,16 +229,23 @@ export default function SubscriptionsView() {
               value={subFormData.planId}
               onChange={(e) => {
                 const p = SUBSCRIPTION_PLANS.find((x) => x.id === e.target.value);
+                const nextExpiry = p
+                  ? new Date(Date.now() + p.durationDays * 24 * 60 * 60 * 1000).toISOString().split("T")[0]
+                  : subFormData.expiryDate;
                 setSubFormData({
                   ...subFormData,
                   planId: e.target.value,
-                  planName: p ? p.name : "Monthly Pro"
+                  planName: p ? p.name : "Monthly Pro",
+                  status: p && p.price > 0 ? "active" : "trial",
+                  expiryDate: nextExpiry,
+                  paymentStatus: p && p.price > 0 ? "Verified" : "Trial Active"
                 });
               }}
             >
               <option value="free-trial">Free Trial (8 Days - ₹0)</option>
               <option value="extended-trial">Extended Trial Pass (15 Days - ₹100)</option>
               <option value="monthly-plan">Monthly Pro Plan (₹100/mo)</option>
+              <option value="annual-plan">Annual Pro Plan (1 Year - ₹1,000)</option>
             </select>
           </label>
 

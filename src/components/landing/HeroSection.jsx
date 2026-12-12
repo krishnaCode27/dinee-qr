@@ -7,8 +7,8 @@ import { getWhatsAppUrl } from "../common/FloatingWhatsAppButton";
 
 export default function HeroSection({ onOpenEnquiry }) {
   const demoUrl = typeof window !== "undefined"
-    ? `${window.location.origin}/menu/the-spice-route`
-    : "https://dineeqr.blackcardinal.in/menu/the-spice-route";
+    ? `${window.location.origin}/banke-bihari-fast-food`
+    : "https://dineeqr.krishnaguptaedu-04.workers.dev/banke-bihari-fast-food";
 
   return (
     <section className="hero-section" id="home">
@@ -51,7 +51,7 @@ export default function HeroSection({ onOpenEnquiry }) {
             >
               <MessageCircle size={18} /> Talk to Our Team
             </a>
-            <Link to="/menu/the-spice-route" className="btn btn-outline btn-xl">
+            <Link to="/banke-bihari-fast-food" className="btn btn-outline btn-xl">
               <Eye size={18} /> Explore Live Demo
             </Link>
           </div>
@@ -91,16 +91,16 @@ export default function HeroSection({ onOpenEnquiry }) {
               <span className="mac-dot red" />
               <span className="mac-dot yellow" />
               <span className="mac-dot green" />
-              <span className="mockup-url-pill">dineeqr.blackcardinal.in/menu/the-spice-route</span>
+              <span className="mockup-url-pill">dineeqr.in/banke-bihari-fast-food</span>
             </div>
 
             <div className="mockup-body">
               {/* Restaurant Header snippet */}
               <div className="mockup-rest-head">
-                <div className="mockup-avatar">🍛</div>
+                <div className="mockup-avatar">🍕</div>
                 <div>
-                  <h4 className="mockup-name">The Spice Route</h4>
-                  <p className="mockup-sub">Royal North Indian & Tandoor • Open Now</p>
+                  <h4 className="mockup-name">Banke Bihari Fast Food</h4>
+                  <p className="mockup-sub">100% Pure Veg Fast Food • Open Now</p>
                 </div>
                 <span className="live-status-pill">Active</span>
               </div>
@@ -128,16 +128,16 @@ export default function HeroSection({ onOpenEnquiry }) {
                 <div className="mini-dish-card">
                   <span className="diet-dot veg" />
                   <div className="mini-dish-info">
-                    <strong>Tandoori Malai Paneer Tikka</strong>
-                    <span>₹260</span>
+                    <strong>Special Banke Bihari Pizza</strong>
+                    <span>₹199</span>
                   </div>
                   <span className="featured-chip">Chef's Pick</span>
                 </div>
                 <div className="mini-dish-card">
-                  <span className="diet-dot non-veg" />
+                  <span className="diet-dot veg" />
                   <div className="mini-dish-info">
-                    <strong>Old Delhi Butter Chicken</strong>
-                    <span>₹380</span>
+                    <strong>Sp. Cheese Paneer Patties</strong>
+                    <span>₹70</span>
                   </div>
                   <span className="bestseller-chip">Bestseller</span>
                 </div>
@@ -145,7 +145,7 @@ export default function HeroSection({ onOpenEnquiry }) {
 
               <div className="mockup-footer">
                 <span>DineEQR by Black Cardinal</span>
-                <Link to="/menu/the-spice-route" className="mockup-open-btn">
+                <Link to="/banke-bihari-fast-food" className="mockup-open-btn">
                   Open Full Menu <ArrowUpRight size={13} />
                 </Link>
               </div>

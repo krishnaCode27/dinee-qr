@@ -79,8 +79,9 @@ export function AppProvider({ children }) {
   const loginAdmin = useCallback(async (username, password) => {
     const cleanUsername = username?.trim();
     if (!cleanUsername || !password) {
-      notify("Please provide both username and password.", "error");
-      return false;
+      const msg = "Please provide both username and password.";
+      notify(msg, "error");
+      return { ok: false, error: msg };
     }
 
     try {
@@ -91,10 +92,13 @@ export function AppProvider({ children }) {
       });
 
       const contentType = response.headers.get("content-type") || "";
-      let data = {};
-      if (contentType.includes("application/json")) {
-        data = await response.json();
+      if (!contentType.includes("application/json")) {
+        const msg = "Authentication API (/api/auth-login) is unavailable on this server deployment.";
+        notify(msg, "error");
+        return { ok: false, error: msg };
       }
+
+      const data = await response.json();
 
       if (response.ok && data.success && data.token) {
         sessionStorage.setItem("dineeqr_session_token", data.token);
@@ -113,17 +117,18 @@ export function AppProvider({ children }) {
         }, remainingMs);
 
         notify("Welcome back, Administrator!", "success");
-        return true;
+        return { ok: true };
       } else {
         const errorMsg = data.error || (response.status === 429
           ? "Too many login attempts. Account temporarily locked."
           : "Invalid administrator credentials.");
         notify(errorMsg, "error");
-        return false;
+        return { ok: false, error: errorMsg };
       }
     } catch (err) {
-      notify("Authentication service unavailable. Please check your network connection.", "error");
-      return false;
+      const msg = "Authentication service unavailable. Please check your network connection.";
+      notify(msg, "error");
+      return { ok: false, error: msg };
     }
   }, [notify, logoutAdmin]);
 
@@ -226,6 +231,10 @@ export function AppProvider({ children }) {
       slug = `${slug}-${Date.now().toString().slice(-4)}`;
     }
 
+    const selectedPlan = SUBSCRIPTION_PLANS.find(p => p.id === (data.planId || "free-trial")) || SUBSCRIPTION_PLANS[0];
+    const durationDays = selectedPlan?.durationDays || 8;
+    const isPaidPlan = (selectedPlan?.price || 0) > 0;
+
     const newRestaurant = {
       id: `rest-${Date.now()}`,
       slug,
@@ -245,12 +254,12 @@ export function AppProvider({ children }) {
       templateId: data.templateId || "premium-restaurant",
       status: "active",
       subscription: {
-        planId: data.planId || "free-trial",
-        planName: data.planId === "monthly-plan" ? "Monthly Pro" : "Free Trial (8 Days)",
-        status: "trial",
+        planId: selectedPlan.id,
+        planName: selectedPlan.name,
+        status: isPaidPlan ? "active" : "trial",
         startDate: new Date().toISOString().split("T")[0],
-        expiryDate: new Date(Date.now() + 8 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
-        paymentStatus: "Trial Active"
+        expiryDate: new Date(Date.now() + durationDays * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+        paymentStatus: isPaidPlan ? "Verified" : "Trial Active"
       },
       viewsCount: 0,
       categories: ["Starters", "Main Course", "Beverages", "Desserts"],

@@ -6,13 +6,8 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://dineeqr.krishnaguptaedu-04.workers.dev/menu/the-spice-route</loc>
+    <loc>https://dineeqr.krishnaguptaedu-04.workers.dev/banke-bihari-fast-food</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://dineeqr.krishnaguptaedu-04.workers.dev/jatt-roll-menu</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
 </urlset>

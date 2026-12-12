@@ -29,6 +29,20 @@ export default function TemplateGallery({ onSelectTemplate }) {
           </p>
         </div>
 
+        {/* Template Category Filter Pills */}
+        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "8px", marginBottom: "24px" }}>
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              className={`btn btn-sm ${activeFilter === cat ? "btn-primary" : "btn-outline"}`}
+              onClick={() => setActiveFilter(cat)}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
         {/* Template Grid */}
         <div className="templates-grid">
           {filtered.map((tpl) => (
@@ -60,16 +74,16 @@ export default function TemplateGallery({ onSelectTemplate }) {
 
                 <div className="template-actions">
                   <Link
-                    to="/menu/the-spice-route"
+                    to={`/banke-bihari-fast-food?template=${tpl.id}`}
                     className="template-preview-btn"
                   >
                     <Eye size={14} /> Preview Style
                   </Link>
                   <Link
-                    to="/admin"
+                    to={`/admin/templates?template=${tpl.id}`}
                     className="template-use-btn"
                   >
-                    Use in Admin <ArrowUpRight size={14} />
+                    Use Template <ArrowUpRight size={14} />
                   </Link>
                 </div>
               </div>
@@ -95,8 +109,8 @@ export default function TemplateGallery({ onSelectTemplate }) {
             >
               <MessageCircle size={16} /> Want This Menu for Your Restaurant?
             </a>
-            <Link to="/menu/the-spice-route" className="btn btn-outline">
-              <Eye size={16} /> Open The Spice Route Demo
+            <Link to="/banke-bihari-fast-food" className="btn btn-outline">
+              <Eye size={16} /> Open Live Menu Demo
             </Link>
             <Link to="/admin" className="btn btn-primary">
               Set Up Your Menu Free <ArrowUpRight size={16} />

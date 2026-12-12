@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import AdminSidebar from "./AdminSidebar";
 import AdminHeader from "./AdminHeader";
 import OverviewView from "./views/OverviewView";
@@ -22,6 +22,10 @@ export default function AdminLayout({ initialView = "overview" }) {
   const { restaurants, isAdminAuthenticated, loginAdmin } = useApp();
 
   const [activeView, setActiveView] = useState(initialView);
+
+  useEffect(() => {
+    setActiveView(initialView);
+  }, [initialView]);
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 

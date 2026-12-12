@@ -3,40 +3,89 @@ import { INITIAL_RESTAURANTS, INITIAL_ENQUIRIES, INITIAL_ANALYTICS, TEMPLATES, S
 import { validateBackupSchema } from "../utils/security";
 
 const STORAGE_KEYS = {
-  RESTAURANTS: "dineeqr_restaurants_v2",
-  ENQUIRIES: "dineeqr_enquiries_v2",
-  ANALYTICS: "dineeqr_analytics_v2",
-  SETTINGS: "dineeqr_settings_v2"
+  RESTAURANTS: "dineeqr_restaurants_v5",
+  ENQUIRIES: "dineeqr_enquiries_v5",
+  ANALYTICS: "dineeqr_analytics_v5",
+  SETTINGS: "dineeqr_settings_v5"
 };
 
 const LEGACY_KEYS = {
-  RESTAURANTS: "dineqr_restaurants_v2",
-  ENQUIRIES: "dineqr_enquiries_v2",
-  ANALYTICS: "dineqr_analytics_v2",
-  SETTINGS: "dineqr_settings_v2"
+  RESTAURANTS: "dineeqr_restaurants_v4",
+  ENQUIRIES: "dineeqr_enquiries_v4",
+  ANALYTICS: "dineeqr_analytics_v4",
+  SETTINGS: "dineeqr_settings_v4"
 };
+
+const REMOVED_DUMMY_RESTAURANT_IDS = new Set([
+  "rest-urban-roast",
+  "rest-bombay-patty",
+  "rest-la-croissant",
+  "rest-cardinal-spice",
+  "rest-jatt-roll-menu"
+]);
+
+const REMOVED_DUMMY_ENQUIRY_IDS = new Set([
+  "enq-101",
+  "enq-102",
+  "enq-103",
+  "enq-104"
+]);
 
 export const storage = {
   // Restaurants
   getRestaurants() {
     try {
-      const data = localStorage.getItem(STORAGE_KEYS.RESTAURANTS) || localStorage.getItem(LEGACY_KEYS.RESTAURANTS);
-      if (data) {
-        let parsed = JSON.parse(data);
+      const v5Data = localStorage.getItem(STORAGE_KEYS.RESTAURANTS);
+      if (v5Data) {
+        let parsed = JSON.parse(v5Data);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          // Ensure new seeded demo restaurants (like jatt-roll-menu) are seamlessly included
-          const jattSeed = INITIAL_RESTAURANTS.find(r => r.slug === "jatt-roll-menu");
-          if (jattSeed && !parsed.some(r => r.slug === "jatt-roll-menu" || r.id === jattSeed.id)) {
-            parsed = [...parsed, jattSeed];
-            localStorage.setItem(STORAGE_KEYS.RESTAURANTS, JSON.stringify(parsed));
+          let changed = false;
+          const bbSeed = INITIAL_RESTAURANTS.find(r => r.slug === "banke-bihari-fast-food");
+          if (bbSeed && !parsed.some(r => r.slug === "banke-bihari-fast-food" || r.id === bbSeed.id)) {
+            parsed = [...parsed, bbSeed];
+            changed = true;
+          } else if (bbSeed) {
+            parsed = parsed.map(r => {
+              if (r.slug === "banke-bihari-fast-food" && !r.instagramUrl) {
+                changed = true;
+                return { ...r, instagramUrl: bbSeed.instagramUrl, instagramEnabled: true };
+              }
+              return r;
+            });
           }
+          if (changed) localStorage.setItem(STORAGE_KEYS.RESTAURANTS, JSON.stringify(parsed));
           return parsed;
+        }
+      }
+
+      // Migrate from v4/v3/v2/v1 while purging JATT ROLL MENU, The Spice Route, and dummy records
+      const legacyData =
+        localStorage.getItem(LEGACY_KEYS.RESTAURANTS) ||
+        localStorage.getItem("dineeqr_restaurants_v3") ||
+        localStorage.getItem("dineeqr_restaurants_v2") ||
+        localStorage.getItem("dineqr_restaurants_v2");
+      if (legacyData) {
+        let parsed = JSON.parse(legacyData);
+        if (Array.isArray(parsed)) {
+          let cleaned = parsed
+            .filter(r => !REMOVED_DUMMY_RESTAURANT_IDS.has(r.id) && r.slug !== "jatt-roll-menu" && r.slug !== "the-spice-route")
+            .map(r => (r.slug === "banke-bihari-fast-food" && (!r.templateId || r.templateId === "poster"))
+              ? { ...r, templateId: "premium-restaurant" }
+              : r
+            );
+          for (const seed of INITIAL_RESTAURANTS) {
+            if (!cleaned.some(r => r.slug === seed.slug || r.id === seed.id)) {
+              cleaned = [...cleaned, seed];
+            }
+          }
+          localStorage.setItem(STORAGE_KEYS.RESTAURANTS, JSON.stringify(cleaned));
+          return cleaned;
         }
       }
     } catch (e) {
       console.warn("Error reading restaurants from localStorage", e);
     }
-    // Initialize with seed
+    // Initialize with clean seed
     localStorage.setItem(STORAGE_KEYS.RESTAURANTS, JSON.stringify(INITIAL_RESTAURANTS));
     return INITIAL_RESTAURANTS;
   },
@@ -98,10 +147,25 @@ export const storage = {
   // Enquiries
   getEnquiries() {
     try {
-      const data = localStorage.getItem(STORAGE_KEYS.ENQUIRIES) || localStorage.getItem(LEGACY_KEYS.ENQUIRIES);
-      if (data) {
-        const parsed = JSON.parse(data);
+      const v3Data = localStorage.getItem(STORAGE_KEYS.ENQUIRIES);
+      if (v3Data) {
+        const parsed = JSON.parse(v3Data);
         if (Array.isArray(parsed)) return parsed;
+      }
+
+      // Migrate real enquiries while dropping old dummy sample leads
+      const legacyData =
+        localStorage.getItem(LEGACY_KEYS.ENQUIRIES) ||
+        localStorage.getItem("dineeqr_enquiries_v3") ||
+        localStorage.getItem("dineeqr_enquiries_v2") ||
+        localStorage.getItem("dineqr_enquiries_v2");
+      if (legacyData) {
+        const parsed = JSON.parse(legacyData);
+        if (Array.isArray(parsed)) {
+          const cleaned = parsed.filter(item => !REMOVED_DUMMY_ENQUIRY_IDS.has(item.id));
+          localStorage.setItem(STORAGE_KEYS.ENQUIRIES, JSON.stringify(cleaned));
+          return cleaned;
+        }
       }
     } catch (e) {
       console.warn("Error reading enquiries", e);

@@ -46,7 +46,7 @@ export default function AdminHeader({
         </div>
 
         <Link
-          to="/menu/the-spice-route"
+          to="/banke-bihari-fast-food"
           target="_blank"
           rel="noreferrer"
           className="header-ghost-btn"
