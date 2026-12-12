@@ -46,9 +46,20 @@ export const storage = {
             changed = true;
           } else if (bbSeed) {
             parsed = parsed.map(r => {
-              if (r.slug === "banke-bihari-fast-food" && !r.instagramUrl) {
-                changed = true;
-                return { ...r, instagramUrl: bbSeed.instagramUrl, instagramEnabled: true };
+              if (r.slug === "banke-bihari-fast-food") {
+                const updates = {};
+                if (!r.instagramUrl) {
+                  updates.instagramUrl = bbSeed.instagramUrl;
+                  updates.instagramEnabled = true;
+                }
+                if (!r.posterLightApplied) {
+                  updates.templateId = "poster";
+                  updates.posterLightApplied = true;
+                }
+                if (Object.keys(updates).length > 0) {
+                  changed = true;
+                  return { ...r, ...updates };
+                }
               }
               return r;
             });
@@ -69,8 +80,8 @@ export const storage = {
         if (Array.isArray(parsed)) {
           let cleaned = parsed
             .filter(r => !REMOVED_DUMMY_RESTAURANT_IDS.has(r.id) && r.slug !== "jatt-roll-menu" && r.slug !== "the-spice-route")
-            .map(r => (r.slug === "banke-bihari-fast-food" && (!r.templateId || r.templateId === "poster"))
-              ? { ...r, templateId: "premium-restaurant" }
+            .map(r => (r.slug === "banke-bihari-fast-food" && !r.posterLightApplied)
+              ? { ...r, templateId: "poster", posterLightApplied: true }
               : r
             );
           for (const seed of INITIAL_RESTAURANTS) {

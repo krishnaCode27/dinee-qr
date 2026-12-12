@@ -23,8 +23,6 @@ export const BANKE_BIHARI_BRAND = {
   whatsapp: "918349907571",
   instagramUrl: "https://www.instagram.com/banke_bihari_fastfood_adda?knvt=MWdrYmVxbnYwZ2cybg==",
   instagramHandle: "@banke_bihari_fastfood_adda",
-  deliveryHeadline: "Online Delivery Available — आप घर बैठे भी डिलीवरी कर सकते हैं!",
-  deliveryOffer: "₹300 तक के बिल पर Free Delivery • Order Bill ₹199+ होना चाहिए",
   logoEmoji: "🍕",
   accentColor: "#FACC15",
   secondaryColor: "#DC2626",

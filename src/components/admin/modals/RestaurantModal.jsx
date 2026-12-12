@@ -207,6 +207,9 @@ export default function RestaurantModal({ isOpen, onClose, restaurant = null }) 
               value={formData.templateId}
               onChange={(e) => setFormData({ ...formData, templateId: e.target.value })}
             >
+              {(formData.templateId === "poster" || formData.slug === "banke-bihari-fast-food") && (
+                <option value="poster">Poster Image Light Theme (Brand Default)</option>
+              )}
               {TEMPLATES.map((t) => (
                 <option key={t.id} value={t.id}>
                   {t.name} ({t.category})

@@ -10,6 +10,7 @@ export default function BankeBihariMenuCard({
   onUpdateQty
 }) {
   const [selectedPortion, setSelectedPortion] = useState("half");
+  const [imageLoaded, setImageLoaded] = useState(false);
   const hasSizes = Boolean(item.hasSizes && item.sizes);
 
   const activePortionObj = hasSizes ? item.sizes[selectedPortion] : null;
@@ -22,12 +23,13 @@ export default function BankeBihariMenuCard({
     <motion.article
       className="bb-menu-list-row"
       layout="position"
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96 }}
+      whileHover={{ y: -2 }}
       transition={{
         duration: 0.28,
-        delay: Math.min(index * 0.025, 0.3),
+        delay: Math.min(index * 0.025, 0.25),
         ease: [0.16, 1, 0.3, 1]
       }}
     >
@@ -59,23 +61,25 @@ export default function BankeBihariMenuCard({
         <div className="bb-price-action-bar">
           {hasSizes ? (
             <div className="bb-list-sizes-price">
-              <button
+              <motion.button
                 type="button"
                 className={`bb-size-price-tag ${selectedPortion === "half" ? "is-active" : ""}`}
                 onClick={() => setSelectedPortion("half")}
+                whileTap={{ scale: 0.94 }}
               >
                 <span className="bb-size-title">{item.sizes.half.label}</span>
                 <strong className="bb-size-amount">₹{item.sizes.half.price}</strong>
-              </button>
+              </motion.button>
 
-              <button
+              <motion.button
                 type="button"
                 className={`bb-size-price-tag ${selectedPortion === "full" ? "is-active" : ""}`}
                 onClick={() => setSelectedPortion("full")}
+                whileTap={{ scale: 0.94 }}
               >
                 <span className="bb-size-title">{item.sizes.full.label}</span>
                 <strong className="bb-size-amount">₹{item.sizes.full.price}</strong>
-              </button>
+              </motion.button>
             </div>
           ) : (
             <div className="bb-list-single-price">
@@ -85,27 +89,36 @@ export default function BankeBihariMenuCard({
           )}
 
           {inCart ? (
-            <div className="bb-qty-control">
-              <button
+            <motion.div
+              className="bb-qty-control"
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.16 }}
+            >
+              <motion.button
                 type="button"
+                whileTap={{ scale: 0.85 }}
                 onClick={() => onUpdateQty(cartItemId, inCart.quantity - 1)}
                 aria-label="Decrease quantity"
               >
                 <Minus size={12} />
-              </button>
+              </motion.button>
               <span>{inCart.quantity}</span>
-              <button
+              <motion.button
                 type="button"
+                whileTap={{ scale: 0.85 }}
                 onClick={() => onUpdateQty(cartItemId, inCart.quantity + 1)}
                 aria-label="Increase quantity"
               >
                 <Plus size={12} />
-              </button>
-            </div>
+              </motion.button>
+            </motion.div>
           ) : (
-            <button
+            <motion.button
               type="button"
               className="bb-add-tray-btn"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.92 }}
               onClick={() =>
                 onAddToCart({
                   id: cartItemId,
@@ -116,7 +129,7 @@ export default function BankeBihariMenuCard({
               }
             >
               <Plus size={13} /> Add
-            </button>
+            </motion.button>
           )}
         </div>
       </div>
@@ -127,7 +140,8 @@ export default function BankeBihariMenuCard({
           src={item.image}
           alt={item.name}
           loading="lazy"
-          className="bb-list-photo"
+          onLoad={() => setImageLoaded(true)}
+          className={`bb-list-photo ${imageLoaded ? "is-loaded" : "is-loading"}`}
         />
         <div className="bb-list-photo-overlay" />
       </div>

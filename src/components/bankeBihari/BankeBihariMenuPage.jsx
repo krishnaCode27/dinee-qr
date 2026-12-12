@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useApp } from "../../context/AppContext";
 import {
   BANKE_BIHARI_BRAND,
@@ -27,7 +27,7 @@ export default function BankeBihariMenuPage() {
   const menuSectionRef = useRef(null);
 
   const bankeRecord = restaurants.find((r) => r.slug === "banke-bihari-fast-food");
-  const activeTemplateId = searchParams.get("template") || bankeRecord?.templateId || "premium-restaurant";
+  const activeTemplateId = searchParams.get("template") || bankeRecord?.templateId || "poster";
   const themeClass =
     activeTemplateId && activeTemplateId !== "poster"
       ? `bb-theme-${activeTemplateId}`
@@ -180,30 +180,38 @@ export default function BankeBihariMenuPage() {
           </Link>
 
           <div className="bb-nav-actions">
-            <a
-              href={`tel:+91${BANKE_BIHARI_BRAND.phoneDisplay}`}
-              className="bb-nav-call-btn"
-              title={`Call ${BANKE_BIHARI_BRAND.phoneDisplay}`}
-            >
-              <Phone size={13} />
-              <span>{BANKE_BIHARI_BRAND.phoneDisplay}</span>
-            </a>
-            <a
+            {safeInstaUrl && (
+              <motion.a
+                href={safeInstaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bb-nav-insta-btn"
+                title="Follow Banke Bihari Fast Food on Instagram"
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Instagram size={14} />
+                <span className="bb-hide-xs">Follow</span>
+              </motion.a>
+            )}
+            <motion.a
               href={waDirectUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="bb-nav-wa-btn"
               title="Order on WhatsApp"
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.95 }}
             >
               <MessageCircle size={14} />
-              <span>WhatsApp</span>
-            </a>
+              <span>Order</span>
+            </motion.a>
           </div>
         </div>
       </header>
 
-      {/* Poster-Themed Brand Header */}
-      <BankeBihariHeroSection brand={BANKE_BIHARI_BRAND} />
+      {/* Clean Brand Header */}
+      <BankeBihariHeroSection brand={BANKE_BIHARI_BRAND} customInstagramUrl={safeInstaUrl} />
 
       {/* Sticky Category Tabs & Search */}
       <div ref={menuSectionRef} id="banke-bihari-menu-section">
@@ -251,7 +259,14 @@ export default function BankeBihariMenuPage() {
           ) : (
             <div className="bb-sections-list">
               {groupedSections.map((sec) => (
-                <section key={sec.category} className="bb-category-block">
+                <motion.section
+                  key={sec.category}
+                  className="bb-category-block"
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.05 }}
+                  transition={{ duration: 0.32 }}
+                >
                   <div className="bb-category-strip-header">
                     <div className="bb-strip-title-row">
                       <span className="bb-strip-icon">
@@ -278,7 +293,7 @@ export default function BankeBihariMenuPage() {
                       ))}
                     </AnimatePresence>
                   </div>
-                </section>
+                </motion.section>
               ))}
             </div>
           )}
@@ -286,37 +301,41 @@ export default function BankeBihariMenuPage() {
       </main>
 
       {/* Floating WhatsApp Order Tray Bar */}
-      {totalCartCount > 0 && (
-        <div
-          className="bb-floating-tray-bar"
-          onClick={() => setIsCartOpen(true)}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") setIsCartOpen(true);
-          }}
-        >
-          <div className="bb-tray-left">
-            <span className="bb-tray-count-badge">
-              <ShoppingBag size={12} style={{ marginRight: "4px", verticalAlign: "-1px" }} />
-              {totalCartCount} {totalCartCount === 1 ? "item" : "items"}
-            </span>
-            <div className="bb-tray-total">
-              <strong>₹{totalCartAmount}</strong>
-              <small>
-                {totalCartAmount >= 199 && totalCartAmount <= 300
-                  ? "Eligible for Free Delivery!"
-                  : "Send Order on WhatsApp"}
-              </small>
+      <AnimatePresence>
+        {totalCartCount > 0 && (
+          <motion.div
+            className="bb-floating-tray-bar"
+            onClick={() => setIsCartOpen(true)}
+            role="button"
+            tabIndex={0}
+            initial={{ opacity: 0, y: 40, x: "-50%" }}
+            animate={{ opacity: 1, y: 0, x: "-50%" }}
+            exit={{ opacity: 0, y: 40, x: "-50%" }}
+            transition={{ type: "spring", stiffness: 360, damping: 28 }}
+            whileHover={{ scale: 1.015 }}
+            whileTap={{ scale: 0.98 }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") setIsCartOpen(true);
+            }}
+          >
+            <div className="bb-tray-left">
+              <span className="bb-tray-count-badge">
+                <ShoppingBag size={12} style={{ marginRight: "4px", verticalAlign: "-1px" }} />
+                {totalCartCount} {totalCartCount === 1 ? "item" : "items"}
+              </span>
+              <div className="bb-tray-total">
+                <strong>₹{totalCartAmount}</strong>
+                <small>Send Order on WhatsApp</small>
+              </div>
             </div>
-          </div>
 
-          <div className="bb-tray-right">
-            <span>Order on WhatsApp</span>
-            <ChevronRight size={15} />
-          </div>
-        </div>
-      )}
+            <div className="bb-tray-right">
+              <span>Order on WhatsApp</span>
+              <ChevronRight size={15} />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Clean Public Footer */}
       <footer className="bb-public-footer">
@@ -332,7 +351,9 @@ export default function BankeBihariMenuPage() {
             <span>
               📍 {BANKE_BIHARI_BRAND.location}, {BANKE_BIHARI_BRAND.city}
             </span>
-            <span>🛵 {BANKE_BIHARI_BRAND.deliveryOffer}</span>
+            {BANKE_BIHARI_BRAND.openingHours && (
+              <span>🕒 {BANKE_BIHARI_BRAND.openingHours}</span>
+            )}
           </div>
 
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "10px", marginTop: "4px" }}>
