@@ -287,11 +287,18 @@
 }
 
 .bb-top-nav-inner {
-  height: 62px;
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .bb-top-nav-inner {
+    height: 62px;
+    gap: 10px;
+  }
 }
 
 .bb-nav-brand {
@@ -425,14 +432,14 @@
    Hero Header
    ========================================================================== */
 .bb-compact-brand-header {
-  padding: 16px 0 14px;
+  padding: 14px 0 12px;
   background: var(--bb-hero-bg);
   border-bottom: 1.5px solid var(--bb-border);
 }
 
 @media (min-width: 640px) {
   .bb-compact-brand-header {
-    padding: 24px 0 22px;
+    padding: 22px 0 20px;
   }
 }
 
@@ -448,8 +455,8 @@
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 6px;
+  margin-bottom: 8px;
 }
 
 .bb-blessing-pill {
@@ -488,16 +495,16 @@
 
 .bb-brand-title {
   font-family: 'Sora', 'Plus Jakarta Sans', sans-serif;
-  font-size: 32px;
+  font-size: 27px;
   font-weight: 900;
   line-height: 1.1;
   letter-spacing: -0.5px;
-  margin: 0 0 8px;
+  margin: 0 0 6px;
 }
 
 @media (min-width: 640px) {
   .bb-brand-title {
-    font-size: 44px;
+    font-size: 42px;
   }
 }
 
@@ -510,10 +517,10 @@
 }
 
 .bb-brand-tagline {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--bb-muted);
-  margin: 0 0 16px;
+  margin: 0 0 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -547,19 +554,19 @@
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 16px;
+  gap: 8px;
+  margin-bottom: 2px;
 }
 
 .bb-phone-highlight-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 17px;
+  gap: 6px;
+  padding: 8px 14px;
   border-radius: 9999px;
   background: var(--bb-accent);
   color: var(--bb-accent-text);
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 800;
   text-decoration: none;
   border: 1px solid var(--bb-border);
@@ -574,12 +581,12 @@
 .bb-whatsapp-hero-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 17px;
+  gap: 6px;
+  padding: 8px 14px;
   border-radius: 9999px;
   background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
   color: #FFFFFF;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 800;
   text-decoration: none;
   border: 1px solid rgba(255, 255, 255, 0.25);
@@ -621,13 +628,14 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--bb-border);
-  border-radius: 14px;
-  padding: 10px 16px;
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 @media (min-width: 720px) {
@@ -695,13 +703,19 @@
    ========================================================================== */
 .bb-sticky-filter-wrapper {
   position: sticky;
-  top: 62px;
+  top: 56px;
   z-index: 90;
   background: var(--bb-topbar-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   padding: 10px 0 8px;
   border-bottom: 1px solid var(--bb-border);
+}
+
+@media (min-width: 640px) {
+  .bb-sticky-filter-wrapper {
+    top: 62px;
+  }
 }
 
 .bb-filter-top-bar {
@@ -770,6 +784,11 @@
   pointer-events: none;
   white-space: nowrap;
   overflow: hidden;
+  transition: opacity 0.15s ease;
+}
+
+.bb-search-typing-placeholder.is-dimmed {
+  opacity: 0.45;
 }
 
 .bb-search-prefix {
@@ -866,10 +885,12 @@
 .bb-category-tabs-track {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   overflow-x: auto;
-  padding-bottom: 2px;
+  padding: 2px 0 4px;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
 }
 
 .bb-category-tabs-track::-webkit-scrollbar {
@@ -878,53 +899,52 @@
 
 .bb-cat-tab {
   position: relative;
-  overflow: hidden;
   display: inline-flex;
   align-items: center;
-  padding: 7px 13px;
-  border-radius: 10px;
-  background: var(--bb-surface-soft);
-  border: 1px solid var(--bb-border);
+  gap: 6px;
+  padding: 9px 15px;
+  min-height: 38px;
+  border-radius: 12px;
+  background: var(--bb-card-bg);
+  border: 1.5px solid var(--bb-border);
   color: var(--bb-text);
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
   white-space: nowrap;
   cursor: pointer;
-  transition: border-color 0.18s ease, color 0.18s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease, box-shadow 0.18s ease;
 }
 
 .bb-cat-tab:hover {
   border-color: var(--bb-accent);
 }
 
+.bb-cat-tab:active {
+  transform: scale(0.96);
+}
+
 .bb-cat-tab.is-active {
-  background: transparent;
+  background: var(--bb-accent);
   border-color: var(--bb-accent);
   color: var(--bb-accent-text);
   font-weight: 800;
+  box-shadow: 0 4px 14px rgba(126, 34, 206, 0.28);
 }
 
-.bb-cat-active-bg {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--bb-accent);
-  z-index: 0;
-}
-
-.bb-cat-tab-inner {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.bb-cat-emoji {
+  font-size: 14px;
+  line-height: 1;
 }
 
 .bb-cat-count {
-  font-size: 10.5px;
-  padding: 1px 6px;
+  font-size: 11px;
+  padding: 2px 7px;
   border-radius: 9999px;
   font-weight: 800;
+  line-height: 1.2;
 }
 
 .bb-cat-tab.is-active .bb-cat-count {
@@ -1202,12 +1222,14 @@
 .bb-add-tray-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 6px 13px;
-  border-radius: 9px;
+  justify-content: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 7px 16px;
+  border-radius: 10px;
   background: var(--bb-accent);
   color: var(--bb-accent-text);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   border: none;
   cursor: pointer;
@@ -1219,16 +1241,21 @@
   filter: brightness(1.08);
 }
 
+.bb-add-tray-btn:active {
+  transform: scale(0.95);
+}
+
 .bb-qty-control {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 8px;
-  border-radius: 9px;
+  gap: 10px;
+  min-height: 36px;
+  padding: 3px 6px;
+  border-radius: 10px;
   background: var(--bb-surface-soft);
   border: 1.5px solid var(--bb-accent);
   color: var(--bb-text);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 800;
 }
 
@@ -1236,9 +1263,9 @@
   background: var(--bb-accent);
   color: var(--bb-accent-text);
   border: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1326,20 +1353,20 @@
    ========================================================================== */
 .bb-floating-tray-bar {
   position: fixed;
-  bottom: 16px;
+  bottom: max(12px, env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
-  width: calc(100% - 28px);
+  width: calc(100% - 24px);
   max-width: 540px;
   z-index: 120;
   background: var(--bb-accent);
   color: var(--bb-accent-text);
   border-radius: 16px;
-  padding: 11px 15px;
+  padding: 11px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   box-shadow: var(--bb-tray-shadow);
   cursor: pointer;
 }

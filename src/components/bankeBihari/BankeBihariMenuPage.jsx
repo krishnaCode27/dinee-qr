@@ -309,6 +309,8 @@ export default function BankeBihariMenuPage() {
             setQuickFilter("all");
           }}
           categoryCounts={categoryCounts}
+          categoryEmojiMap={categoryEmojiMap}
+          items={liveItems}
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
           quickFilter={quickFilter}
@@ -400,12 +402,12 @@ export default function BankeBihariMenuPage() {
               </span>
               <div className="bb-tray-total">
                 <strong>₹{totalCartAmount}</strong>
-                <small>Tap to review &amp; order</small>
+                <small>Tap for Direct WhatsApp Order</small>
               </div>
             </div>
 
             <div className="bb-tray-right">
-              <span>Order on WhatsApp</span>
+              <span>Direct Order</span>
               <ChevronRight size={15} aria-hidden="true" />
             </div>
           </motion.div>

@@ -1,23 +1,14 @@
 import React, { useRef, useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Search, X } from "lucide-react";
-
-const SEARCH_SUGGESTIONS = [
-  "Sp. Banke Bihari Pizza",
-  "Sp Paneer Patties",
-  "Cheese Burger",
-  "Kulhad Maggi",
-  "Cold Coffee",
-  "Paneer Wrap Roll",
-  "Chawmin",
-  "Ultimate Sandwich"
-];
+import useTypingSuggestions from "../../hooks/useTypingSuggestions";
 
 export default function BankeBihariCategoryTabs({
   categories,
   activeCategory,
   onSelectCategory,
   categoryCounts,
+  categoryEmojiMap = {},
+  items = [],
   searchQuery,
   onSearchChange,
   quickFilter,
@@ -26,42 +17,8 @@ export default function BankeBihariCategoryTabs({
   const tabsScrollRef = useRef(null);
   const activeTabRef = useRef(null);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
-  const [suggestionIdx, setSuggestionIdx] = useState(0);
-  const [charIdx, setCharIdx] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
 
-  // Typewriter item animation in search bar when idle
-  useEffect(() => {
-    if (searchQuery || isSearchFocused) return undefined;
-
-    const currentWord = SEARCH_SUGGESTIONS[suggestionIdx];
-    let delay = isDeleting ? 35 : 65;
-
-    if (!isDeleting && charIdx === currentWord.length) {
-      delay = 1400;
-    } else if (isDeleting && charIdx === 0) {
-      delay = 260;
-    }
-
-    const timer = setTimeout(() => {
-      if (!isDeleting) {
-        if (charIdx < currentWord.length) {
-          setCharIdx((prev) => prev + 1);
-        } else {
-          setIsDeleting(true);
-        }
-      } else if (charIdx > 0) {
-        setCharIdx((prev) => prev - 1);
-      } else {
-        setIsDeleting(false);
-        setSuggestionIdx((prev) => (prev + 1) % SEARCH_SUGGESTIONS.length);
-      }
-    }, delay);
-
-    return () => clearTimeout(timer);
-  }, [charIdx, isDeleting, suggestionIdx, searchQuery, isSearchFocused]);
-
-  const typedDishName = SEARCH_SUGGESTIONS[suggestionIdx].slice(0, charIdx);
+  const typedDishName = useTypingSuggestions(items, Boolean(searchQuery));
 
   // Auto-scroll active category tab into view on mobile
   useEffect(() => {
@@ -80,7 +37,7 @@ export default function BankeBihariCategoryTabs({
   }, [activeCategory]);
 
   const filterButtons = [
-    { id: "all", label: "All Items" },
+    { id: "all", label: "All Dishes" },
     { id: "featured", label: "⭐ Bestsellers" },
     { id: "mini-pizza", label: "🍕 Mini Pizza" },
     { id: "big-pizza", label: "🍕 Big Pizza" }
@@ -93,90 +50,88 @@ export default function BankeBihariCategoryTabs({
         <div className="bb-filter-top-bar">
           <div className={`bb-search-box ${isSearchFocused ? "is-focused" : ""}`}>
             <div className="bb-search-icon-wrap">
-              <Search size={15} />
+              <Search size={15} aria-hidden="true" />
             </div>
 
             <div className="bb-search-input-wrap">
-              {!searchQuery && !isSearchFocused && (
-                <span className="bb-search-typing-placeholder" aria-hidden="true">
+              {!searchQuery && (
+                <span
+                  className={`bb-search-typing-placeholder ${isSearchFocused ? "is-dimmed" : ""}`}
+                  aria-hidden="true"
+                >
                   <span className="bb-search-prefix">Search</span>
                   <span className="bb-search-typed-item">{`"${typedDishName}"`}</span>
-                  <span className="bb-typing-cursor" />
+                  {!isSearchFocused && <span className="bb-typing-cursor" />}
                 </span>
               )}
 
               <input
                 type="text"
-                placeholder={
-                  isSearchFocused ? "Type dish name (e.g. Pizza, Patties, Maggi)..." : ""
-                }
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
                 onFocus={() => setIsSearchFocused(true)}
                 onBlur={() => setIsSearchFocused(false)}
-                aria-label="Search Banke Bihari Fast Food menu"
+                aria-label="Search menu items"
               />
             </div>
 
-            <AnimatePresence>
-              {searchQuery && (
-                <motion.button
-                  type="button"
-                  className="bb-search-clear-btn"
-                  onClick={() => onSearchChange("")}
-                  aria-label="Clear search"
-                  initial={{ opacity: 0, scale: 0.7 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.7 }}
-                  whileTap={{ scale: 0.85 }}
-                >
-                  <X size={13} />
-                </motion.button>
-              )}
-            </AnimatePresence>
+            {searchQuery && (
+              <button
+                type="button"
+                className="bb-search-clear-btn"
+                onClick={() => onSearchChange("")}
+                aria-label="Clear search"
+              >
+                <X size={13} />
+              </button>
+            )}
           </div>
 
           {/* Quick Filters */}
           <div className="bb-quick-toggle-bar">
             {filterButtons.map((btn) => (
-              <motion.button
+              <button
                 key={btn.id}
                 type="button"
                 className={`bb-filter-pill ${quickFilter === btn.id ? "is-active" : ""}`}
                 onClick={() => onQuickFilterChange(btn.id)}
-                whileTap={{ scale: 0.94 }}
+                aria-pressed={quickFilter === btn.id}
               >
                 {btn.label}
-              </motion.button>
+              </button>
             ))}
           </div>
         </div>
 
-        {/* Category Tabs with Shared Animated Pill Indicator */}
-        <div className="bb-category-tabs-track" ref={tabsScrollRef}>
+        {/* Readable Horizontal Category Tabs */}
+        <div
+          className="bb-category-tabs-track"
+          ref={tabsScrollRef}
+          role="tablist"
+          aria-label="Food categories"
+        >
           {categories.map((cat) => {
             const isActive = activeCategory === cat && !searchQuery;
             const count = categoryCounts[cat] || 0;
+            const icon = cat === "All" ? "🍽️" : categoryEmojiMap[cat] || "";
 
             return (
               <button
                 key={cat}
                 ref={isActive ? activeTabRef : null}
                 type="button"
+                role="tab"
+                aria-selected={isActive}
                 className={`bb-cat-tab ${isActive ? "is-active" : ""}`}
                 onClick={() => onSelectCategory(cat)}
               >
-                {isActive && (
-                  <motion.span
-                    layoutId="bbActiveCatPill"
-                    className="bb-cat-active-bg"
-                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                  />
+                {icon && (
+                  <span className="bb-cat-emoji" aria-hidden="true">
+                    {icon}
+                  </span>
                 )}
-                <span className="bb-cat-tab-inner">
-                  <span>{cat}</span>
-                  {count > 0 && <span className="bb-cat-count">{count}</span>}
-                </span>
+                <span className="bb-cat-label">{cat}</span>
+                {count > 0 && <span className="bb-cat-count">{count}</span>}
               </button>
             );
           })}

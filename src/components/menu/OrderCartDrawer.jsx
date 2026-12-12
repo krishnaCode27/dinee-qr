@@ -10,7 +10,6 @@ export default function OrderCartDrawer({
   onClearCart,
   restaurant
 }) {
-  const [tableNumber, setTableNumber] = useState("");
   const [customerNotes, setCustomerNotes] = useState("");
 
   if (!isOpen) return null;
@@ -29,12 +28,9 @@ export default function OrderCartDrawer({
       phoneClean = `91${phoneClean}`; // Default to India prefix if 10 digits
     }
 
-    // Format order message
-    let message = `🍽️ *New Order from DineEQR Menu*\n`;
+    // Format direct WhatsApp order message
+    let message = `🍽️ *Direct Order from DineEQR Menu*\n`;
     message += `*Restaurant:* ${restaurant.name}\n`;
-    if (tableNumber.trim()) {
-      message += `*Table / Seat:* ${tableNumber.trim()}\n`;
-    }
     message += `----------------------------\n`;
 
     cartItems.forEach((item, index) => {
@@ -57,6 +53,7 @@ export default function OrderCartDrawer({
   return (
     <div className="cart-drawer-overlay" onClick={onClose}>
       <div className="cart-drawer-panel" onClick={(e) => e.stopPropagation()}>
+        <div className="cart-sheet-handle" aria-hidden="true" />
         <div className="cart-drawer-header">
           <div className="cart-header-title">
             <ShoppingBag size={20} />
@@ -119,23 +116,13 @@ export default function OrderCartDrawer({
                 ))}
               </div>
 
-              {/* Table Number & Notes */}
+              {/* Optional Cooking / Order Notes */}
               <div className="cart-order-inputs">
                 <label className="cart-input-label">
-                  <span>Table Number / Seat (Optional)</span>
+                  <span>Order / Cooking Notes (Optional)</span>
                   <input
                     type="text"
-                    placeholder="e.g. Table 4 or Counter"
-                    value={tableNumber}
-                    onChange={(e) => setTableNumber(e.target.value)}
-                  />
-                </label>
-
-                <label className="cart-input-label">
-                  <span>Special Request / Cooking Notes</span>
-                  <input
-                    type="text"
-                    placeholder="e.g. Less spicy, extra mint chutney"
+                    placeholder="e.g. Less spicy, extra cheese, pack order"
                     value={customerNotes}
                     onChange={(e) => setCustomerNotes(e.target.value)}
                   />
@@ -156,7 +143,7 @@ export default function OrderCartDrawer({
               className="btn btn-primary btn-block btn-lg whatsapp-order-btn"
               onClick={handleSendWhatsApp}
             >
-              <Send size={16} /> Send Order to WhatsApp
+              <Send size={16} /> Direct Order on WhatsApp
             </button>
 
             <button className="cart-clear-btn" onClick={onClearCart}>

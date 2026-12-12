@@ -6,6 +6,7 @@ import BrandLogo, { CircularBrandLogo } from "../common/BrandLogo";
 import DishImage from "../common/DishImage";
 import InstagramFollowButton from "../common/InstagramFollowButton";
 import OrderCartDrawer from "./OrderCartDrawer";
+import useTypingSuggestions from "../../hooks/useTypingSuggestions";
 import { sanitizeGoogleReviewUrl, sanitizeInstagramUrl, sanitizePhone, sanitizeImageUrl } from "../../utils/security";
 import {
   Search,
@@ -33,6 +34,7 @@ export default function CustomerMenuPage() {
 
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [dietFilter, setDietFilter] = useState("all");
   const [cart, setCart] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -124,6 +126,7 @@ export default function CustomerMenuPage() {
   // Filter items
   const items = restaurant.items || [];
   const categories = restaurant.categories || [];
+  const typedDishName = useTypingSuggestions(items, Boolean(searchQuery));
 
   const filteredItems = items.filter((item) => {
     const matchesCat = activeCategory === "All" || item.category === activeCategory;
@@ -327,13 +330,24 @@ export default function CustomerMenuPage() {
       <main className="public-menu-content">
         {/* Sticky Search, Dietary & Category Navigation Bar */}
         <div className="public-filter-sticky-bar">
-          <div className="public-search-wrap">
+          <div className={`public-search-wrap ${isSearchFocused ? "is-focused" : ""}`}>
             <Search size={15} className="public-search-icon" aria-hidden="true" />
+            {!searchQuery && (
+              <span
+                className={`public-search-typing-placeholder ${isSearchFocused ? "is-dimmed" : ""}`}
+                aria-hidden="true"
+              >
+                <span className="public-search-prefix">Search</span>
+                <span className="public-search-typed-item">{`"${typedDishName}"`}</span>
+                {!isSearchFocused && <span className="public-typing-cursor" />}
+              </span>
+            )}
             <input
               type="text"
-              placeholder={`Search in ${restaurant.name}...`}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              onFocus={() => setIsSearchFocused(true)}
+              onBlur={() => setIsSearchFocused(false)}
               aria-label={`Search dishes in ${restaurant.name}`}
             />
             {searchQuery && (
@@ -618,7 +632,7 @@ export default function CustomerMenuPage() {
             </div>
 
             <div className="floating-cart-right">
-              <span>View Order Tray</span>
+              <span>Direct Order on WhatsApp</span>
               <ChevronRight size={16} />
             </div>
           </div>

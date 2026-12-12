@@ -26,9 +26,10 @@ export default function InstagramFollowButton({
       className={`dineeqr-insta-cta is-${variant} ${className}`.trim()}
     >
       <span className="dineeqr-insta-glow" aria-hidden="true" />
+      <span className="dineeqr-insta-sheen" aria-hidden="true" />
       <Instagram size={variant === "nav" ? 14 : 16} className="dineeqr-insta-icon" aria-hidden="true" />
       <span className="dineeqr-insta-label">{label}</span>
-      <Sparkles size={12} className="dineeqr-insta-sparkle" aria-hidden="true" />
+      <Sparkles size={13} className="dineeqr-insta-sparkle" aria-hidden="true" />
       {variant !== "nav" && (
         <ExternalLink size={12} className="dineeqr-insta-ext" aria-hidden="true" />
       )}
