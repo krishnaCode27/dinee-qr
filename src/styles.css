@@ -5049,6 +5049,23 @@ input:focus, select:focus, textarea:focus {
   .templates-grid, .features-grid, .steps-cards-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+  .special-benefits-duo {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .secondary-benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .benefits-cta-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 28px 24px;
+  }
+  .benefits-cta-right {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
   .pricing-grid-3, .pricing-grid-4 {
     grid-template-columns: 1fr;
   }
@@ -5076,26 +5093,133 @@ input:focus, select:focus, textarea:focus {
 }
 
 @media (max-width: 768px) {
+  .landing-wrapper {
+    overflow-x: hidden;
+    width: 100%;
+  }
+  .landing-header {
+    height: 64px;
+  }
+  .header-actions .header-login-btn,
+  .header-actions .header-cta-btn {
+    display: none;
+  }
   .desktop-only {
     display: none !important;
   }
   .mobile-toggle-btn {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
   }
   .landing-nav-links {
     position: fixed;
-    top: 72px;
+    top: 64px;
     left: 0;
     right: 0;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    z-index: 95;
     background-color: var(--color-cream);
     border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 18px 36px rgba(9, 9, 9, 0.14);
     flex-direction: column;
-    padding: 24px;
-    gap: 16px;
+    padding: 20px;
+    gap: 10px;
     display: none;
   }
   .landing-nav-links.is-open {
     display: flex;
+  }
+  .landing-nav-links a {
+    width: 100%;
+    text-align: center;
+    padding: 10px 14px;
+  }
+  .section-padding {
+    padding: 54px 0;
+  }
+  .section-header {
+    margin: 0 auto 32px;
+  }
+  .hero-section {
+    padding: 36px 0 54px;
+  }
+  .hero-title {
+    font-size: clamp(2rem, 8.2vw, 2.75rem);
+    letter-spacing: -1px;
+    margin-bottom: 14px;
+  }
+  .hero-subtitle {
+    font-size: 0.96rem;
+    margin-bottom: 24px;
+  }
+  .hero-cta-group {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+  .hero-cta-group .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .hero-metrics-strip {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+  .launch-offer-badge {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    padding: 12px 14px;
+    gap: 6px;
+  }
+  .secondary-benefits-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .special-benefit-card {
+    padding: 24px 18px;
+  }
+  .demo-menu-content {
+    padding: 16px;
+  }
+  .demo-hero-banner {
+    padding: 16px;
+  }
+  .demo-rest-meta {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+  .demo-device-topbar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .device-url-bar {
+    font-size: 0.7rem;
+    overflow: hidden;
+  }
+  .device-url-bar span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .demo-dish-image-wrap {
+    width: 76px;
+    height: 76px;
+  }
+  .pricing-card-box {
+    padding: 24px 18px;
+  }
+  .launch-offer-spotlight {
+    padding: 22px 16px;
   }
   .mobile-only-actions {
     display: flex;
@@ -5187,6 +5311,37 @@ input:focus, select:focus, textarea:focus {
 }
 
 @media (max-width: 480px) {
+  .landing-container {
+    padding: 0 14px;
+  }
+  .section-padding {
+    padding: 44px 0;
+  }
+  .benefits-cta-banner {
+    padding: 22px 16px;
+  }
+  .benefits-cta-right {
+    flex-direction: column;
+    width: 100%;
+  }
+  .benefits-cta-right .btn {
+    width: 100%;
+  }
+  .hero-metrics-strip {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .hero-metric-cell strong {
+    font-size: 1rem;
+  }
+  .floating-whatsapp-container {
+    bottom: 14px;
+    right: 14px;
+  }
+  .floating-whatsapp-btn {
+    padding: 9px 14px 9px 11px;
+    font-size: 0.8rem;
+  }
   .metrics-grid-6, .metrics-grid-4, .metrics-grid-3 {
     grid-template-columns: 1fr;
   }

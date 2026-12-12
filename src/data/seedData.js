@@ -196,6 +196,7 @@ export const INITIAL_RESTAURANTS = [
     posterLightApplied: true,
     imageAuditApplied: true,
     localPhotosApplied: true,
+    allDishesImagesApplied: true,
     status: "active",
     googleReviewEnabled: false,
     instagramUrl: BANKE_BIHARI_BRAND.instagramUrl,

@@ -235,7 +235,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
     price: 50,
     badge: "",
     description: "Loaded masala patties packed with sauces, crunchy veggies, and signature seasoning.",
-    image: "",
+    image: "/images/dishes/ultimate-patties.jpg",
     spiceLevel: 2,
     featured: true,
     available: true
@@ -261,7 +261,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
     price: 50,
     badge: "Cheesy",
     description: "Flaky patties layered with liquid cheese, creamy mayo and aromatic herbs.",
-    image: "",
+    image: "/images/dishes/cheese-cream-patties.jpg",
     spiceLevel: 1,
     featured: false,
     available: true
@@ -274,7 +274,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
     price: 60,
     badge: "Sweet Corn",
     description: "Hot puff pastry filled with sweet golden corn, melted cheese and creamy sauces.",
-    image: "",
+    image: "/images/dishes/cheese-sweet-corn-patties.jpg",
     spiceLevel: 1,
     featured: false,
     available: true
@@ -287,7 +287,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
     price: 60,
     badge: "Special",
     description: "Special chef-style cheesy puff patties loaded with extra mozzarella & spices.",
-    image: "",
+    image: "/images/dishes/sp-cheese-patties.jpg",
     spiceLevel: 1,
     featured: false,
     available: true
@@ -300,7 +300,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
     price: 70,
     badge: "Special",
     description: "Generous paneer cubes, melted cheese, veggies and special sauces inside crispy patties.",
-    image: "",
+    image: "/images/dishes/sp-cheese-paneer-patties.jpg",
     spiceLevel: 2,
     featured: true,
     available: true
@@ -313,7 +313,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
     price: 70,
     badge: "Pizza Style",
     description: "Baked pizza-style patties topped with pizza sauce, oregano, chili flakes and melted cheese.",
-    image: "",
+    image: "/images/dishes/sp-pizza-patties.jpg",
     spiceLevel: 2,
     featured: true,
     available: true
@@ -326,7 +326,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
     price: 70,
     badge: "Tandoori",
     description: "Patties infused with smoky tandoori mayo, crunchy onions and paneer seasoning.",
-    image: "",
+    image: "/images/dishes/sp-tandoori-patties.jpg",
     spiceLevel: 2,
     featured: false,
     available: true
@@ -339,7 +339,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
     price: 80,
     badge: "House Special",
     description: "Our heaviest, richest signature patties loaded with cheese, paneer, sweet corn, cream & special sauces.",
-    image: "",
+    image: "/images/dishes/sp-banke-bihari-patties.jpg",
     spiceLevel: 2,
     featured: true,
     available: true
