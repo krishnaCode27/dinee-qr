@@ -47,6 +47,8 @@ export default function App() {
         {/* Dedicated Banke Bihari Fast Food Digital Menu */}
         <Route path="/banke-bihari-fast-food" element={<BankeBihariMenuPage />} />
         <Route path="/banke-bihari" element={<Navigate to="/banke-bihari-fast-food" replace />} />
+        <Route path="/menu/banke-bihari-fast-food" element={<BankeBihariMenuPage />} />
+        <Route path="/menu/banke-bihari" element={<Navigate to="/menu/banke-bihari-fast-food" replace />} />
 
         {/* Admin Dashboard & Management Views */}
         <Route path="/admin" element={<AdminLayout initialView="overview" />} />
