@@ -31,6 +31,65 @@ const REMOVED_DUMMY_ENQUIRY_IDS = new Set([
   "enq-104"
 ]);
 
+function applyBankeBihariPizzaSplit(record, bbSeed) {
+  if (!record || record.slug !== "banke-bihari-fast-food" || record.pizzaSplitApplied) {
+    return { record, updated: false };
+  }
+
+  const seedMap = new Map((bbSeed?.items || []).map((si) => [si.id, si]));
+  const nextCategories = [];
+  const sourceCategories = Array.isArray(record.categories) ? record.categories : [];
+
+  for (const cat of sourceCategories) {
+    if (cat === "Pizza") {
+      if (!nextCategories.includes("Mini Pizza")) nextCategories.push("Mini Pizza");
+      if (!nextCategories.includes("Big Pizza")) nextCategories.push("Big Pizza");
+    } else if (!nextCategories.includes(cat)) {
+      nextCategories.push(cat);
+    }
+  }
+
+  if (nextCategories.length === 0 && bbSeed?.categories) {
+    nextCategories.push(...bbSeed.categories);
+  }
+
+  const nextItems = Array.isArray(record.items)
+    ? record.items.map((item) => {
+        if (item.category !== "Pizza") return item;
+        const seedItem = seedMap.get(item.id);
+        if (seedItem) {
+          return {
+            ...item,
+            category: seedItem.category,
+            subGroup: seedItem.subGroup || item.subGroup
+          };
+        }
+        const lowerName = (item.name || "").toLowerCase();
+        const isBig =
+          item.subGroup === "Big Pizza" ||
+          item.badge === "Big Pizza" ||
+          lowerName.includes("(big)") ||
+          /\bbig\b/.test(lowerName);
+        const splitCat = isBig ? "Big Pizza" : "Mini Pizza";
+        return {
+          ...item,
+          category: splitCat,
+          subGroup: splitCat
+        };
+      })
+    : record.items;
+
+  return {
+    record: {
+      ...record,
+      categories: nextCategories,
+      items: nextItems,
+      pizzaSplitApplied: true
+    },
+    updated: true
+  };
+}
+
 export const storage = {
   // Restaurants
   getRestaurants() {
@@ -79,8 +138,14 @@ export const storage = {
                 }
                 if (Object.keys(updates).length > 0) {
                   changed = true;
-                  return { ...r, ...updates };
+                  r = { ...r, ...updates };
                 }
+                const splitResult = applyBankeBihariPizzaSplit(r, bbSeed);
+                if (splitResult.updated) {
+                  changed = true;
+                  return splitResult.record;
+                }
+                return r;
               }
               return r;
             });
@@ -99,12 +164,15 @@ export const storage = {
       if (legacyData) {
         let parsed = JSON.parse(legacyData);
         if (Array.isArray(parsed)) {
+          const bbSeed = INITIAL_RESTAURANTS.find(r => r.slug === "banke-bihari-fast-food");
           let cleaned = parsed
             .filter(r => !REMOVED_DUMMY_RESTAURANT_IDS.has(r.id) && r.slug !== "jatt-roll-menu" && r.slug !== "the-spice-route")
-            .map(r => (r.slug === "banke-bihari-fast-food" && !r.posterLightApplied)
-              ? { ...r, templateId: "poster", posterLightApplied: true }
-              : r
-            );
+            .map(r => {
+              const updated = (r.slug === "banke-bihari-fast-food" && !r.posterLightApplied)
+                ? { ...r, templateId: "poster", posterLightApplied: true }
+                : r;
+              return applyBankeBihariPizzaSplit(updated, bbSeed).record;
+            });
           for (const seed of INITIAL_RESTAURANTS) {
             if (!cleaned.some(r => r.slug === seed.slug || r.id === seed.id)) {
               cleaned = [...cleaned, seed];

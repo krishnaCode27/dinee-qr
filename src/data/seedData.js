@@ -197,6 +197,7 @@ export const INITIAL_RESTAURANTS = [
     imageAuditApplied: true,
     localPhotosApplied: true,
     allDishesImagesApplied: true,
+    pizzaSplitApplied: true,
     status: "active",
     googleReviewEnabled: false,
     instagramUrl: BANKE_BIHARI_BRAND.instagramUrl,

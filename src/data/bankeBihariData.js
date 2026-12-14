@@ -30,7 +30,8 @@ export const BANKE_BIHARI_BRAND = {
 
 export const BANKE_BIHARI_CATEGORIES = [
   "All",
-  "Pizza",
+  "Mini Pizza",
+  "Big Pizza",
   "Patties",
   "Burger",
   "Sandwich",
@@ -47,7 +48,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
   {
     id: "bb-mini-pizza-1",
     name: "Mini Pizza",
-    category: "Pizza",
+    category: "Mini Pizza",
     subGroup: "Mini Pizza",
     dietary: "veg",
     price: 69,
@@ -61,7 +62,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
   {
     id: "bb-mini-pizza-2",
     name: "Cheese Pizza (Mini)",
-    category: "Pizza",
+    category: "Mini Pizza",
     subGroup: "Mini Pizza",
     dietary: "veg",
     price: 79,
@@ -75,7 +76,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
   {
     id: "bb-mini-pizza-3",
     name: "Sp Cheese Paneer (Mini)",
-    category: "Pizza",
+    category: "Mini Pizza",
     subGroup: "Mini Pizza",
     dietary: "veg",
     price: 99,
@@ -89,7 +90,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
   {
     id: "bb-mini-pizza-4",
     name: "Sp Double Cheese (Mini)",
-    category: "Pizza",
+    category: "Mini Pizza",
     subGroup: "Mini Pizza",
     dietary: "veg",
     price: 119,
@@ -105,7 +106,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
   {
     id: "bb-big-pizza-1",
     name: "Cream Pizza (Big)",
-    category: "Pizza",
+    category: "Big Pizza",
     subGroup: "Big Pizza",
     dietary: "veg",
     price: 119,
@@ -119,7 +120,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
   {
     id: "bb-big-pizza-2",
     name: "Cheese Pizza (Big)",
-    category: "Pizza",
+    category: "Big Pizza",
     subGroup: "Big Pizza",
     dietary: "veg",
     price: 139,
@@ -133,7 +134,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
   {
     id: "bb-big-pizza-3",
     name: "Cheese Paneer (Big)",
-    category: "Pizza",
+    category: "Big Pizza",
     subGroup: "Big Pizza",
     dietary: "veg",
     price: 149,
@@ -147,7 +148,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
   {
     id: "bb-big-pizza-4",
     name: "Cheese Sweet Corn (Big)",
-    category: "Pizza",
+    category: "Big Pizza",
     subGroup: "Big Pizza",
     dietary: "veg",
     price: 159,
@@ -161,7 +162,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
   {
     id: "bb-big-pizza-5",
     name: "Tandoori Cheese Paneer (Big)",
-    category: "Pizza",
+    category: "Big Pizza",
     subGroup: "Big Pizza",
     dietary: "veg",
     price: 169,
@@ -175,7 +176,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
   {
     id: "bb-big-pizza-6",
     name: "Special Banke Bihari (Big)",
-    category: "Pizza",
+    category: "Big Pizza",
     subGroup: "Big Pizza",
     dietary: "veg",
     price: 199,

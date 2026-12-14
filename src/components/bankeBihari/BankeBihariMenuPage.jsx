@@ -119,17 +119,18 @@ export default function BankeBihariMenuPage() {
         quickFilter === "all" ||
         (quickFilter === "featured" && item.featured) ||
         (quickFilter === "mini-pizza" &&
-          (item.subGroup === "Mini Pizza" || item.name.toLowerCase().includes("(mini)"))) ||
+          (item.category === "Mini Pizza" || item.subGroup === "Mini Pizza" || item.name.toLowerCase().includes("(mini)"))) ||
         (quickFilter === "big-pizza" &&
-          (item.subGroup === "Big Pizza" || item.name.toLowerCase().includes("(big)")));
+          (item.category === "Big Pizza" || item.subGroup === "Big Pizza" || item.name.toLowerCase().includes("(big)")));
 
       const q = searchQuery.toLowerCase().trim();
-      const matchesSearch =
-        !q ||
-        item.name.toLowerCase().includes(q) ||
-        (item.description && item.description.toLowerCase().includes(q)) ||
-        item.category.toLowerCase().includes(q) ||
-        (item.subGroup && item.subGroup.toLowerCase().includes(q));
+      const altQ = q.includes("small") ? q.replace(/\bsmall\b/g, "mini") : "";
+      const matchesText = (needle) =>
+        item.name.toLowerCase().includes(needle) ||
+        (item.description && item.description.toLowerCase().includes(needle)) ||
+        item.category.toLowerCase().includes(needle) ||
+        (item.subGroup && item.subGroup.toLowerCase().includes(needle));
+      const matchesSearch = !q || matchesText(q) || (altQ && matchesText(altQ));
 
       return matchesCategory && matchesQuick && matchesSearch;
     });
@@ -316,8 +317,10 @@ export default function BankeBihariMenuPage() {
           quickFilter={quickFilter}
           onQuickFilterChange={(filterId) => {
             setQuickFilter(filterId);
-            if (filterId === "mini-pizza" || filterId === "big-pizza") {
-              setActiveCategory("Pizza");
+            if (filterId === "mini-pizza") {
+              setActiveCategory("Mini Pizza");
+            } else if (filterId === "big-pizza") {
+              setActiveCategory("Big Pizza");
             }
           }}
         />

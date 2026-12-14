@@ -38,9 +38,7 @@ export default function BankeBihariCategoryTabs({
 
   const filterButtons = [
     { id: "all", label: "All Dishes" },
-    { id: "featured", label: "⭐ Bestsellers" },
-    { id: "mini-pizza", label: "🍕 Mini Pizza" },
-    { id: "big-pizza", label: "🍕 Big Pizza" }
+    { id: "featured", label: "⭐ Bestsellers" }
   ];
 
   return (
