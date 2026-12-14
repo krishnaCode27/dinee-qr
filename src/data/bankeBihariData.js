@@ -6,12 +6,12 @@ export const BANKE_BIHARI_BRAND = {
   name: "Banke Bihari Fast Food",
   slug: "banke-bihari-fast-food",
   blessing: "|| श्री राधे-कृष्णा ||",
-  subtitle: "Pizza | Patties | Burger | Sandwich | Chawmin | Maggi | Shake | Rolls",
+  subtitle: "Pizza | Patties | Burger | Sandwich | Chowmein | Maggi | Shake | Rolls",
   tagline: "Tasty Food... Happy Mood...",
   owner: "Suraj",
   experience: "8 Saal",
   description:
-    "100% Pure Veg Fast Food Kitchen in Morena serving freshly baked Mini & Big Pizzas, Crispy Patties, Burgers, Sandwiches, Chawmin, Maggi, Kulhad Specials, Shakes, Cold Coffee & Wrap Rolls.",
+    "100% Pure Veg Fast Food Kitchen in Morena serving freshly baked Mini & Big Pizzas, Crispy Patties, Burgers, Sandwiches, Chowmein, Maggi, Kulhad Specials, Shakes, Cold Coffee & Wrap Rolls.",
   badge: "100% PURE VEG",
   openingHours: "11:00 AM – 10:30 PM (Daily)",
   location: "Agrasen Park ke samne, Bunty Chai wale ke bagal se",
@@ -22,28 +22,119 @@ export const BANKE_BIHARI_BRAND = {
   instagramUrl: "https://www.instagram.com/banke_bihari_fastfood_adda?knvt=MWdrYmVxbnYwZ2cybg==",
   instagramHandle: "@banke_bihari_fastfood_adda",
   logoEmoji: "🍕",
+  logoImage: "/images/logo/banke-bihari-logo.png",
   accentColor: "#FACC15",
   secondaryColor: "#DC2626",
   darkColor: "#1B0636",
   menuUrl: "https://dineeqr.krishnaguptaedu-04.workers.dev/banke-bihari-fast-food"
 };
 
+export function isItemOfferActive(item) {
+  if (!item?.offerValidTill) return true;
+  const now = new Date();
+  const localToday = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  return localToday <= item.offerValidTill;
+}
+
 export const BANKE_BIHARI_CATEGORIES = [
   "All",
+  "Special Combo",
   "Mini Pizza",
   "Big Pizza",
   "Patties",
   "Burger",
   "Sandwich",
-  "Chawmin",
+  "Chowmein",
   "Maggi",
   "Kulhad Special",
   "Shake",
-  "Coffee Cold",
+  "Cold Coffee",
   "Wrap Rolls"
 ];
 
 export const BANKE_BIHARI_MENU_ITEMS = [
+  // ================= SPECIAL COMBO (VALID TILL 31 DEC 2026) =================
+  {
+    id: "bb-combo-1",
+    name: "Special Cheese Combo",
+    category: "Special Combo",
+    subGroup: "Special Combo",
+    dietary: "veg",
+    price: 199,
+    originalPrice: 257,
+    offerValidTill: "2026-12-31",
+    offerLabel: "Offer till 31 Dec 2026",
+    badge: "Save ₹58",
+    description:
+      "Cheese Patties (₹50) + Cheese Burger (₹69) + Ultimate Sandwich (₹59) + Mini Cheese Pizza (₹79) • Offer valid till 31 Dec 2026.",
+    comboItems: [
+      {
+        name: "Cheese Patties",
+        price: 50,
+        image: "/images/dishes/cheese-cream-patties.jpg"
+      },
+      {
+        name: "Cheese Burger",
+        price: 69,
+        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=400&auto=format&fm=webp&fit=crop&q=75"
+      },
+      {
+        name: "Ultimate Sandwich",
+        price: 59,
+        image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&h=400&auto=format&fm=webp&fit=crop&q=75"
+      },
+      {
+        name: "Mini Cheese Pizza",
+        price: 79,
+        image: "/images/dishes/cheese-pizza-mini.jpg"
+      }
+    ],
+    image: "/images/dishes/combo-199.jpg",
+    spiceLevel: 1,
+    featured: true,
+    available: true
+  },
+  {
+    id: "bb-combo-2",
+    name: "Special Classic Combo",
+    category: "Special Combo",
+    subGroup: "Special Combo",
+    dietary: "veg",
+    price: 149,
+    originalPrice: 188,
+    offerValidTill: "2026-12-31",
+    offerLabel: "Offer till 31 Dec 2026",
+    badge: "Save ₹39",
+    description:
+      "Paneer Patties (₹30) + Burger (₹49) + Sandwich (₹59) + Maggi (₹50) • Offer valid till 31 Dec 2026.",
+    comboItems: [
+      {
+        name: "Paneer Patties",
+        price: 30,
+        image: "/images/dishes/sp-paneer-patties.jpg"
+      },
+      {
+        name: "Aalu Tikki Burger",
+        price: 49,
+        image: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&h=400&auto=format&fm=webp&fit=crop&q=75"
+      },
+      {
+        name: "Ultimate Sandwich",
+        price: 59,
+        image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&h=400&auto=format&fm=webp&fit=crop&q=75"
+      },
+      {
+        name: "Vegetable Maggi",
+        price: 50,
+        image: "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=400&h=400&auto=format&fm=webp&fit=crop&q=75"
+      }
+    ],
+    image: "/images/dishes/combo-149.jpg",
+    spiceLevel: 1,
+    featured: true,
+    available: true
+  },
+
   // ================= PIZZA (MINI PIZZA) =================
   {
     id: "bb-mini-pizza-1",
@@ -68,7 +159,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
     price: 79,
     badge: "Mini Pizza",
     description: "Loaded mozzarella cheese baked on a crisp golden mini pizza base.",
-    image: "/images/dishes/cheese-pizza-mini.jpg",
+    image: "/images/dishes/combo-199.jpg",
     spiceLevel: 1,
     featured: false,
     available: true
@@ -197,7 +288,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
     price: 30,
     badge: "Classic",
     description: "Flaky hot puff pastry stuffed with seasoned masala potato & soft paneer.",
-    image: "/images/dishes/sp-paneer-patties.jpg",
+    image: "/images/dishes/combo-149.jpg",
     spiceLevel: 1,
     featured: false,
     available: true
@@ -415,11 +506,11 @@ export const BANKE_BIHARI_MENU_ITEMS = [
     available: true
   },
 
-  // ================= CHAWMIN =================
+  // ================= CHOWMEIN =================
   {
     id: "bb-chaw-1",
-    name: "Desi Street Chawmin",
-    category: "Chawmin",
+    name: "Desi Street Chowmein",
+    category: "Chowmein",
     dietary: "veg",
     price: 30,
     hasSizes: true,
@@ -532,11 +623,11 @@ export const BANKE_BIHARI_MENU_ITEMS = [
     available: true
   },
 
-  // ================= COFFEE COLD =================
+  // ================= COLD COFFEE =================
   {
     id: "bb-coffee-1",
     name: "Cold Coffee",
-    category: "Coffee Cold",
+    category: "Cold Coffee",
     dietary: "veg",
     price: 60,
     badge: "Chilled",
@@ -549,7 +640,7 @@ export const BANKE_BIHARI_MENU_ITEMS = [
   {
     id: "bb-coffee-2",
     name: "Chocolate Cold Coffee",
-    category: "Coffee Cold",
+    category: "Cold Coffee",
     dietary: "veg",
     price: 80,
     badge: "Choco Thick",

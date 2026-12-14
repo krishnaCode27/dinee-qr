@@ -21,7 +21,7 @@ export default function DemoSection() {
     "Patties",
     "Burger",
     "Kulhad Special",
-    "Coffee Cold"
+    "Cold Coffee"
   ];
 
   const sampleDishes = [
@@ -68,7 +68,7 @@ export default function DemoSection() {
     {
       id: "demo-5",
       name: "Chocolate Cold Coffee",
-      category: "Coffee Cold",
+      category: "Cold Coffee",
       price: 80,
       dietary: "veg",
       description: "Frothy iced cold coffee swirled with rich chocolate syrup and cocoa.",

@@ -1,7 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useApp } from "../../../context/AppContext";
-import { INITIAL_ANALYTICS } from "../../../data/seedData";
 import {
   Store,
   BookOpen,
@@ -25,9 +24,11 @@ export default function OverviewView({
   onOpenAddRestaurant,
   onSelectQR
 }) {
-  const { restaurants, stats } = useApp();
+  const { restaurants, stats, analytics } = useApp();
 
   const origin = typeof window !== "undefined" ? window.location.origin : "";
+  const dailyViews = analytics?.last7Days || [];
+  const maxDailyViews = Math.max(1, ...dailyViews.map((d) => d.views));
 
   return (
     <div className="admin-view-content overview-view">
@@ -132,23 +133,23 @@ export default function OverviewView({
               <p className="card-sub">Accurate customer menu requests tracked per day</p>
             </div>
             <span className="trend-badge positive">
-              <TrendingUp size={14} /> +24% this week
+              <TrendingUp size={14} /> {analytics?.last7DaysTotal || 0} views (7d)
             </span>
           </div>
 
           <div className="chart-bars-wrap">
-            {INITIAL_ANALYTICS.dailyViews.map((item) => {
-              const maxVal = 1000;
-              const barHeightPct = Math.round((item.views / maxVal) * 100);
+            {dailyViews.map((item) => {
+              const barHeightPct =
+                item.views > 0 ? Math.max(8, Math.round((item.views / maxDailyViews) * 100)) : 0;
 
               return (
-                <div key={item.day} className="chart-bar-col">
+                <div key={item.dateKey} className="chart-bar-col">
                   <span className="chart-bar-val">{item.views}</span>
                   <div className="chart-bar-track">
                     <div
                       className="chart-bar-fill"
                       style={{ height: `${barHeightPct}%` }}
-                      title={`${item.views} views on ${item.day}`}
+                      title={`${item.views} real views on ${item.dateKey}`}
                     />
                   </div>
                   <span className="chart-bar-label">{item.day}</span>

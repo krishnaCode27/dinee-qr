@@ -5,26 +5,47 @@ import { useApp } from "../../context/AppContext";
 import {
   BANKE_BIHARI_BRAND,
   BANKE_BIHARI_CATEGORIES,
-  BANKE_BIHARI_MENU_ITEMS
+  BANKE_BIHARI_MENU_ITEMS,
+  isItemOfferActive
 } from "../../data/bankeBihariData";
 import BankeBihariHeroSection from "./BankeBihariHeroSection";
 import BankeBihariCategoryTabs from "./BankeBihariCategoryTabs";
 import BankeBihariMenuCard from "./BankeBihariMenuCard";
 import OrderCartDrawer from "../menu/OrderCartDrawer";
+import ComboDetailsModal from "../menu/ComboDetailsModal";
+import MenuLoadingScreen from "../menu/MenuLoadingScreen";
 import BrandLogo from "../common/BrandLogo";
 import InstagramFollowButton from "../common/InstagramFollowButton";
-import { sanitizeInstagramUrl, sanitizeGoogleReviewUrl, sanitizePhone } from "../../utils/security";
+import { sanitizeInstagramUrl, sanitizeGoogleReviewUrl, sanitizePhone, sanitizeImageUrl } from "../../utils/security";
 import "./banke-bihari-styles.css";
-import { Utensils, ShoppingBag, ChevronRight, MessageCircle, Star, ExternalLink } from "lucide-react";
+import { Utensils, ShoppingBag, ChevronRight, MessageCircle, Star, ExternalLink, ArrowUp, Check } from "lucide-react";
 
 export default function BankeBihariMenuPage() {
-  const { restaurants, incrementViews } = useApp();
+  const { restaurants, incrementViews, recordDishInteraction } = useApp();
   const [searchParams] = useSearchParams();
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [quickFilter, setQuickFilter] = useState("all");
   const [cart, setCart] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [selectedCombo, setSelectedCombo] = useState(null);
+  const [isMenuLoading, setIsMenuLoading] = useState(true);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+  const [cartAddedLabel, setCartAddedLabel] = useState("");
+  const cartFeedbackTimerRef = useRef(null);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsMenuLoading(false), 680);
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowBackToTop(window.scrollY > 420);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const menuSectionRef = useRef(null);
   const trackedSlugRef = useRef(null);
@@ -54,6 +75,7 @@ export default function BankeBihariMenuPage() {
       phoneDisplay: rawPhone.replace(/^\+91\s*/, ""),
       whatsapp: normalizedWa,
       logoEmoji: bankeRecord?.logo || BANKE_BIHARI_BRAND.logoEmoji,
+      logoImage: bankeRecord?.logoImage || BANKE_BIHARI_BRAND.logoImage,
       coverImage: bankeRecord?.coverImage || "",
       googleReviewEnabled: Boolean(bankeRecord?.googleReviewEnabled),
       googleReviewUrl: bankeRecord?.googleReviewUrl || ""
@@ -61,10 +83,11 @@ export default function BankeBihariMenuPage() {
   }, [bankeRecord]);
 
   const liveItems = useMemo(() => {
-    if (bankeRecord && Array.isArray(bankeRecord.items)) {
-      return bankeRecord.items;
-    }
-    return BANKE_BIHARI_MENU_ITEMS;
+    const rawItems =
+      bankeRecord && Array.isArray(bankeRecord.items)
+        ? bankeRecord.items
+        : BANKE_BIHARI_MENU_ITEMS;
+    return rawItems.filter(isItemOfferActive);
   }, [bankeRecord]);
 
   const liveCategories = useMemo(() => {
@@ -72,8 +95,9 @@ export default function BankeBihariMenuPage() {
       bankeRecord && Array.isArray(bankeRecord.categories) && bankeRecord.categories.length > 0
         ? bankeRecord.categories
         : BANKE_BIHARI_CATEGORIES.filter((c) => c !== "All");
-    return ["All", ...baseCats];
-  }, [bankeRecord]);
+    const activeCats = baseCats.filter((cat) => liveItems.some((item) => item.category === cat));
+    return ["All", ...activeCats];
+  }, [bankeRecord, liveItems]);
 
   const activeTemplateId =
     searchParams.get("template") || bankeRecord?.templateId || "poster";
@@ -90,13 +114,13 @@ export default function BankeBihariMenuPage() {
     };
   }, [liveBrand.name, liveBrand.tagline]);
 
-  // Increment real page views once per visit
+  // Increment real page views once per visit (exclude template previews)
   useEffect(() => {
-    if (bankeRecord?.slug && trackedSlugRef.current !== bankeRecord.slug) {
+    if (!searchParams.get("template") && bankeRecord?.slug && trackedSlugRef.current !== bankeRecord.slug) {
       trackedSlugRef.current = bankeRecord.slug;
       incrementViews(bankeRecord.slug);
     }
-  }, [bankeRecord?.slug, incrementViews]);
+  }, [searchParams, bankeRecord?.slug, incrementViews]);
 
   // Category counts from live restaurant items
   const categoryCounts = useMemo(() => {
@@ -124,13 +148,15 @@ export default function BankeBihariMenuPage() {
           (item.category === "Big Pizza" || item.subGroup === "Big Pizza" || item.name.toLowerCase().includes("(big)")));
 
       const q = searchQuery.toLowerCase().trim();
-      const altQ = q.includes("small") ? q.replace(/\bsmall\b/g, "mini") : "";
+      const altQ = q
+        .replace(/\bsmall\b/g, "mini")
+        .replace(/\bchawmin\b/g, "chowmein");
       const matchesText = (needle) =>
         item.name.toLowerCase().includes(needle) ||
         (item.description && item.description.toLowerCase().includes(needle)) ||
         item.category.toLowerCase().includes(needle) ||
         (item.subGroup && item.subGroup.toLowerCase().includes(needle));
-      const matchesSearch = !q || matchesText(q) || (altQ && matchesText(altQ));
+      const matchesSearch = !q || matchesText(q) || (altQ !== q && matchesText(altQ));
 
       return matchesCategory && matchesQuick && matchesSearch;
     });
@@ -194,19 +220,34 @@ export default function BankeBihariMenuPage() {
   }
 
   const categoryEmojiMap = {
+    "Special Combo": "🎁",
     Pizza: "🍕",
     "Mini Pizza": "🍕",
     "Big Pizza": "🍕",
     Patties: "🥟",
     Burger: "🍔",
     Sandwich: "🥪",
+    Chowmein: "🍜",
     Chawmin: "🍜",
     Maggi: "🍲",
     "Kulhad Special": "☕",
     Shake: "🥤",
+    "Cold Coffee": "🧋",
     "Coffee Cold": "🧋",
     "Wrap Rolls": "🌯"
   };
+
+  const triggerCartFeedback = (label) => {
+    if (cartFeedbackTimerRef.current) clearTimeout(cartFeedbackTimerRef.current);
+    setCartAddedLabel(label);
+    cartFeedbackTimerRef.current = setTimeout(() => setCartAddedLabel(""), 1200);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (cartFeedbackTimerRef.current) clearTimeout(cartFeedbackTimerRef.current);
+    };
+  }, []);
 
   // Cart Handlers
   const handleAddToCart = (cartProduct) => {
@@ -219,16 +260,24 @@ export default function BankeBihariMenuPage() {
       }
       return [...prev, { ...cartProduct, quantity: 1 }];
     });
+    if (!searchParams.get("template") && bankeRecord?.slug) {
+      const baseId = String(cartProduct.id || "").replace(/-(half|full)$/, "");
+      recordDishInteraction(bankeRecord.slug, baseId);
+    }
+    triggerCartFeedback(cartProduct.name);
   };
 
   const handleUpdateQty = (id, qty) => {
-    if (qty <= 0) {
-      setCart((prev) => prev.filter((i) => i.id !== id));
-    } else {
-      setCart((prev) =>
-        prev.map((i) => (i.id === id ? { ...i, quantity: qty } : i))
-      );
-    }
+    setCart((prev) => {
+      const target = prev.find((i) => i.id === id);
+      if (target && qty > target.quantity) {
+        triggerCartFeedback(target.name);
+      }
+      if (qty <= 0) {
+        return prev.filter((i) => i.id !== id);
+      }
+      return prev.map((i) => (i.id === id ? { ...i, quantity: qty } : i));
+    });
   };
 
   const handleRemoveFromCart = (id) => {
@@ -258,6 +307,13 @@ export default function BankeBihariMenuPage() {
 
   return (
     <div className={`bb-menu-shell ${themeClass}`}>
+      <MenuLoadingScreen
+        isLoading={isMenuLoading}
+        restaurantName={liveBrand.name}
+        tagline={liveBrand.tagline || "Preparing fresh menu for you"}
+        logoImage={liveBrand.logoImage}
+        variant="bb"
+      />
       {/* Sticky Top Bar */}
       <header className="bb-top-nav">
         <div className="bb-container bb-top-nav-inner">
@@ -266,7 +322,17 @@ export default function BankeBihariMenuPage() {
             className="bb-nav-brand"
             title={`${liveBrand.name} Digital Menu`}
           >
-            <div className="bb-nav-brand-logo">{liveBrand.logoEmoji}</div>
+            <div className={`bb-nav-brand-logo ${sanitizeImageUrl(liveBrand.logoImage) ? "has-logo-img" : ""}`}>
+              {sanitizeImageUrl(liveBrand.logoImage) ? (
+                <img
+                  src={sanitizeImageUrl(liveBrand.logoImage)}
+                  alt={`${liveBrand.name} logo`}
+                  className="bb-nav-brand-logo-img"
+                />
+              ) : (
+                liveBrand.logoEmoji
+              )}
+            </div>
             <div className="bb-nav-brand-text">
               <span className="bb-nav-title">{liveBrand.name}</span>
               {liveBrand.tagline && <span className="bb-nav-tagline">{liveBrand.tagline}</span>}
@@ -308,6 +374,12 @@ export default function BankeBihariMenuPage() {
             setActiveCategory(cat);
             setSearchQuery("");
             setQuickFilter("all");
+            if (menuSectionRef.current) {
+              const targetY = menuSectionRef.current.getBoundingClientRect().top + window.scrollY - 64;
+              if (window.scrollY > targetY + 24) {
+                window.scrollTo({ top: Math.max(0, targetY), behavior: "smooth" });
+              }
+            }
           }}
           categoryCounts={categoryCounts}
           categoryEmojiMap={categoryEmojiMap}
@@ -371,6 +443,7 @@ export default function BankeBihariMenuPage() {
                         cartItems={cart}
                         onAddToCart={handleAddToCart}
                         onUpdateQty={handleUpdateQty}
+                        onInspectCombo={setSelectedCombo}
                       />
                     ))}
                   </div>
@@ -381,30 +454,74 @@ export default function BankeBihariMenuPage() {
         </div>
       </main>
 
+      {/* Back to Top Quick Pill */}
+      {showBackToTop && (
+        <button
+          type="button"
+          className={`mobile-scroll-top-btn is-bb ${totalCartCount > 0 ? "has-cart" : ""}`}
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Scroll back to top"
+        >
+          <ArrowUp size={15} aria-hidden="true" />
+          <span>Top</span>
+        </button>
+      )}
+
       {/* Floating WhatsApp Order Tray Bar */}
       <AnimatePresence>
         {totalCartCount > 0 && (
           <motion.div
+            key={totalCartCount}
             className="bb-floating-tray-bar"
             onClick={() => setIsCartOpen(true)}
             role="button"
             tabIndex={0}
             aria-label={`Open order tray with ${totalCartCount} items totaling ₹${totalCartAmount}`}
             initial={{ opacity: 0, y: 32, x: "-50%" }}
-            animate={{ opacity: 1, y: 0, x: "-50%" }}
+            animate={{ opacity: 1, y: 0, x: "-50%", scale: [1, 1.03, 1] }}
             exit={{ opacity: 0, y: 32, x: "-50%" }}
-            transition={{ duration: 0.22 }}
+            transition={{ duration: 0.24 }}
+            whileTap={{ scale: 0.97 }}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") setIsCartOpen(true);
             }}
           >
+            <AnimatePresence>
+              {cartAddedLabel && (
+                <motion.div
+                  key={`bb-added-${totalCartCount}-${cartAddedLabel}`}
+                  className="cart-added-feedback-pill is-bb"
+                  initial={{ opacity: 0, y: 8, scale: 0.9 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -6, scale: 0.95 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <Check size={12} aria-hidden="true" />
+                  <span>Added {cartAddedLabel}</span>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
             <div className="bb-tray-left">
-              <span className="bb-tray-count-badge">
+              <motion.span
+                key={`bb-count-${totalCartCount}`}
+                className="bb-tray-count-badge"
+                initial={{ scale: 1.25 }}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", stiffness: 480, damping: 20 }}
+              >
                 <ShoppingBag size={12} style={{ marginRight: "4px", verticalAlign: "-1px" }} />
                 {totalCartCount} {totalCartCount === 1 ? "item" : "items"}
-              </span>
+              </motion.span>
               <div className="bb-tray-total">
-                <strong>₹{totalCartAmount}</strong>
+                <motion.strong
+                  key={`bb-amt-${totalCartAmount}`}
+                  initial={{ y: -3, opacity: 0.6 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  ₹{totalCartAmount}
+                </motion.strong>
                 <small>Tap for Direct WhatsApp Order</small>
               </div>
             </div>
@@ -496,6 +613,15 @@ export default function BankeBihariMenuPage() {
         onRemoveItem={handleRemoveFromCart}
         onClearCart={() => setCart([])}
         restaurant={liveBrand}
+      />
+
+      {/* Special Combo Itemized Breakdown Modal */}
+      <ComboDetailsModal
+        combo={selectedCombo}
+        onClose={() => setSelectedCombo(null)}
+        cartItems={cart}
+        onAddToCart={handleAddToCart}
+        onUpdateQty={handleUpdateQty}
       />
     </div>
   );

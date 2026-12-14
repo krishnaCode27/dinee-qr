@@ -1,38 +1,40 @@
 import React from "react";
 import { useApp } from "../../../context/AppContext";
-import { INITIAL_ANALYTICS } from "../../../data/seedData";
 import {
-  BarChart2,
   TrendingUp,
-  Eye,
   Smartphone,
   Store,
   UtensilsCrossed,
-  ShieldCheck,
-  Calendar,
-  Layers,
-  ArrowUpRight
+  ShieldCheck
 } from "lucide-react";
 
 export default function AnalyticsView() {
-  const { restaurants, stats } = useApp();
+  const { restaurants, stats, analytics } = useApp();
 
-  // Sort restaurants by views
+  // Sort restaurants by real views
   const sortedRestaurants = [...restaurants].sort((a, b) => (b.viewsCount || 0) - (a.viewsCount || 0));
+  const restaurantsWithViews = restaurants.filter((r) => (r.viewsCount || 0) > 0).length;
 
-  // Collect all items across restaurants and sort
+  const dailyViews = analytics?.last7Days || [];
+  const maxDailyViews = Math.max(1, ...dailyViews.map((d) => d.views));
+  const deviceBreakdown = analytics?.deviceBreakdown || [];
+  const dishInteractions = analytics?.dishInteractions || {};
+
+  // Collect real dish interactions across restaurants and sort
   const allItems = [];
   restaurants.forEach((r) => {
     (r.items || []).forEach((item) => {
-      allItems.push({
-        ...item,
-        restaurantName: r.name,
-        // Approximate item popularity based on restaurant views & featured status
-        estViews: Math.round((r.viewsCount || 100) * (item.featured ? 0.35 : 0.15))
-      });
+      const interactions = Number(dishInteractions[`${r.slug}::${item.id}`]) || 0;
+      if (interactions > 0) {
+        allItems.push({
+          ...item,
+          restaurantName: r.name,
+          interactions
+        });
+      }
     });
   });
-  const topItems = allItems.sort((a, b) => b.estViews - a.estViews).slice(0, 5);
+  const topItems = allItems.sort((a, b) => b.interactions - a.interactions).slice(0, 5);
 
   return (
     <div className="admin-view-content analytics-view">
@@ -40,13 +42,13 @@ export default function AnalyticsView() {
         <div>
           <h2 className="view-title">Menu Views & Traffic Analytics</h2>
           <p className="view-subtitle">
-            Track customer menu page views, most viewed restaurants, top dishes, and mobile device distributions.
+            Track real customer menu page views, most viewed restaurants, top interacted dishes, and device distribution.
           </p>
         </div>
 
         <div className="analytics-notice-pill">
           <ShieldCheck size={14} className="text-coral" />
-          <span>Metrics recorded as verified customer menu page requests</span>
+          <span>100% real tracked customer menu visits (no demo placeholders)</span>
         </div>
       </div>
 
@@ -56,26 +58,32 @@ export default function AnalyticsView() {
           <span className="metric-label">TOTAL MENU PAGE VIEWS</span>
           <div className="metric-value">{stats.totalViews.toLocaleString()}</div>
           <div className="metric-sub text-green">
-            <TrendingUp size={13} /> +18.4% vs previous 30 days
+            <TrendingUp size={13} /> Real tracked customer menu visits
           </div>
         </div>
 
         <div className="metric-card">
-          <span className="metric-label">ESTIMATED DAILY VIEWS</span>
-          <div className="metric-value">480 / day</div>
-          <div className="metric-sub">Peak dining hours: 7 PM - 10 PM</div>
+          <span className="metric-label">TODAY'S MENU VIEWS</span>
+          <div className="metric-value">{(analytics?.todayViews || 0).toLocaleString()}</div>
+          <div className="metric-sub">
+            Avg {analytics?.avgDailyViews || 0} views / active day
+          </div>
         </div>
 
         <div className="metric-card">
           <span className="metric-label">MOBILE SHARE</span>
-          <div className="metric-value">89%</div>
-          <div className="metric-sub">iOS Safari & Android Chrome</div>
+          <div className="metric-value">{analytics?.mobileSharePct || 0}%</div>
+          <div className="metric-sub">
+            {analytics?.totalTrackedVisits > 0
+              ? `From ${analytics.totalTrackedVisits} tracked visits`
+              : "No visits recorded yet"}
+          </div>
         </div>
 
         <div className="metric-card">
-          <span className="metric-label">ACTIVE PROFILES SCANNED</span>
-          <div className="metric-value">{stats.activeRestaurants}</div>
-          <div className="metric-sub">100% of live menus receiving traffic</div>
+          <span className="metric-label">MENUS WITH TRAFFIC</span>
+          <div className="metric-value">{restaurantsWithViews} / {stats.activeRestaurants}</div>
+          <div className="metric-sub">Active menus with at least 1 view</div>
         </div>
       </div>
 
@@ -85,25 +93,25 @@ export default function AnalyticsView() {
         <div className="dashboard-card">
           <div className="card-header-row">
             <div>
-              <h3 className="card-title">Daily Menu Page Views</h3>
-              <p className="card-sub">Daily customer page loads across the platform</p>
+              <h3 className="card-title">Daily Menu Page Views (Last 7 Days)</h3>
+              <p className="card-sub">Real customer menu page loads recorded per day</p>
             </div>
-            <span className="trend-badge positive">Live Data</span>
+            <span className="trend-badge positive">{analytics?.last7DaysTotal || 0} total (7d)</span>
           </div>
 
           <div className="chart-bars-wrap tall">
-            {INITIAL_ANALYTICS.dailyViews.map((item) => {
-              const maxVal = 1000;
-              const barHeightPct = Math.round((item.views / maxVal) * 100);
+            {dailyViews.map((item) => {
+              const barHeightPct =
+                item.views > 0 ? Math.max(8, Math.round((item.views / maxDailyViews) * 100)) : 0;
 
               return (
-                <div key={item.day} className="chart-bar-col">
+                <div key={item.dateKey} className="chart-bar-col">
                   <span className="chart-bar-val">{item.views}</span>
                   <div className="chart-bar-track">
                     <div
                       className="chart-bar-fill"
                       style={{ height: `${barHeightPct}%` }}
-                      title={`${item.views} views on ${item.day}`}
+                      title={`${item.views} real views on ${item.dateKey}`}
                     />
                   </div>
                   <span className="chart-bar-label">{item.day}</span>
@@ -113,7 +121,7 @@ export default function AnalyticsView() {
           </div>
 
           <p className="chart-note-text">
-            * Labeled as customer menu page views. Reflects direct URL visits and camera scans.
+            * Increments only on live customer menu visits (excludes template preview links).
           </p>
         </div>
 
@@ -122,17 +130,17 @@ export default function AnalyticsView() {
           <div className="card-header-row">
             <div>
               <h3 className="card-title">Device & Browser Distribution</h3>
-              <p className="card-sub">Customer viewing environments</p>
+              <p className="card-sub">Real customer viewing devices</p>
             </div>
             <Smartphone size={18} className="text-coral" />
           </div>
 
           <div className="device-breakdown-list">
-            {INITIAL_ANALYTICS.deviceBreakdown.map((d) => (
+            {deviceBreakdown.map((d) => (
               <div key={d.device} className="device-row">
                 <div className="device-info-row">
                   <span className="device-name">{d.device}</span>
-                  <strong>{d.percentage}%</strong>
+                  <strong>{d.percentage}% ({d.count})</strong>
                 </div>
                 <div className="progress-bar-track">
                   <div
@@ -145,9 +153,11 @@ export default function AnalyticsView() {
           </div>
 
           <div className="card-hint-box mt-6">
-            <h4>Optimization Insight:</h4>
+            <h4>Live Device Tracking:</h4>
             <p>
-              Over 89% of guests browse on mobile smartphones while seated. DineEQR is optimized specifically for sub-second mobile rendering.
+              {analytics?.totalTrackedVisits > 0
+                ? `${analytics.mobileSharePct}% of your recorded ${analytics.totalTrackedVisits} menu visits came from mobile smartphones.`
+                : "Device distribution updates automatically as customers open your live digital menu links."}
             </p>
           </div>
         </div>
@@ -160,7 +170,7 @@ export default function AnalyticsView() {
           <div className="card-header-row">
             <div>
               <h3 className="card-title">Most Viewed Restaurants</h3>
-              <p className="card-sub">Ranked by total menu traffic</p>
+              <p className="card-sub">Ranked by real menu traffic</p>
             </div>
             <Store size={18} className="text-coral" />
           </div>
@@ -197,12 +207,12 @@ export default function AnalyticsView() {
           </div>
         </div>
 
-        {/* Most Viewed Dishes */}
+        {/* Most Interacted Dishes */}
         <div className="dashboard-card">
           <div className="card-header-row">
             <div>
-              <h3 className="card-title">Top Viewed Menu Dishes</h3>
-              <p className="card-sub">Estimated dish views based on menu engagement</p>
+              <h3 className="card-title">Top Interacted Menu Dishes</h3>
+              <p className="card-sub">Real dish adds tracked from customer order trays</p>
             </div>
             <UtensilsCrossed size={18} className="text-coral" />
           </div>
@@ -213,29 +223,37 @@ export default function AnalyticsView() {
                 <tr>
                   <th>Dish</th>
                   <th>Restaurant</th>
-                  <th>Est. Views</th>
+                  <th>Tray Adds</th>
                 </tr>
               </thead>
               <tbody>
-                {topItems.map((dish, i) => (
-                  <tr key={`${dish.restaurantName}-${dish.id}`}>
-                    <td>
-                      <div className="table-rest-cell">
-                        <span className="rank-num">#{i + 1}</span>
-                        <div>
-                          <strong>{dish.name}</strong>
-                          <small className="text-coral font-bold">₹{dish.price}</small>
-                        </div>
-                      </div>
-                    </td>
-                    <td>
-                      <span className="rest-link-tag">{dish.restaurantName}</span>
-                    </td>
-                    <td>
-                      <strong>{dish.estViews}</strong>
+                {topItems.length === 0 ? (
+                  <tr>
+                    <td colSpan={3} style={{ textAlign: "center", padding: "20px", color: "var(--color-text-muted)" }}>
+                      No dish interactions recorded yet. Counts update as customers add dishes to their order tray.
                     </td>
                   </tr>
-                ))}
+                ) : (
+                  topItems.map((dish, i) => (
+                    <tr key={`${dish.restaurantName}-${dish.id}`}>
+                      <td>
+                        <div className="table-rest-cell">
+                          <span className="rank-num">#{i + 1}</span>
+                          <div>
+                            <strong>{dish.name}</strong>
+                            <small className="text-coral font-bold">₹{dish.price}</small>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <span className="rest-link-tag">{dish.restaurantName}</span>
+                      </td>
+                      <td>
+                        <strong>{dish.interactions}</strong>
+                      </td>
+                    </tr>
+                  ))
+                )}
               </tbody>
             </table>
           </div>

@@ -14,7 +14,7 @@ function getCategoryPlaceholderIcon(category = "") {
   if (normalized.includes("shake") || normalized.includes("drink") || normalized.includes("beverage")) {
     return CupSoda;
   }
-  if (normalized.includes("maggi") || normalized.includes("chawmin") || normalized.includes("noodle") || normalized.includes("soup")) {
+  if (normalized.includes("maggi") || normalized.includes("chowmein") || normalized.includes("chawmin") || normalized.includes("noodle") || normalized.includes("soup")) {
     return Soup;
   }
   return UtensilsCrossed;

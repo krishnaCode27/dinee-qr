@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Flame, Plus, Minus } from "lucide-react";
+import { Flame, Plus, Minus, Sparkles } from "lucide-react";
 import DishImage from "../common/DishImage";
 
 export default function BankeBihariMenuCard({
@@ -8,10 +8,12 @@ export default function BankeBihariMenuCard({
   index = 0,
   cartItems = [],
   onAddToCart,
-  onUpdateQty
+  onUpdateQty,
+  onInspectCombo
 }) {
   const [selectedPortion, setSelectedPortion] = useState("half");
   const hasSizes = Boolean(item.hasSizes && item.sizes?.half && item.sizes?.full);
+  const isCombo = Array.isArray(item.comboItems) && item.comboItems.length > 0 && Boolean(onInspectCombo);
   const isAvailable = item.available !== false;
 
   const activePortionObj = hasSizes ? item.sizes[selectedPortion] : null;
@@ -24,7 +26,20 @@ export default function BankeBihariMenuCard({
 
   return (
     <motion.article
-      className={`bb-menu-list-row ${!isAvailable ? "is-sold-out" : ""}`}
+      className={`bb-menu-list-row ${!isAvailable ? "is-sold-out" : ""} ${isCombo ? "is-combo-card" : ""}`}
+      onClick={isCombo ? () => onInspectCombo(item) : undefined}
+      role={isCombo ? "button" : undefined}
+      tabIndex={isCombo ? 0 : undefined}
+      onKeyDown={
+        isCombo
+          ? (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onInspectCombo(item);
+              }
+            }
+          : undefined
+      }
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{
@@ -54,11 +69,17 @@ export default function BankeBihariMenuCard({
               )}
 
               {item.featured && (
-                <span className="bb-list-item-badge is-bestseller">Bestseller</span>
+                <span className="bb-list-item-badge is-bestseller">
+                  {item.offerLabel ? (item.badge || "Special Offer") : "Bestseller"}
+                </span>
               )}
 
               {!item.featured && item.badge && (
                 <span className="bb-list-item-badge">{item.badge}</span>
+              )}
+
+              {item.offerLabel && (
+                <span className="bb-list-item-badge is-offer">{item.offerLabel}</span>
               )}
 
               {!isAvailable && (
@@ -77,10 +98,16 @@ export default function BankeBihariMenuCard({
 
           <h3 className="bb-list-item-name">{item.name}</h3>
           {item.description && <p className="bb-list-item-desc">{item.description}</p>}
+          {isCombo && (
+            <span className="combo-view-details-chip">
+              <Sparkles size={11} aria-hidden="true" />
+              <span>View {item.comboItems.length} items & prices</span>
+            </span>
+          )}
         </div>
 
         {/* Portion Prices & Add to Tray Controls */}
-        <div className="bb-price-action-bar">
+        <div className="bb-price-action-bar" onClick={(e) => e.stopPropagation()}>
           {hasSizes ? (
             <div className="bb-list-sizes-price">
               <button
@@ -105,6 +132,9 @@ export default function BankeBihariMenuCard({
             <div className="bb-list-single-price">
               <span className="bb-price-symbol">₹</span>
               <strong className="bb-price-num">{item.price}</strong>
+              {item.originalPrice > item.price && (
+                <span className="bb-price-original">₹{item.originalPrice}</span>
+              )}
             </div>
           )}
 

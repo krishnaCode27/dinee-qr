@@ -9,6 +9,7 @@ export function AppProvider({ children }) {
   const [restaurants, setRestaurants] = useState(() => storage.getRestaurants());
   const [enquiries, setEnquiries] = useState(() => storage.getEnquiries());
   const [settings, setSettings] = useState(() => storage.getSettings());
+  const [analytics, setAnalytics] = useState(() => storage.getAnalyticsSummary());
   const [toasts, setToasts] = useState([]);
 
   // Session Token State — Verified against Netlify backend
@@ -516,7 +517,13 @@ export function AppProvider({ children }) {
     const res = storage.incrementRestaurantViews(slug);
     if (res) {
       setRestaurants(prev => prev.map(r => (r.slug === slug || r.id === slug) ? { ...r, viewsCount: res.viewsCount } : r));
+      setAnalytics(storage.getAnalyticsSummary());
     }
+  }, []);
+
+  const recordDishInteraction = useCallback((slug, itemId) => {
+    storage.recordDishInteraction(slug, itemId);
+    setAnalytics(storage.getAnalyticsSummary());
   }, []);
 
   // Reset / Backup
@@ -524,6 +531,7 @@ export function AppProvider({ children }) {
     const res = storage.resetAllData();
     setRestaurants(res.restaurants);
     setEnquiries(res.enquiries);
+    setAnalytics(storage.getAnalyticsSummary());
     notify("Demo data reset to default seed.", "info");
   }, [notify]);
 
@@ -533,6 +541,7 @@ export function AppProvider({ children }) {
     settings,
     setSettings,
     stats,
+    analytics,
     templates: TEMPLATES,
     subscriptionPlans: SUBSCRIPTION_PLANS,
     toasts,
@@ -565,6 +574,7 @@ export function AppProvider({ children }) {
     deleteEnquiry,
     // Views
     incrementViews,
+    recordDishInteraction,
     resetAllData,
     // Admin Auth
     isAdminAuthenticated,

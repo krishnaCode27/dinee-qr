@@ -44,9 +44,10 @@
   background: var(--bb-bg);
   color: var(--bb-text);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
   line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* ==========================================================================
@@ -322,6 +323,22 @@
   flex-shrink: 0;
   border: 1.5px solid var(--bb-border);
   box-shadow: 0 0 14px rgba(0, 0, 0, 0.35);
+}
+
+.bb-nav-brand-logo.has-logo-img {
+  border-radius: 50%;
+  padding: 0;
+  overflow: hidden;
+  background: #FEF7E8;
+  border: 1.5px solid var(--bb-accent);
+}
+
+.bb-nav-brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
 }
 
 .bb-nav-brand-text {
@@ -1118,6 +1135,18 @@
   color: var(--bb-blessing-text);
 }
 
+.bb-list-item-badge.is-offer {
+  background: rgba(220, 38, 38, 0.12);
+  border-color: rgba(220, 38, 38, 0.32);
+  color: #B91C1C;
+}
+
+.bb-menu-shell[class*="bb-theme-"] .bb-list-item-badge.is-offer {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(248, 113, 113, 0.4);
+  color: #FCA5A5;
+}
+
 .bb-list-soldout-badge {
   font-size: 10.5px;
   font-weight: 700;
@@ -1217,6 +1246,13 @@
 .bb-price-num {
   font-size: 18px;
   font-weight: 800;
+}
+
+.bb-price-original {
+  font-size: 12.5px;
+  color: var(--bb-muted);
+  text-decoration: line-through;
+  margin-left: 5px;
 }
 
 .bb-add-tray-btn {

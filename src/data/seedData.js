@@ -188,7 +188,7 @@ export const INITIAL_RESTAURANTS = [
     description: BANKE_BIHARI_BRAND.description,
     tagline: BANKE_BIHARI_BRAND.tagline,
     logo: BANKE_BIHARI_BRAND.logoEmoji,
-    logoImage: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=160&auto=format&fit=crop&q=80",
+    logoImage: BANKE_BIHARI_BRAND.logoImage,
     coverImage: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1200&auto=format&fit=crop&q=85",
     openingHours: BANKE_BIHARI_BRAND.openingHours,
     category: "Pure Veg Fast Food",
@@ -198,6 +198,12 @@ export const INITIAL_RESTAURANTS = [
     localPhotosApplied: true,
     allDishesImagesApplied: true,
     pizzaSplitApplied: true,
+    specialCombosDec2026Applied: true,
+    customLogoApplied: true,
+    comboPosterImagesApplied: true,
+    chowmeinSpellingApplied: true,
+    coldCoffeeRenameApplied: true,
+    realViewsResetApplied: true,
     status: "active",
     googleReviewEnabled: false,
     instagramUrl: BANKE_BIHARI_BRAND.instagramUrl,
@@ -210,7 +216,7 @@ export const INITIAL_RESTAURANTS = [
       expiryDate: "2027-12-01",
       paymentStatus: "Verified"
     },
-    viewsCount: 1240,
+    viewsCount: 0,
     categories: BANKE_BIHARI_CATEGORIES.filter((c) => c !== "All"),
     items: BANKE_BIHARI_MENU_ITEMS.map((item) => ({
       id: item.id,
@@ -219,6 +225,10 @@ export const INITIAL_RESTAURANTS = [
       subGroup: item.subGroup || "",
       badge: item.badge || "",
       price: item.price,
+      originalPrice: item.originalPrice || null,
+      offerValidTill: item.offerValidTill || "",
+      offerLabel: item.offerLabel || "",
+      comboItems: item.comboItems || null,
       hasSizes: Boolean(item.hasSizes),
       sizes: item.sizes || null,
       spiceLevel: item.spiceLevel ?? 1,
@@ -235,22 +245,12 @@ export const INITIAL_RESTAURANTS = [
 export const INITIAL_ENQUIRIES = [];
 
 export const INITIAL_ANALYTICS = {
-  dailyViews: [
-    { day: "Mon", views: 240, scans: 195 },
-    { day: "Tue", views: 310, scans: 260 },
-    { day: "Wed", views: 420, scans: 345 },
-    { day: "Thu", views: 390, scans: 310 },
-    { day: "Fri", views: 680, scans: 590 },
-    { day: "Sat", views: 920, scans: 810 },
-    { day: "Sun", views: 850, scans: 740 }
-  ],
-  deviceBreakdown: [
-    { device: "Mobile (iOS / Android)", percentage: 89 },
-    { device: "Tablet", percentage: 7 },
-    { device: "Desktop", percentage: 4 }
-  ],
-  recentActivity: [
-    { id: "act-1", text: "Digital menu live: Banke Bihari Fast Food (Morena)", time: "Active", type: "register" },
-    { id: "act-2", text: "QR code ready for Banke Bihari Fast Food", time: "Active", type: "qr" }
-  ]
+  version: 2,
+  dailyCounts: {},
+  deviceCounts: {
+    mobile: 0,
+    tablet: 0,
+    desktop: 0
+  },
+  dishInteractions: {}
 };
